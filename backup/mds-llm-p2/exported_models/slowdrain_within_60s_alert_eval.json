@@ -1,0 +1,57 @@
+{
+  "signal_type": "slowdrain",
+  "horizon_sec": 60,
+  "threshold": 0.36137826557926955,
+  "event_total": 33,
+  "event_caught": 10,
+  "event_missed": 23,
+  "event_recall": 0.30303030303030304,
+  "lead_time_sec": {
+    "p50": 40.0,
+    "p90": 60.0,
+    "mean": 32.0
+  },
+  "alerts": {
+    "enter_total": 34,
+    "per_port_hour": 3.5789473684210527,
+    "per_switch_hour": 21.473684210526315,
+    "false_enter_total": 4,
+    "late_enter_total": 29,
+    "true_ahead_enter_total": 1,
+    "false_enter_ratio": 0.11764705882352941
+  },
+  "episodes": {
+    "count": 34,
+    "avg_duration_sec": 335.88235294117646,
+    "p50_duration_sec": 340.0,
+    "p90_duration_sec": 514.0,
+    "flap_count": 14
+  },
+  "top_talker_ports": [
+    {
+      "port": "fc1/1",
+      "alert_enters": 7,
+      "alerts_per_port_hour": 4.421052631578948
+    },
+    {
+      "port": "fc1/17",
+      "alert_enters": 7,
+      "alerts_per_port_hour": 4.421052631578948
+    },
+    {
+      "port": "fc1/2",
+      "alert_enters": 7,
+      "alerts_per_port_hour": 4.421052631578948
+    },
+    {
+      "port": "fc1/4",
+      "alert_enters": 5,
+      "alerts_per_port_hour": 3.1578947368421053
+    },
+    {
+      "port": "fc1/18",
+      "alert_enters": 4,
+      "alerts_per_port_hour": 2.5263157894736845
+    }
+  ]
+}

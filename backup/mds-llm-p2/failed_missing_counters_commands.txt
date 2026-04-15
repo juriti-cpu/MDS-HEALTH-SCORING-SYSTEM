@@ -1,0 +1,8 @@
+show hardware internal fc-mac tcam-resource module 1
+show system internal fcfwd tcam-resource
+show system health
+show hardware internal temperature module 1
+show diagnostic result module 1
+show diagnostic result module all
+show sma history
+show sma policy active

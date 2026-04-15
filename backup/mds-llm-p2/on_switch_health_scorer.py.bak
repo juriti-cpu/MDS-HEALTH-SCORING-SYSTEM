@@ -1,0 +1,1351 @@
+#!/usr/bin/env python3
+"""
+On-switch health scorer for MDS switches.
+Pure Python 3.5+ -- no sklearn, numpy, pandas, or pickle.
+
+Collects protocol health and system resource metrics via cli.cli(),
+computes features, z-scores, runs ML models (exported as pure-Python
+logistic-regression scorers), and produces a composite switch health score.
+
+Components scored:
+  - protocol_health   (72-feature LR, FSPF/RSCN/Zone/FCNS/FLOGI/SMA/FCDomain)
+  - system_resources   (10-feature LR, CPU/memory/processes)
+  - slow_drain         (decision-tree, per-port -- from on_switch_inference.py)
+  - oversubscription   (decision-tree, per-port -- from on_switch_inference.py)
+
+Designed to be imported by mds_ai_custom.py on NX-OS.
+"""
+
+from __future__ import print_function
+
+import math
+import os
+import re
+import sys
+import time
+
+# ---------------------------------------------------------------------------
+# Try to import NX-OS cli module (not available off-switch)
+# ---------------------------------------------------------------------------
+try:
+    import cli as nxos_cli
+    _HAS_CLI = True
+except ImportError:
+    _HAS_CLI = False
+
+# ---------------------------------------------------------------------------
+# Import pure-Python ML scorers
+# ---------------------------------------------------------------------------
+try:
+    import importlib.util
+except Exception:
+    importlib = None
+    try:
+        import imp
+    except ImportError:
+        imp = None
+
+
+def _load_module(mod_name):
+    """Load a module by name, searching exported_models/ and cwd."""
+    # Try direct import first
+    try:
+        m = __import__(mod_name, fromlist=["score"])
+        if hasattr(m, "score"):
+            return m
+    except Exception:
+        pass
+
+    # Search in likely paths
+    filename = mod_name + ".py"
+    candidates = []
+    try:
+        base = os.path.dirname(os.path.abspath(__file__))
+        candidates.append(os.path.join(base, filename))
+        candidates.append(os.path.join(base, "exported_models", filename))
+    except Exception:
+        pass
+    try:
+        candidates.append(os.path.join(os.getcwd(), filename))
+        candidates.append(os.path.join(os.getcwd(), "exported_models", filename))
+    except Exception:
+        pass
+
+    for path in candidates:
+        try:
+            if not os.path.isfile(path):
+                continue
+            if importlib and hasattr(importlib, "util"):
+                spec = importlib.util.spec_from_file_location(mod_name, path)
+                if spec and spec.loader:
+                    mod = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(mod)
+                    return mod
+            elif imp:
+                return imp.load_source(mod_name, path)
+        except Exception:
+            continue
+    return None
+
+
+_protocol_logic = _load_module("protocol_health_logic")
+_sysres_logic = _load_module("system_resources_logic")
+
+
+# ========================== COMPONENT WEIGHTS ==========================
+# From switch_health_score_config.json weight_summary
+COMPONENT_WEIGHTS = {
+    "slow_drain_within_60s":       0.2835,
+    "sfp_transceiver_health":      0.243,
+    "oversubscription_within_60s": 0.162,
+    "protocol_health":             0.10,
+    "system_resources":            0.09,
+    "slow_drain_soon":             0.081,
+    "oversubscription_soon":       0.0405,
+}
+
+ALERT_THRESHOLDS = {
+    "healthy":  0.80,
+    "warning":  0.60,
+    "degraded": 0.40,
+    "critical": 0.0,
+}
+
+
+# ========================== CLI PARSERS ==========================
+# Minimal parsers for on-switch use -- extract only what the ML models need.
+# These mirror the off-switch parsers in mds_protocol_parsers.py but are
+# self-contained, pure-Python, and 3.5-compatible.
+
+def _safe_float(s, default=0.0):
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return default
+
+
+def _safe_int(s, default=0):
+    try:
+        return int(s)
+    except (TypeError, ValueError):
+        return default
+
+
+def _cli(cmd):
+    """Run a NX-OS CLI command and return output string."""
+    if not _HAS_CLI:
+        return ""
+    try:
+        return str(nxos_cli.cli(cmd))
+    except Exception:
+        return ""
+
+
+def parse_show_vsan(output):
+    """Extract list of active VSAN IDs (skip 4094)."""
+    vsans = []
+    for m in re.finditer(r'vsan\s+(\d+)\s', output, re.IGNORECASE):
+        vid = _safe_int(m.group(1))
+        if vid > 0 and vid != 4094:
+            vsans.append(vid)
+    return sorted(set(vsans))
+
+
+def parse_flogi_database(output):
+    """Parse 'show flogi database' -> {vsan: {flogi_total, flogi_distinct_port_names, flogi_distinct_node_names}}"""
+    result = {}
+    current_vsan = None
+    port_names = set()
+    node_names = set()
+    count = 0
+
+    for line in output.splitlines():
+        vm = re.match(r'.*[Vv][Ss][Aa][Nn]\s*:?\s*(\d+)', line)
+        if vm:
+            if current_vsan is not None:
+                result[current_vsan] = {
+                    "flogi_total": count,
+                    "flogi_distinct_port_names": len(port_names),
+                    "flogi_distinct_node_names": len(node_names),
+                }
+            current_vsan = _safe_int(vm.group(1))
+            port_names = set()
+            node_names = set()
+            count = 0
+            continue
+
+        # FLOGI entry line:  fc1/1  0xef0000  0x20:00:... 0x10:00:...
+        cols = line.split()
+        if len(cols) >= 4 and re.match(r'(fc|port-channel)', cols[0], re.IGNORECASE):
+            count += 1
+            if len(cols) >= 3:
+                port_names.add(cols[2])
+            if len(cols) >= 4:
+                node_names.add(cols[3])
+
+    if current_vsan is not None:
+        result[current_vsan] = {
+            "flogi_total": count,
+            "flogi_distinct_port_names": len(port_names),
+            "flogi_distinct_node_names": len(node_names),
+        }
+    return result
+
+
+def parse_fcns_database(output):
+    """Parse 'show fcns database' -> {vsan: {fcns_total_entries}}"""
+    result = {}
+    current_vsan = None
+    count = 0
+    for line in output.splitlines():
+        vm = re.match(r'.*[Vv][Ss][Aa][Nn]\s*:?\s*(\d+)', line)
+        if vm:
+            if current_vsan is not None:
+                result[current_vsan] = {"fcns_total_entries": count}
+            current_vsan = _safe_int(vm.group(1))
+            count = 0
+            continue
+        # Count data lines (contain FCID pattern like 0xNNNNNN)
+        if current_vsan is not None and re.search(r'0x[0-9a-fA-F]{6}', line):
+            count += 1
+    if current_vsan is not None:
+        result[current_vsan] = {"fcns_total_entries": count}
+    return result
+
+
+def parse_fcns_statistics(output):
+    """Parse 'show fcns statistics' -> {vsan: {fcns_*}}"""
+    result = {}
+    current_vsan = None
+    for line in output.splitlines():
+        vm = re.match(r'.*[Vv][Ss][Aa][Nn]\s*:?\s*(\d+)', line)
+        if vm:
+            current_vsan = _safe_int(vm.group(1))
+            result.setdefault(current_vsan, {})
+            continue
+        if current_vsan is None:
+            continue
+        low = line.lower().strip()
+        m = re.match(r'(.+?)\s*[:=]\s*(\d+)', low)
+        if m:
+            key_raw = m.group(1).strip()
+            val = _safe_int(m.group(2))
+            if "registration" in key_raw and "request" in key_raw and "received" in key_raw:
+                result[current_vsan]["fcns_registration_requests_received"] = val
+            elif "deregistration" in key_raw and "request" in key_raw and "received" in key_raw:
+                result[current_vsan]["fcns_deregistration_requests_received"] = val
+            elif "reject" in key_raw and "response" in key_raw and "sent" in key_raw:
+                result[current_vsan]["fcns_reject_responses_sent"] = val
+    return result
+
+
+def parse_rscn_scr_table(output, vsan_id):
+    """Parse 'show rscn scr-table vsan N' -> {vsan: {rscn_scr_entries}}"""
+    count = 0
+    for line in output.splitlines():
+        if re.search(r'0x[0-9a-fA-F]', line) and not line.strip().startswith('#'):
+            count += 1
+    return {vsan_id: {"rscn_scr_entries": count}}
+
+
+def parse_rscn_statistics(output, vsan_id):
+    """Parse 'show rscn statistics vsan N' -> {vsan: {rscn_*}}"""
+    d = {}
+    key_map = {
+        "scr received": "rscn_scr_received",
+        "scr acc sent": "rscn_scr_acc_sent",
+        "scr rjt sent": "rscn_scr_rjt_sent",
+        "rscn received": "rscn_rscn_received",
+        "rscn sent": "rscn_rscn_sent",
+        "rscn acc received": "rscn_rscn_acc_received",
+        "rscn acc sent": "rscn_rscn_acc_sent",
+        "rscn rjt received": "rscn_rscn_rjt_received",
+        "rscn rjt sent": "rscn_rscn_rjt_sent",
+        "sw-rscn received": "rscn_sw_rscn_received",
+        "sw-rscn sent": "rscn_sw_rscn_sent",
+        "sw-rscn acc received": "rscn_sw_rscn_acc_received",
+        "sw-rscn acc sent": "rscn_sw_rscn_acc_sent",
+        "sw-rscn rjt received": "rscn_sw_rscn_rjt_received",
+        "sw-rscn rjt sent": "rscn_sw_rscn_rjt_sent",
+    }
+    for line in output.splitlines():
+        low = line.lower().strip()
+        for pattern, key in key_map.items():
+            if pattern in low:
+                m = re.search(r'(\d+)\s*$', low)
+                if m:
+                    d[key] = _safe_int(m.group(1))
+    return {vsan_id: d}
+
+
+def parse_fspf(output, vsan_id):
+    """Parse 'show fspf vsan N' -> {vsan: {fspf_*}}"""
+    d = {}
+    key_map = {
+        "spf computation": "fspf_spf_computations",
+        "checksum error": "fspf_checksum_errors",
+        "lsr count": "fspf_lsr_count",
+        "max age": "fspf_lsr_maxage",
+    }
+    for line in output.splitlines():
+        low = line.lower().strip()
+        # Operational state
+        if "admin" not in low and "operational" in low and "state" in low:
+            d["fspf_operational_up"] = 1 if "up" in low else 0
+        for pattern, key in key_map.items():
+            if pattern in low:
+                m = re.search(r'(\d+)\s*$', low)
+                if m:
+                    d[key] = _safe_int(m.group(1))
+    return {vsan_id: d}
+
+
+def parse_fspf_statistics(output, vsan_id):
+    """Parse 'show fspf statistics vsan N' -> {vsan: {fspf_*}}"""
+    d = {}
+    key_map = {
+        "transmitted hello": "fspf_tx_hello",
+        "received hello": "fspf_rx_hello",
+        "transmitted lsu": "fspf_tx_lsu",
+        "received lsu": "fspf_rx_lsu",
+        "transmitted lsa": "fspf_tx_lsa",
+        "received lsa": "fspf_rx_lsa",
+        "error packet": "fspf_rx_error_packets",
+        "retransmitted lsu": "fspf_tx_retransmitted_lsu",
+        "neighbor state": "fspf_nbr_state_transitions",
+        "dead interval": "fspf_dead_interval_expiry",
+        "lsdb change": "fspf_lsdb_change_count",
+        "retransmit count": "fspf_retransmit_count",
+    }
+    for line in output.splitlines():
+        low = line.lower().strip()
+        for pattern, key in key_map.items():
+            if pattern in low:
+                m = re.search(r'(\d+)', low)
+                if m:
+                    d[key] = _safe_int(m.group(1))
+    return {vsan_id: d}
+
+
+def parse_fcdomain_address_allocation(output, vsan_id):
+    """Parse 'show fcdomain address-allocation vsan N'"""
+    d = {}
+    for line in output.splitlines():
+        low = line.lower().strip()
+        if "free" in low:
+            m = re.search(r'(\d+)', low)
+            if m:
+                d["fcdomain_free_fcids"] = _safe_int(m.group(1))
+        elif "assigned" in low:
+            m = re.search(r'(\d+)', low)
+            if m:
+                d["fcdomain_assigned_fcids"] = _safe_int(m.group(1))
+        elif "reserved" in low:
+            m = re.search(r'(\d+)', low)
+            if m:
+                d["fcdomain_reserved_fcids"] = _safe_int(m.group(1))
+    return {vsan_id: d}
+
+
+def parse_fcdomain_statistics(output):
+    """Parse 'show fcdomain statistics' -> {vsan: {fcdomain_*}}"""
+    result = {}
+    current_vsan = None
+    for line in output.splitlines():
+        vm = re.match(r'.*[Vv][Ss][Aa][Nn]\s*:?\s*(\d+)', line)
+        if vm:
+            current_vsan = _safe_int(vm.group(1))
+            result.setdefault(current_vsan, {})
+            continue
+        if current_vsan is None:
+            continue
+        low = line.lower().strip()
+        if "principal switch selection" in low:
+            m = re.search(r'(\d+)', low)
+            if m:
+                result[current_vsan]["fcdomain_principal_switch_selections"] = _safe_int(m.group(1))
+        elif "non-disruptive" in low and "reconfig" in low:
+            m = re.search(r'(\d+)', low)
+            if m:
+                result[current_vsan]["fcdomain_non_disruptive_reconfigs"] = _safe_int(m.group(1))
+        elif "disruptive" in low and "reconfig" in low:
+            m = re.search(r'(\d+)', low)
+            if m:
+                result[current_vsan]["fcdomain_disruptive_reconfigs"] = _safe_int(m.group(1))
+    return result
+
+
+def parse_fcdomain_vsan(output, vsan_id):
+    """Parse 'show fcdomain vsan N' -> {vsan: {fcdomain_state_stable}}"""
+    d = {}
+    for line in output.splitlines():
+        low = line.lower().strip()
+        if "state" in low:
+            d["fcdomain_state_stable"] = 1 if "stable" in low else 0
+    return {vsan_id: d}
+
+
+def parse_zone_statistics(output, vsan_id):
+    """Parse 'show zone statistics vsan N' -> {vsan: {zone_*}}"""
+    d = {}
+    key_map = {
+        "merge request": ("zone_merge_requests_sent", "zone_merge_requests_recvd"),
+        "merge accept": ("zone_merge_accepts_sent", "zone_merge_accepts_recvd"),
+        "merge reject": ("zone_merge_rejects_sent", "zone_merge_rejects_recvd"),
+        "change request": ("zone_change_requests_sent", "zone_change_requests_recvd"),
+        "change reject": ("zone_change_rejects_sent", "zone_change_rejects_recvd"),
+    }
+    for line in output.splitlines():
+        low = line.lower().strip()
+        for pattern, (sent_key, recvd_key) in key_map.items():
+            if pattern in low:
+                nums = re.findall(r'(\d+)', low)
+                if len(nums) >= 2:
+                    d[sent_key] = _safe_int(nums[-2])
+                    d[recvd_key] = _safe_int(nums[-1])
+                elif len(nums) == 1:
+                    if "sent" in low:
+                        d[sent_key] = _safe_int(nums[0])
+                    elif "recvd" in low or "received" in low:
+                        d[recvd_key] = _safe_int(nums[0])
+    return {vsan_id: d}
+
+
+def parse_zone_status(output):
+    """Parse 'show zone status' -> {vsan: {zone_*}}"""
+    result = {}
+    current_vsan = None
+    for line in output.splitlines():
+        vm = re.match(r'.*[Vv][Ss][Aa][Nn]\s*:?\s*(\d+)', line)
+        if vm:
+            current_vsan = _safe_int(vm.group(1))
+            result.setdefault(current_vsan, {})
+            continue
+        if current_vsan is None:
+            continue
+        low = line.lower().strip()
+        if "default zone" in low:
+            result[current_vsan]["zone_default_permit"] = 1 if "permit" in low else 0
+        elif "distribution" in low and "full" in low:
+            result[current_vsan]["zone_distribute_full"] = 1 if "full" in low else 0
+        elif "mode" in low and "enhanced" in low:
+            result[current_vsan]["zone_mode_enhanced"] = 1 if "enhanced" in low else 0
+        elif "full database" in low or "full zoneset" in low:
+            m = re.search(r'(\d+)\s*byte', low)
+            if m:
+                result[current_vsan]["zone_full_db_bytes"] = _safe_int(m.group(1))
+            m = re.search(r'(\d+)\s*zone(?:set)?[^s]', low)
+            if m:
+                if "zoneset" in low:
+                    result[current_vsan]["zone_full_db_zonesets"] = _safe_int(m.group(1))
+                else:
+                    result[current_vsan]["zone_full_db_zones"] = _safe_int(m.group(1))
+        elif "active" in low and ("database" in low or "zoneset" in low):
+            result[current_vsan]["zone_active_db_available"] = 1
+            m = re.search(r'(\d+)\s*byte', low)
+            if m:
+                result[current_vsan]["zone_active_db_bytes"] = _safe_int(m.group(1))
+            m = re.search(r'(\d+)\s*zone[^s]', low)
+            if m:
+                result[current_vsan]["zone_active_db_zones"] = _safe_int(m.group(1))
+    return result
+
+
+def parse_sma_history(output):
+    """Parse 'show sma history' -> {0: {sma_*}}"""
+    d = {
+        "sma_total_events": 0,
+        "sma_alarm_events": 0,
+        "sma_warning_events": 0,
+        "sma_falling_events": 0,
+        "sma_distinct_counters": 0,
+        "sma_distinct_entities": 0,
+        "sma_policy_with_events": 0,
+    }
+    counters = set()
+    entities = set()
+    policies = set()
+    for line in output.splitlines():
+        low = line.lower().strip()
+        if not low or low.startswith('#') or low.startswith('-'):
+            continue
+        # Try to identify event lines (contain timestamps like HH:MM:SS)
+        if re.search(r'\d{2}:\d{2}:\d{2}', line):
+            d["sma_total_events"] += 1
+            if "alarm" in low or "rising" in low:
+                d["sma_alarm_events"] += 1
+            elif "warning" in low:
+                d["sma_warning_events"] += 1
+            if "falling" in low:
+                d["sma_falling_events"] += 1
+            # Extract counter/entity/policy if present
+            parts = line.split()
+            if len(parts) >= 3:
+                counters.add(parts[0])
+                entities.add(parts[1] if len(parts) > 1 else "")
+            if len(parts) >= 4:
+                policies.add(parts[-1])
+    d["sma_distinct_counters"] = len(counters)
+    d["sma_distinct_entities"] = len(entities)
+    d["sma_policy_with_events"] = len(policies)
+    return {0: d}
+
+
+def parse_system_resources(output):
+    """Parse 'show system resources' -> dict of metrics."""
+    d = {}
+    for line in output.splitlines():
+        low = line.lower().strip()
+        # Load average
+        m = re.search(r'load\s+average:\s+([\d.]+)', low)
+        if m:
+            d["mds_load_avg_1m"] = _safe_float(m.group(1))
+        # Processes
+        m = re.search(r'(\d+)\s+total.*?(\d+)\s+running', low)
+        if m:
+            d["mds_processes_total"] = _safe_int(m.group(1))
+            d["mds_processes_running"] = _safe_int(m.group(2))
+        # CPU
+        m = re.search(r'cpu\s+states\s*:\s*([\d.]+)%\s*user.*?([\d.]+)%\s*kernel.*?([\d.]+)%\s*idle', low)
+        if m:
+            user = _safe_float(m.group(1))
+            kernel = _safe_float(m.group(2))
+            d["mds_cpu_user_pct"] = user
+            d["mds_cpu_kernel_pct"] = kernel
+            d["mds_cpu_total_used_pct"] = user + kernel
+        # Memory
+        m = re.search(r'memory.*?(\d+)k\s+total.*?(\d+)k\s+used.*?(\d+)k\s+free', low)
+        if m:
+            total = _safe_int(m.group(1))
+            used = _safe_int(m.group(2))
+            free = _safe_int(m.group(3))
+            d["mds_mem_total_kb"] = total
+            d["mds_mem_used_kb"] = used
+            d["mds_mem_free_kb"] = free
+            if total > 0:
+                d["mds_mem_used_pct"] = 100.0 * used / total
+            else:
+                d["mds_mem_used_pct"] = 0.0
+    return d
+
+
+def parse_processes_cpu(output):
+    """Parse 'show processes cpu' -> {mds_top_proc_cpu_1sec_pct}"""
+    max_cpu = 0.0
+    for line in output.splitlines():
+        # PID  Runtime(ms)  Invoked  uSecs  1Sec  5Sec  ...  Process
+        cols = line.split()
+        if len(cols) >= 6:
+            try:
+                cpu_1sec = float(cols[4].rstrip('%'))
+                if cpu_1sec > max_cpu:
+                    max_cpu = cpu_1sec
+            except (ValueError, IndexError):
+                pass
+    return {"mds_top_proc_cpu_1sec_pct": max_cpu}
+
+
+def parse_processes_memory(output):
+    """Parse 'show processes memory' -> {mds_top_proc_mem_used, mds_proc_mem_headroom_min}"""
+    max_mem = 0
+    min_headroom = None
+    for line in output.splitlines():
+        cols = line.split()
+        if len(cols) >= 4:
+            try:
+                mem_used = int(cols[3])
+                if mem_used > max_mem:
+                    max_mem = mem_used
+                # headroom = MemLimit - MemUsed (if MemLimit > 0)
+                if len(cols) >= 5:
+                    mem_limit = int(cols[4]) if cols[4] != '0' else 0
+                    if mem_limit > 0:
+                        headroom = mem_limit - mem_used
+                        if min_headroom is None or headroom < min_headroom:
+                            min_headroom = headroom
+            except (ValueError, IndexError):
+                pass
+    return {
+        "mds_top_proc_mem_used": max_mem,
+        "mds_proc_mem_headroom_min": min_headroom,
+    }
+
+
+def parse_processes_log(output):
+    """Parse 'show processes log' -> {mds_proc_faults_24h}"""
+    faults = 0
+    now = time.time()
+    cutoff = now - 86400  # 24 hours
+    for line in output.splitlines():
+        low = line.lower().strip()
+        if "abnormal" in low or "core" in low:
+            faults += 1
+    return {"mds_proc_faults_24h": faults}
+
+
+# ========================== STATEFUL FEATURE ENGINEERING ==========================
+
+class _RollingBuffer(object):
+    """Fixed-size ring buffer for rolling statistics. Python 3.5 compatible."""
+
+    def __init__(self, maxlen):
+        self._maxlen = maxlen
+        self._data = []
+        self._pos = 0
+        self._full = False
+
+    def append(self, value):
+        if self._full:
+            self._data[self._pos] = value
+        else:
+            self._data.append(value)
+            if len(self._data) >= self._maxlen:
+                self._full = True
+        self._pos = (self._pos + 1) % self._maxlen
+
+    def values(self):
+        if not self._full:
+            return list(self._data)
+        # Return in chronological order
+        return self._data[self._pos:] + self._data[:self._pos]
+
+    def __len__(self):
+        return len(self._data)
+
+
+class ProtocolHealthCollector(object):
+    """
+    Collects protocol metrics via cli.cli(), computes deltas and rolling
+    features, z-scores, and runs the protocol_health ML model.
+
+    Maintains per-host state for delta computation across polls.
+    """
+
+    # Cumulative counters that need delta computation
+    _CUMULATIVE_KEYS = [
+        "fcns_deregistration_requests_received",
+        "fcns_reject_responses_sent",
+        "rscn_sw_rscn_sent",
+        "rscn_sw_rscn_received",
+        "rscn_sw_rscn_acc_sent",
+        "rscn_sw_rscn_acc_received",
+        "rscn_sw_rscn_rjt_sent",
+        "fspf_spf_computations",
+        "fspf_tx_retransmitted_lsu",
+        "fspf_rx_error_packets",
+        "fspf_checksum_errors",
+        "fspf_tx_hello",
+        "fspf_rx_hello",
+        "fspf_tx_lsu",
+        "fspf_rx_lsu",
+        "fspf_tx_lsa",
+        "fspf_rx_lsa",
+        "fspf_nbr_state_transitions",
+        "fspf_dead_interval_expiry",
+        "fspf_lsdb_change_count",
+        "fspf_retransmit_count",
+        "fcdomain_disruptive_reconfigs",
+        "fcdomain_non_disruptive_reconfigs",
+        "fcdomain_principal_switch_selections",
+        "zone_change_rejects_recvd",
+        "zone_merge_requests_recvd",
+        "zone_merge_requests_sent",
+        "zone_merge_rejects_recvd",
+        "zone_merge_rejects_sent",
+    ]
+
+    # Gauge keys that are used directly (no delta)
+    _GAUGE_KEYS = [
+        "flogi_total",
+        "flogi_distinct_port_names",
+        "flogi_distinct_node_names",
+        "fcns_total_entries",
+        "rscn_scr_entries",
+        "fspf_operational_up",
+        "fspf_lsr_count",
+        "fspf_lsr_maxage",
+        "fcdomain_free_fcids",
+        "fcdomain_assigned_fcids",
+        "fcdomain_reserved_fcids",
+        "sma_total_events",
+        "sma_alarm_events",
+        "sma_warning_events",
+        "sma_falling_events",
+        "sma_distinct_counters",
+        "sma_distinct_entities",
+        "sma_policy_with_events",
+    ]
+
+    # Config keys (static)
+    _CONFIG_KEYS = [
+        "fcdomain_state_stable",
+        "zone_default_permit",
+        "zone_active_db_available",
+        "zone_mode_enhanced",
+        "zone_distribute_full",
+        "zone_full_db_bytes",
+        "zone_active_db_bytes",
+        "zone_full_db_zones",
+        "zone_active_db_zones",
+        "zone_full_db_zonesets",
+    ]
+
+    def __init__(self, poll_interval_sec=120):
+        self._poll_interval = poll_interval_sec
+        self._prev_counters = {}      # {vsan: {key: value}}
+        self._prev_flogi = {}         # {vsan: flogi_total}
+        self._flogi_history = _RollingBuffer(3)  # for 3-poll change
+        self._config_cache = {}       # static config per vsan
+        self._config_last_poll = 0
+        self._config_cadence = 3600   # refresh config every hour
+        self._poll_count = 0
+        self._last_aggregated = {}    # last VSAN-aggregated raw metrics
+
+    def collect_and_score(self):
+        """
+        Full pipeline: collect CLI data -> parse -> aggregate VSANs ->
+        compute deltas -> rolling features -> z-score -> ML score.
+
+        Returns:
+            dict with keys:
+                protocol_risk: float 0-1 (calibrated P(abnormal))
+                protocol_health: float 0-1 (1 - risk)
+                raw_features: dict of raw feature values
+                z_features: list of z-scored features
+                poll_count: int
+        """
+        self._poll_count += 1
+
+        # Discover VSANs
+        vsan_output = _cli("show vsan")
+        vsans = parse_show_vsan(vsan_output)
+        if not vsans:
+            vsans = [1]  # fallback
+
+        # Collect per-VSAN dynamic metrics
+        vsan_metrics = {}
+        for vid in vsans:
+            vsan_metrics[vid] = {}
+
+        # Global commands (multi-VSAN output)
+        flogi_raw = _cli("show flogi database")
+        flogi_data = parse_flogi_database(flogi_raw)
+        for vid, d in flogi_data.items():
+            if vid in vsan_metrics:
+                vsan_metrics[vid].update(d)
+
+        fcns_db_raw = _cli("show fcns database")
+        fcns_db_data = parse_fcns_database(fcns_db_raw)
+        for vid, d in fcns_db_data.items():
+            if vid in vsan_metrics:
+                vsan_metrics[vid].update(d)
+
+        fcns_stats_raw = _cli("show fcns statistics")
+        fcns_stats_data = parse_fcns_statistics(fcns_stats_raw)
+        for vid, d in fcns_stats_data.items():
+            if vid in vsan_metrics:
+                vsan_metrics[vid].update(d)
+
+        fcdomain_stats_raw = _cli("show fcdomain statistics")
+        fcdomain_stats_data = parse_fcdomain_statistics(fcdomain_stats_raw)
+        for vid, d in fcdomain_stats_data.items():
+            if vid in vsan_metrics:
+                vsan_metrics[vid].update(d)
+
+        sma_raw = _cli("show sma history")
+        sma_data = parse_sma_history(sma_raw)
+        # SMA is switch-wide, apply to all VSANs
+        for vid in vsans:
+            vsan_metrics[vid].update(sma_data.get(0, {}))
+
+        # Per-VSAN commands
+        for vid in vsans:
+            rscn_scr = _cli("show rscn scr-table vsan %d" % vid)
+            vsan_metrics[vid].update(parse_rscn_scr_table(rscn_scr, vid).get(vid, {}))
+
+            rscn_stats = _cli("show rscn statistics vsan %d" % vid)
+            vsan_metrics[vid].update(parse_rscn_statistics(rscn_stats, vid).get(vid, {}))
+
+            fspf = _cli("show fspf vsan %d" % vid)
+            vsan_metrics[vid].update(parse_fspf(fspf, vid).get(vid, {}))
+
+            fspf_stats = _cli("show fspf statistics vsan %d" % vid)
+            vsan_metrics[vid].update(parse_fspf_statistics(fspf_stats, vid).get(vid, {}))
+
+            fcdomain_addr = _cli("show fcdomain address-allocation vsan %d" % vid)
+            vsan_metrics[vid].update(parse_fcdomain_address_allocation(fcdomain_addr, vid).get(vid, {}))
+
+            zone_stats = _cli("show zone statistics vsan %d" % vid)
+            vsan_metrics[vid].update(parse_zone_statistics(zone_stats, vid).get(vid, {}))
+
+        # Config commands (refresh infrequently)
+        now = time.time()
+        if (now - self._config_last_poll) >= self._config_cadence or not self._config_cache:
+            self._config_last_poll = now
+            zone_status_raw = _cli("show zone status")
+            zone_status = parse_zone_status(zone_status_raw)
+
+            for vid in vsans:
+                fcdomain_v = _cli("show fcdomain vsan %d" % vid)
+                fcdomain_data = parse_fcdomain_vsan(fcdomain_v, vid)
+                self._config_cache.setdefault(vid, {})
+                self._config_cache[vid].update(fcdomain_data.get(vid, {}))
+                self._config_cache[vid].update(zone_status.get(vid, {}))
+
+        # Merge config into per-vsan metrics
+        for vid in vsans:
+            vsan_metrics[vid].update(self._config_cache.get(vid, {}))
+
+        # ---- Aggregate across VSANs ----
+        agg = self._aggregate_vsans(vsan_metrics, vsans)
+
+        # ---- Compute deltas from previous poll ----
+        raw_features = self._compute_deltas_and_derived(agg, vsans)
+
+        self._last_aggregated = dict(raw_features)
+
+        # ---- Z-score and ML score ----
+        if _protocol_logic is None:
+            return {
+                "protocol_risk": 0.0,
+                "protocol_health": 1.0,
+                "raw_features": raw_features,
+                "z_features": [],
+                "poll_count": self._poll_count,
+                "model_available": False,
+            }
+
+        z_vals = _protocol_logic.z_score_features(raw_features)
+        risk = _protocol_logic.score(z_vals)
+
+        return {
+            "protocol_risk": float(risk),
+            "protocol_health": max(0.0, min(1.0, 1.0 - float(risk))),
+            "raw_features": raw_features,
+            "z_features": z_vals,
+            "poll_count": self._poll_count,
+            "model_available": True,
+        }
+
+    def _aggregate_vsans(self, vsan_metrics, vsans):
+        """Aggregate per-VSAN metrics to switch level using SUM for counters, MAX for gauges."""
+        agg = {}
+        # Counters: SUM across VSANs
+        sum_keys = set(self._CUMULATIVE_KEYS)
+        # Gauges: SUM for counts, MAX for operational state, SUM for SMA
+        for key in (self._GAUGE_KEYS + self._CUMULATIVE_KEYS + self._CONFIG_KEYS):
+            total = 0.0
+            for vid in vsans:
+                val = _safe_float(vsan_metrics.get(vid, {}).get(key, 0))
+                total += val
+            agg[key] = total
+
+        # Special: fspf_operational_up = 1 if ANY vsan has it up
+        any_up = 0
+        for vid in vsans:
+            if _safe_int(vsan_metrics.get(vid, {}).get("fspf_operational_up", 0)):
+                any_up = 1
+                break
+        agg["fspf_operational_up"] = any_up
+
+        # Config: fcdomain_state_stable = 1 if ALL vsans are stable
+        all_stable = 1
+        for vid in vsans:
+            if not _safe_int(vsan_metrics.get(vid, {}).get("fcdomain_state_stable", 1)):
+                all_stable = 0
+                break
+        agg["fcdomain_state_stable"] = all_stable
+
+        # Config: zone_active_db_available = 1 if ANY vsan has active DB
+        any_active = 0
+        for vid in vsans:
+            if _safe_int(vsan_metrics.get(vid, {}).get("zone_active_db_available", 0)):
+                any_active = 1
+                break
+        agg["zone_active_db_available"] = any_active
+
+        return agg
+
+    def _compute_deltas_and_derived(self, agg, vsans):
+        """Compute deltas for cumulative counters and derived rolling features."""
+        raw = {}
+
+        # Copy gauge keys directly
+        for key in self._GAUGE_KEYS:
+            raw[key] = _safe_float(agg.get(key, 0))
+
+        # Copy config keys
+        for key in self._CONFIG_KEYS:
+            raw[key] = _safe_float(agg.get(key, 0))
+
+        # Compute deltas for cumulative counters
+        for key in self._CUMULATIVE_KEYS:
+            current = _safe_float(agg.get(key, 0))
+            prev = _safe_float(self._prev_counters.get(key, 0))
+            if self._poll_count <= 1:
+                delta = 0.0
+            else:
+                delta = max(0.0, current - prev)
+            raw[key + "_delta"] = delta
+            self._prev_counters[key] = current
+
+        # ---- Derived / rolling features ----
+        poll_sec = float(self._poll_interval)
+        window_5m = 300.0  # 5 minutes
+
+        # Rates (events per 5 minutes)
+        def _rate_5m(delta):
+            return delta * (window_5m / poll_sec) if poll_sec > 0 else 0.0
+
+        raw["fspf_spf_rate_5m"] = _rate_5m(raw.get("fspf_spf_computations_delta", 0))
+        raw["fspf_error_rate_5m"] = _rate_5m(raw.get("fspf_rx_error_packets_delta", 0) + raw.get("fspf_checksum_errors_delta", 0))
+        raw["rscn_total_sent_rate_5m"] = _rate_5m(
+            raw.get("rscn_sw_rscn_sent_delta", 0) +
+            raw.get("rscn_sw_rscn_acc_sent_delta", 0) +
+            raw.get("rscn_sw_rscn_rjt_sent_delta", 0)
+        )
+        raw["zone_reject_rate_5m"] = _rate_5m(
+            raw.get("zone_change_rejects_recvd_delta", 0) +
+            raw.get("zone_merge_rejects_recvd_delta", 0) +
+            raw.get("zone_merge_rejects_sent_delta", 0)
+        )
+        raw["fcns_reject_rate_5m"] = _rate_5m(raw.get("fcns_reject_responses_sent_delta", 0))
+
+        # FLOGI change over 3 polls
+        current_flogi = raw.get("flogi_total", 0)
+        self._flogi_history.append(current_flogi)
+        hist = self._flogi_history.values()
+        if len(hist) >= 3:
+            raw["flogi_change_3poll"] = hist[-1] - hist[0]
+        else:
+            raw["flogi_change_3poll"] = 0
+
+        # FSPF SPF sustained (>0 in last 3 polls)  -- simplified
+        raw["fspf_spf_sustained_3poll"] = 1 if raw.get("fspf_spf_computations_delta", 0) > 0 else 0
+
+        # Instability composites
+        raw["fcdomain_instability_5m"] = _rate_5m(
+            raw.get("fcdomain_disruptive_reconfigs_delta", 0) +
+            raw.get("fcdomain_non_disruptive_reconfigs_delta", 0) +
+            raw.get("fcdomain_principal_switch_selections_delta", 0)
+        )
+        raw["flogi_churn_rate_5m"] = _rate_5m(abs(raw.get("flogi_change_3poll", 0)))
+        raw["fcns_flogi_delta"] = abs(raw.get("fcns_total_entries", 0) - raw.get("flogi_total", 0))
+        raw["fspf_adjacency_instability_5m"] = _rate_5m(
+            raw.get("fspf_nbr_state_transitions_delta", 0) +
+            raw.get("fspf_dead_interval_expiry_delta", 0)
+        )
+        raw["fspf_dead_interval_rate_5m"] = _rate_5m(raw.get("fspf_dead_interval_expiry_delta", 0))
+        raw["fspf_lsdb_change_rate_5m"] = _rate_5m(raw.get("fspf_lsdb_change_count_delta", 0))
+        raw["fcns_dereg_rate_5m"] = _rate_5m(raw.get("fcns_deregistration_requests_received_delta", 0))
+        raw["zone_merge_activity_5m"] = _rate_5m(
+            raw.get("zone_merge_requests_recvd_delta", 0) +
+            raw.get("zone_merge_requests_sent_delta", 0) +
+            raw.get("zone_merge_rejects_recvd_delta", 0) +
+            raw.get("zone_merge_rejects_sent_delta", 0)
+        )
+
+        return raw
+
+
+class SystemResourcesCollector(object):
+    """
+    Collects system resource metrics via cli.cli(), computes derived
+    features (slopes, deltas, sustained-high), z-scores, and runs the
+    system_resources ML model.
+    """
+
+    def __init__(self, poll_interval_sec=60):
+        self._poll_interval = poll_interval_sec
+        self._cpu_history = _RollingBuffer(10)    # ~10 minutes of CPU
+        self._mem_free_history = _RollingBuffer(30)  # ~30 minutes of mem_free
+        self._poll_count = 0
+        self._prev_cpu = None
+        self._sustained_count = 0
+        self._sustained_threshold = 60.0  # CPU% above this is "sustained high"
+
+    def collect_and_score(self):
+        """
+        Full pipeline: CLI -> parse -> derive features -> z-score -> ML.
+
+        Returns:
+            dict with keys:
+                sysres_risk: float 0-1
+                sysres_health: float 0-1
+                raw_features: dict
+                poll_count: int
+        """
+        self._poll_count += 1
+
+        # Collect system resources
+        sysres_raw = _cli("show system resources")
+        sysres = parse_system_resources(sysres_raw)
+
+        # Collect processes (less frequently -- every 5th poll)
+        proc_cpu = {}
+        proc_mem = {}
+        proc_log = {}
+        if self._poll_count % 5 == 1 or self._poll_count <= 1:
+            proc_cpu_raw = _cli("show processes cpu")
+            proc_cpu = parse_processes_cpu(proc_cpu_raw)
+
+            proc_mem_raw = _cli("show processes memory")
+            proc_mem = parse_processes_memory(proc_mem_raw)
+
+        if self._poll_count % 15 == 1 or self._poll_count <= 1:
+            proc_log_raw = _cli("show processes log")
+            proc_log = parse_processes_log(proc_log_raw)
+
+        # Build raw feature dict
+        raw = {}
+        raw["mds_cpu_total_used_pct"] = _safe_float(sysres.get("mds_cpu_total_used_pct", 0))
+        raw["mds_mem_used_pct"] = _safe_float(sysres.get("mds_mem_used_pct", 0))
+        raw["mds_mem_free_kb"] = _safe_float(sysres.get("mds_mem_free_kb", 0))
+        raw["mds_processes_running"] = _safe_float(sysres.get("mds_processes_running", 0))
+        raw["mds_load_avg_1m"] = _safe_float(sysres.get("mds_load_avg_1m", 0))
+        raw["mds_proc_mem_headroom_min"] = _safe_float(
+            proc_mem.get("mds_proc_mem_headroom_min") or
+            sysres.get("mds_proc_mem_headroom_min", 0) or 0
+        )
+        raw["mds_proc_faults_24h"] = _safe_float(
+            proc_log.get("mds_proc_faults_24h", 0)
+        )
+
+        # ---- Derived features ----
+        cpu = raw["mds_cpu_total_used_pct"]
+        self._cpu_history.append(cpu)
+        self._mem_free_history.append(raw["mds_mem_free_kb"])
+
+        # cpu_delta_1poll
+        if self._prev_cpu is not None:
+            raw["cpu_delta_1poll"] = cpu - self._prev_cpu
+        else:
+            raw["cpu_delta_1poll"] = 0.0
+        self._prev_cpu = cpu
+
+        # cpu_slope_10m (linear slope over last 10 polls)
+        cpu_vals = self._cpu_history.values()
+        if len(cpu_vals) >= 3:
+            raw["cpu_slope_10m"] = self._linear_slope(cpu_vals)
+        else:
+            raw["cpu_slope_10m"] = 0.0
+
+        # mem_free_delta_30m_kb
+        mem_vals = self._mem_free_history.values()
+        if len(mem_vals) >= 2:
+            raw["mem_free_delta_30m_kb"] = mem_vals[-1] - mem_vals[0]
+        else:
+            raw["mem_free_delta_30m_kb"] = 0.0
+
+        # mds_cpu_sustained_high_10m_final
+        if cpu >= self._sustained_threshold:
+            self._sustained_count += 1
+        else:
+            self._sustained_count = max(0, self._sustained_count - 1)
+        # Fraction of last 10 polls that were sustained-high
+        total_polls = min(self._poll_count, 10)
+        if total_polls > 0:
+            raw["mds_cpu_sustained_high_10m_final"] = float(self._sustained_count) / float(total_polls)
+        else:
+            raw["mds_cpu_sustained_high_10m_final"] = 0.0
+
+        # ---- Z-score and ML score ----
+        if _sysres_logic is None:
+            return {
+                "sysres_risk": 0.0,
+                "sysres_health": 1.0,
+                "raw_features": raw,
+                "poll_count": self._poll_count,
+                "model_available": False,
+            }
+
+        z_vals = _sysres_logic.z_score_features(raw)
+        risk = _sysres_logic.score(z_vals)
+
+        return {
+            "sysres_risk": float(risk),
+            "sysres_health": max(0.0, min(1.0, 1.0 - float(risk))),
+            "raw_features": raw,
+            "poll_count": self._poll_count,
+            "model_available": True,
+        }
+
+    @staticmethod
+    def _linear_slope(values):
+        """Compute linear regression slope (units per sample). Pure Python."""
+        n = len(values)
+        if n < 2:
+            return 0.0
+        sum_x = 0.0
+        sum_y = 0.0
+        sum_xy = 0.0
+        sum_x2 = 0.0
+        for i in range(n):
+            x = float(i)
+            y = float(values[i])
+            sum_x += x
+            sum_y += y
+            sum_xy += x * y
+            sum_x2 += x * x
+        denom = n * sum_x2 - sum_x * sum_x
+        if abs(denom) < 1e-12:
+            return 0.0
+        return (n * sum_xy - sum_x * sum_y) / denom
+
+
+# ========================== COMPOSITE HEALTH SCORE ==========================
+
+class SwitchHealthScorer(object):
+    """
+    Combines all component risk scores into a single switch health score.
+
+    health = 1 - clamp( sum(weight_i * risk_i), 0, 1 )
+
+    Components:
+      - protocol_health   (from ProtocolHealthCollector)
+      - system_resources   (from SystemResourcesCollector)
+      - slow_drain_*       (from on_switch_inference.score_port, per-port)
+      - oversubscription_* (from on_switch_inference.score_port, per-port)
+      - sfp_transceiver    (not currently on-switch; default risk=0)
+    """
+
+    def __init__(self):
+        self._weights = dict(COMPONENT_WEIGHTS)
+
+    def compute(self, component_risks):
+        """
+        Args:
+            component_risks: dict mapping component name to risk score (0-1).
+                Example:
+                {
+                    "protocol_health": 0.12,
+                    "system_resources": 0.05,
+                    "slow_drain_within_60s": 0.03,
+                    "oversubscription_within_60s": 0.15,
+                    "slow_drain_soon": 0.01,
+                    "oversubscription_soon": 0.08,
+                    "sfp_transceiver_health": 0.0,
+                }
+
+        Returns:
+            dict with:
+                switch_health: float 0-1
+                weighted_risk: float 0-1
+                alert_level: str
+                component_contributions: dict
+                available_components: list
+                missing_components: list
+        """
+        # Determine which components have scores
+        available = {}
+        missing = []
+        for comp, weight in self._weights.items():
+            if comp in component_risks and component_risks[comp] is not None:
+                available[comp] = {
+                    "weight": weight,
+                    "risk": float(component_risks[comp]),
+                }
+            else:
+                missing.append(comp)
+
+        if not available:
+            return {
+                "switch_health": 1.0,
+                "weighted_risk": 0.0,
+                "alert_level": "healthy",
+                "component_contributions": {},
+                "available_components": [],
+                "missing_components": list(self._weights.keys()),
+            }
+
+        # Rebalance weights for available components only
+        total_available_weight = sum(v["weight"] for v in available.values())
+        if total_available_weight < 1e-9:
+            total_available_weight = 1.0
+
+        weighted_risk = 0.0
+        contributions = {}
+        for comp, info in available.items():
+            rebalanced_weight = info["weight"] / total_available_weight
+            contribution = rebalanced_weight * info["risk"]
+            weighted_risk += contribution
+            contributions[comp] = {
+                "risk": info["risk"],
+                "original_weight": info["weight"],
+                "rebalanced_weight": round(rebalanced_weight, 6),
+                "contribution": round(contribution, 6),
+            }
+
+        weighted_risk = max(0.0, min(1.0, weighted_risk))
+        health = 1.0 - weighted_risk
+
+        # Alert level
+        if health >= ALERT_THRESHOLDS["healthy"]:
+            alert = "healthy"
+        elif health >= ALERT_THRESHOLDS["warning"]:
+            alert = "warning"
+        elif health >= ALERT_THRESHOLDS["degraded"]:
+            alert = "degraded"
+        else:
+            alert = "critical"
+
+        return {
+            "switch_health": round(health, 6),
+            "weighted_risk": round(weighted_risk, 6),
+            "alert_level": alert,
+            "component_contributions": contributions,
+            "available_components": sorted(available.keys()),
+            "missing_components": sorted(missing),
+        }
+
+
+# ========================== MAIN SCORER FACADE ==========================
+
+class OnSwitchHealthManager(object):
+    """
+    Top-level manager that orchestrates all health scoring on-switch.
+
+    Usage from mds_ai_custom.py:
+        health_mgr = OnSwitchHealthManager()
+
+        # In the main polling loop:
+        # 1) Protocol health (every ~120s)
+        if cycle_count % protocol_cadence == 0:
+            protocol_result = health_mgr.score_protocol_health()
+
+        # 2) System resources (every ~60s)
+        sysres_result = health_mgr.score_system_resources()
+
+        # 3) After per-port fabric scoring:
+        port_risks = {...}  # from on_switch_inference.score_port()
+        composite = health_mgr.compute_switch_health(
+            port_risks=port_risks,
+        )
+    """
+
+    def __init__(self, protocol_poll_sec=120, sysres_poll_sec=60):
+        self._protocol = ProtocolHealthCollector(poll_interval_sec=protocol_poll_sec)
+        self._sysres = SystemResourcesCollector(poll_interval_sec=sysres_poll_sec)
+        self._composite = SwitchHealthScorer()
+        self._last_protocol = None
+        self._last_sysres = None
+
+    def score_protocol_health(self):
+        """Collect and score protocol health. Returns result dict."""
+        self._last_protocol = self._protocol.collect_and_score()
+        return self._last_protocol
+
+    def score_system_resources(self):
+        """Collect and score system resources. Returns result dict."""
+        self._last_sysres = self._sysres.collect_and_score()
+        return self._last_sysres
+
+    def compute_switch_health(self, port_risks=None):
+        """
+        Compute composite switch health score.
+
+        Args:
+            port_risks: dict from on_switch_inference per-port scoring, e.g.:
+                {
+                    "slow_drain_within_60s": 0.03,
+                    "oversubscription_within_60s": 0.15,
+                    "slow_drain_soon": 0.01,
+                    "oversubscription_soon": 0.08,
+                    "sfp_transceiver_health": 0.0,
+                }
+
+        Returns:
+            Composite health result dict from SwitchHealthScorer.compute()
+        """
+        component_risks = {}
+
+        # Protocol health
+        if self._last_protocol and self._last_protocol.get("model_available"):
+            component_risks["protocol_health"] = self._last_protocol.get("protocol_risk", 0.0)
+
+        # System resources
+        if self._last_sysres and self._last_sysres.get("model_available"):
+            component_risks["system_resources"] = self._last_sysres.get("sysres_risk", 0.0)
+
+        # Per-port / fabric components
+        if port_risks:
+            for key in ("slow_drain_within_60s", "oversubscription_within_60s",
+                        "slow_drain_soon", "oversubscription_soon",
+                        "sfp_transceiver_health"):
+                if key in port_risks:
+                    component_risks[key] = float(port_risks[key])
+
+        return self._composite.compute(component_risks)
+
+    def get_status(self):
+        """Return current health state summary."""
+        status = {
+            "protocol_logic_loaded": _protocol_logic is not None,
+            "sysres_logic_loaded": _sysres_logic is not None,
+            "protocol_polls": self._protocol._poll_count,
+            "sysres_polls": self._sysres._poll_count,
+        }
+        if self._last_protocol:
+            status["last_protocol_health"] = self._last_protocol.get("protocol_health")
+        if self._last_sysres:
+            status["last_sysres_health"] = self._last_sysres.get("sysres_health")
+        return status
+
+
+# ========================== SELF-TEST ==========================
+
+if __name__ == "__main__":
+    print("=== on_switch_health_scorer self-test ===")
+    print("")
+
+    # Test 1: Pure-Python LR scorers loaded?
+    print("protocol_health_logic loaded: %s" % (_protocol_logic is not None))
+    print("system_resources_logic loaded: %s" % (_sysres_logic is not None))
+
+    if _protocol_logic:
+        # Score with all-zero z-features (healthy baseline)
+        z_zeros = [0.0] * len(_protocol_logic.FEATURES)
+        risk_healthy = _protocol_logic.score(z_zeros)
+        print("Protocol health (z=0 baseline): risk=%.4f, health=%.4f" % (risk_healthy, 1.0 - risk_healthy))
+
+        # Score with elevated risk features
+        z_risk = [0.0] * len(_protocol_logic.FEATURES)
+        # Set fcns_reject_responses_sent_delta_z to +3 (high risk)
+        z_risk[19] = 3.0  # fcns_reject_responses_sent_delta_z
+        z_risk[51] = 3.0  # fcns_reject_rate_5m_z
+        risk_bad = _protocol_logic.score(z_risk)
+        print("Protocol health (high FCNS rejects): risk=%.4f, health=%.4f" % (risk_bad, 1.0 - risk_bad))
+
+    if _sysres_logic:
+        z_zeros = [0.0] * len(_sysres_logic.FEATURES)
+        risk_healthy = _sysres_logic.score(z_zeros)
+        print("System resources (z=0 baseline): risk=%.4f, health=%.4f" % (risk_healthy, 1.0 - risk_healthy))
+
+        # High CPU spike
+        z_risk = [0.0] * len(_sysres_logic.FEATURES)
+        z_risk[0] = 3.0  # mds_cpu_total_used_pct_z
+        z_risk[7] = 3.0  # cpu_delta_1poll_z
+        risk_bad = _sysres_logic.score(z_risk)
+        print("System resources (CPU spike): risk=%.4f, health=%.4f" % (risk_bad, 1.0 - risk_bad))
+
+    # Test 2: Composite scorer
+    print("")
+    scorer = SwitchHealthScorer()
+    result = scorer.compute({
+        "protocol_health": 0.05,
+        "system_resources": 0.02,
+        "slow_drain_within_60s": 0.01,
+        "oversubscription_within_60s": 0.03,
+    })
+    print("Composite (healthy): health=%.4f, alert=%s" % (result["switch_health"], result["alert_level"]))
+    print("  contributions: %s" % result["component_contributions"])
+
+    result2 = scorer.compute({
+        "protocol_health": 0.95,
+        "system_resources": 0.80,
+        "slow_drain_within_60s": 0.50,
+    })
+    print("Composite (degraded): health=%.4f, alert=%s" % (result2["switch_health"], result2["alert_level"]))
+
+    print("")
+    print("=== self-test complete ===")

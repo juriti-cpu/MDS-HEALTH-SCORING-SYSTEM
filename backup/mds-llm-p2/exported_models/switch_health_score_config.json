@@ -1,0 +1,2186 @@
+{
+    "inference_pipeline": {
+        "step_1": "Collect per-port telemetry snapshot (fabric features + SFP measurements).",
+        "step_5": "switch_health = weighted_mean(port_health_j) where weight_j = link_util_mean_2m_j (normalised), fallback to uniform mean.",
+        "step_6": "Emit switch_health score + per-component breakdown + top risky ports for dashboard.",
+        "step_3": "port_risk = sum(weight_i * r_i) for i in components   (already \u2264 1.0 by construction).",
+        "step_7": {
+            "action": "Run mds_sysresources_collect.py \u2192 collect metrics \u2192 z-score against host's rolling last-60 polls \u2192 run ML model (logistic regression + isotonic calibration) \u2192 ml_health_score = 1 - P(abnormal). Falls back to rule-based sub-component scoring if model unavailable.",
+            "output": "system_resources_score",
+            "depends_on": "mds_sysresources_collect.py (SSH to switch), system_resources_model.pkl",
+            "name": "system_resources_ml_score"
+        },
+        "step_4": "port_health = 1.0 - port_risk.",
+        "step_2": "Run each component model \u2192 get risk score r_i \u2208 [0,1] per port."
+    },
+    "feature_registry": {
+        "sfp_features_source": "extracted_transceiver_with_sfp_like_features_v2.csv (106 engineered columns via compute_sfp_like_features_from_transceiver.py)",
+        "_note": "All five components share this feature set for fabric signals. SFP component uses its own 106-feature engineered set.",
+        "fabric_features": [
+            "txwait_pct_1s",
+            "txwait_pct_1s_slope_2m",
+            "txwait_std_2m",
+            "slowport_oper_delay_ms",
+            "slowport_count_delta_2m",
+            "credit_not_avail_delta_2m",
+            "tx_b2b_zero_delta_2m",
+            "timeout_discards_delta_2m",
+            "link_util_mean_2m",
+            "link_util_spikiness_2m",
+            "obfl_txwait_delta_ms_2m",
+            "obfl_event_count_2m"
+        ]
+    },
+    "schema_version": "1.0",
+    "weight_summary": {
+        "slow_drain_within_60s": 0.2358,
+        "_total": 1.0,
+        "_weight_status": "CALIBRATED \u2014 median-normalized across all 10 Bayesian shrinkage v4 runs",
+        "_TODO": [
+            "1. Collect incident labels: for each confirmed slow-drain/outage, record which component scores were elevated",
+            "2. Build X=[component_scores], y=[incident_happened] dataset",
+            "3. Fit stacking meta-learner \u2192 use coefficients as weights",
+            "4. Fallback: use equal weights (1/6 each) until incident data exists \u2014 at least provably neutral"
+        ],
+        "sfp_transceiver_health": 0.1904,
+        "protocol_health": 0.2673,
+        "_validation": "sum=1.000000",
+        "_weight_method": "median_normalized_bayesian_shrinkage_v4 \u2014 calibrated 2026-04-09",
+        "oversubscription_within_60s": 0.1417,
+        "system_resources": 0.1648
+    },
+    "alert_thresholds": {
+        "port_slow_drain_alert": 0.06362488818934589,
+        "port_oversub_alert": 0.16426817212460343,
+        "switch_health_critical": 0.4,
+        "switch_health_warning": 0.8,
+        "switch_health_degraded": 0.6,
+        "note": "Port-level thresholds come from operating_target (beta=3, min_recall=0.65) optimisation in respective meta files."
+    },
+    "components": {
+        "slow_drain_within_60s": {
+            "weight": 0.315,
+            "source_model": {
+                "calibration": {
+                    "y": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.009389671361502348,
+                        0.009389671361502348,
+                        0.009389671361502348,
+                        0.009389671361502348,
+                        0.009389671361502348,
+                        0.037383177570093455,
+                        0.056074766355140186,
+                        0.056074766355140186,
+                        0.07511737089201878,
+                        0.07511737089201878,
+                        0.09345794392523364,
+                        0.16355140186915887,
+                        0.1784037558685446,
+                        0.2616822429906542,
+                        0.3644859813084112,
+                        0.514018691588785,
+                        0.6384976525821596,
+                        0.6728971962616822,
+                        0.7850467289719626,
+                        0.9205607476635514,
+                        0.9205607476635514
+                    ],
+                    "bins": 24,
+                    "x": [
+                        0.0,
+                        0.0269348434257022,
+                        0.04351866741386661,
+                        0.05886178742122075,
+                        0.07252943363323194,
+                        0.08553313613982227,
+                        0.0984333977600246,
+                        0.11002106897072081,
+                        0.12002505485869347,
+                        0.12995735070939354,
+                        0.14201796614877307,
+                        0.1576058035045452,
+                        0.1811846644845505,
+                        0.22055824298627286,
+                        0.2716183015000488,
+                        0.33987945027436944,
+                        0.42763892944712795,
+                        0.5121605957074893,
+                        0.5861864074968431,
+                        0.6478525485668629,
+                        0.7004023244873707,
+                        0.7592305484849199,
+                        0.8195363705454185,
+                        0.8655515114685178,
+                        0.9064449524556465,
+                        1.0
+                    ],
+                    "method": "piecewise_linear_monotonic"
+                },
+                "algorithm": "RandomForestClassifier",
+                "alert_eval_file": "exported_models/slowdrain_within_60s_alert_eval.json",
+                "label": "label_slowdrain_within_60s",
+                "meta_file": "exported_models/slowdrain_within_60s_meta.json",
+                "performance": {
+                    "fbeta_beta3": 0.6414,
+                    "precision": 0.5613,
+                    "recall": 0.6517,
+                    "event_recall_alert_eval": 0.303,
+                    "lead_time_p50_sec": 40,
+                    "lead_time_mean_sec": 32,
+                    "auc": 0.8846
+                },
+                "trained_feature_importances": {
+                    "link_util_spikiness_2m": 0.047157,
+                    "txwait_pct_1s_slope_2m": 0.156183,
+                    "obfl_txwait_delta_ms_2m": 0.073345,
+                    "timeout_discards_delta_2m": 0.121238,
+                    "slowport_oper_delay_ms": 0.124304,
+                    "txwait_std_2m": 0.072899,
+                    "link_util_mean_2m": 0.042302,
+                    "txwait_pct_1s": 0.248449
+                },
+                "operating_threshold": 0.36137826557926955
+            },
+            "horizon_sec": 60,
+            "ml_model": {
+                "pr_auc": 0.7563,
+                "best_f1": 0.8189,
+                "positive_class_fraction": 0.0424,
+                "trained_at": "2026-03-13T14:55:15.831810",
+                "roc_auc": 0.9781,
+                "decision_threshold": 0.186,
+                "feature_importances": {
+                    "obfl_txwait_delta_ms_2m": 0.043779,
+                    "credit_not_avail_delta_2m": 0.110842,
+                    "txwait_pct_1s_slope_2m": 0.014982,
+                    "link_util_spikiness_2m": 0.017982,
+                    "tx_b2b_zero_delta_2m": 0.101218,
+                    "link_util_mean_2m": 0.119328,
+                    "timeout_discards_delta_2m": 0.25977,
+                    "slowport_oper_delay_ms": 0.031933,
+                    "slowport_count_delta_2m": 0.023097,
+                    "obfl_event_count_2m": 0.108566,
+                    "txwait_std_2m": 0.050359,
+                    "txwait_pct_1s": 0.118144
+                },
+                "brier_score": 0.0179,
+                "note": "Trained on improved synthetic data with realistic distributions"
+            },
+            "scoring_note": "Use calibrated probability output directly as risk score [0,1].",
+            "risk_direction": "higher_is_worse",
+            "description": "Probability that a slow-drain event will start within the NEXT 60 seconds on this port. Highest urgency signal."
+        },
+        "protocol_health": {
+            "description": "Protocol / control-plane health: monitors FSPF stability, RSCN storms, zone merge failures, FCNS errors, FLOGI churn, SMA alarms, and FCDOMAIN instability.",
+            "ml_model": {
+                "pr_auc": 0.9834,
+                "algorithm": "RandomForestClassifier(n_estimators=100, max_depth=12, class_weight=balanced)",
+                "trained_at": "2026-03-16T07:14:59.599870+00:00",
+                "brier_score": 0.0258,
+                "ml_enabled": true,
+                "fallback_norm_params": {
+                    "power_margin_pct": {
+                        "mean": 100.0,
+                        "std": 1.0
+                    },
+                    "fcns_total_entries": {
+                        "mean": 2.312594,
+                        "std": 2.615759
+                    },
+                    "env_cpu_temp": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_assigned_fcids": {
+                        "mean": 9.337331,
+                        "std": 3.771234
+                    },
+                    "log_zone_events": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "system_uptime_seconds": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_status_init": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_spf_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sma_total_events": {
+                        "mean": 79.638681,
+                        "std": 113.753863
+                    },
+                    "rscn_scr_entries": {
+                        "mean": 0.667166,
+                        "std": 0.471404
+                    },
+                    "zone_active_db_zones": {
+                        "mean": 1.008996,
+                        "std": 0.817059
+                    },
+                    "sfp_rx_power_margin_dBm": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcns_queries_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_fan_all_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_cpu_idle_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_sw_rscn_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_temperature_C": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_tx_fault_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_intf_tx_hello_total_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcns_dereg_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_rscn_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_severity_4_warning": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_cpu_user_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_total": {
+                        "mean": 1.325337,
+                        "std": 1.242775
+                    },
+                    "fc2_total_txpkts_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_non_disruptive_reconfigs_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_cpu_kernel_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_asic_temp_max": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_timeout_discards_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_sw_rscn_acc_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_mem_used_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "cpu_history_5m_avg_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_lsr_maxage": {
+                        "mean": 0.329085,
+                        "std": 0.470057
+                    },
+                    "fc2_total_txerr_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_tx_retransmitted_lsu_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_rscn_acc_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_total_rxpkts_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_input_errors_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_output_discards_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_input_bytes_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_rx_hello_delta": {
+                        "mean": 5.931784,
+                        "std": 4.911886
+                    },
+                    "sfp_rx_warn_low_dBm": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_bb_tx_remaining": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_bb_rx_credit": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_bb_tx_credit": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_mem_total_kb": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_sensor_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_cpu_total_used_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_intf_cost_min": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_free_fcids": {
+                        "mean": 154152.557721,
+                        "std": 124053.462621
+                    },
+                    "fc2_port_up": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_cswr_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_db_path_diversity": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_spf_sustained_3poll": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_spf_computations_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_power_capacity_w": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_active_db_available": {
+                        "mean": 0.332834,
+                        "std": 0.471404
+                    },
+                    "fspf_error_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcns_queries_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_bb_tx_lp_remaining": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_drop_total_rxdrop_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_processes_total": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_distinct_facilities": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_distinct_port_names": {
+                        "mean": 1.325337,
+                        "std": 1.242775
+                    },
+                    "env_psu_absent": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_tx_lsa_delta": {
+                        "mean": 0.043478,
+                        "std": 0.204008
+                    },
+                    "mds_processes_running": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_sw_rscn_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_output_ols_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_crc_fcs_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sma_warning_events": {
+                        "mean": 3.949025,
+                        "std": 5.640687
+                    },
+                    "env_inlet_temp_max": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "acct_distinct_sources": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_state_stable": {
+                        "mean": 1.0,
+                        "std": 1.0
+                    },
+                    "sfp_rx_alarm_low_dBm": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sys_health_test_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_severity_1_alert": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sma_distinct_entities": {
+                        "mean": 0.329085,
+                        "std": 0.470057
+                    },
+                    "intf_error_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_sync_losses_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_tx_power_dBm": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_rx_lsa_delta": {
+                        "mean": 0.043478,
+                        "std": 0.204008
+                    },
+                    "sfp_current_mA": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_rscn_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_input_frames_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_status_up": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_disruptive_reconfigs_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "module_active": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_psu_total": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_merge_requests_recvd_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_intf_rx_hello_total_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_severity_2_critical": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_present": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_drop_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_sensor_ok_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_load_avg_1m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_merge_status_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcns_rscns_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_merge_requests_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_local_domain_id": {
+                        "mean": 418.041979,
+                        "std": 444.810947
+                    },
+                    "intf_ctr_input_rate_bps": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_full_db_zonesets": {
+                        "mean": 0.338081,
+                        "std": 0.473234
+                    },
+                    "intf_ctr_output_frames_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_fan_absent": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_link_failures_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_status_other": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_psu_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_total_ports": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_voltage_V": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_zone_drops_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "cpu_load_trend_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_flogi_distinct_vsans": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_tx_hello_delta": {
+                        "mean": 5.925787,
+                        "std": 4.90278
+                    },
+                    "sys_health_all_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_intf_distinct_neighbor_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_temp_minor_margin_min": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_db_distinct_neighbors": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_change_3poll": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_interfaces_with_logins": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_cswr_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_fc2_events": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_max_per_interface": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_mem_free_kb": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_fan_total": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "link_flap_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sma_distinct_counters": {
+                        "mean": 0.987256,
+                        "std": 1.410172
+                    },
+                    "acct_distinct_users": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_total_sent_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_rx_degraded_3poll": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_output_errors_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_error_burst_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_power_redundancy_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_mode_F": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_operational_up": {
+                        "mean": 1.0,
+                        "std": 1.0
+                    },
+                    "rscn_rscn_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_total_txdrop_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_output_rate_bps": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_drop_total_txerr_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_outlet_temp_max": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_load_avg_15m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_signal_losses_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_status_sfpAbsent": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_mode_TE": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sma_policy_with_events": {
+                        "mean": 0.329085,
+                        "std": 0.470057
+                    },
+                    "zone_reject_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_severity_3_error": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_distinct_node_names": {
+                        "mean": 0.996252,
+                        "std": 0.813881
+                    },
+                    "fspf_db_domain_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_principal_switch_selections_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_mem_used_kb": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_rx_error_packets_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_mode_enhanced": {
+                        "mean": 0.338081,
+                        "std": 0.473234
+                    },
+                    "sma_falling_events": {
+                        "mean": 13.163418,
+                        "std": 18.802291
+                    },
+                    "fc2_total_rxdrop_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcns_flogi_delta": {
+                        "mean": 0.987256,
+                        "std": 1.410172
+                    },
+                    "intf_brief_up_ports": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_distribute_full": {
+                        "mean": 0.338081,
+                        "std": 0.473234
+                    },
+                    "intf_brief_status_trunking": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sfp_rx_power_dBm": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_tx_lsu_delta": {
+                        "mean": 0.043478,
+                        "std": 0.204008
+                    },
+                    "zone_full_db_bytes": {
+                        "mean": 349.838081,
+                        "std": 316.120089
+                    },
+                    "fcns_reject_responses_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "cpu_history_1m_avg_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sys_health_running": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_intf_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_credit_loss_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mem_pressure_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_default_permit": {
+                        "mean": 0.338081,
+                        "std": 0.473234
+                    },
+                    "fspf_intf_cost_max": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_flogi_entry_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_fspf_events": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_merge_activity_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_used_port_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_bb_rx_remaining": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_power_allocated_w": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_change_rejects_recvd_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_rscn_acc_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_intf_full_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_db_total_links": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_lsdb_change_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_sw_rscn_acc_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_distribution_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "module_total": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_checksum_errors_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_full_db_zones": {
+                        "mean": 0.338081,
+                        "std": 0.473234
+                    },
+                    "fspf_rx_lsu_delta": {
+                        "mean": 0.043478,
+                        "std": 0.204008
+                    },
+                    "fc2_very_bad_frames_rx_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_lsr_count": {
+                        "mean": 3.014243,
+                        "std": 1.419701
+                    },
+                    "intf_ctr_output_bytes_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_port_down": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "cpu_history_15m_avg_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_total_lines": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_status_down": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_fan_ok": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_vsan_total": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "cpu_history_peak_60s_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_fib_drops_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_active_db_bytes": {
+                        "mean": 55.151424,
+                        "std": 44.123942
+                    },
+                    "zone_merge_rejects_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "sma_alarm_events": {
+                        "mean": 62.526237,
+                        "std": 89.310884
+                    },
+                    "fcns_rscns_received_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_power_available_w": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_adjacency_instability_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_reserved_fcids": {
+                        "mean": 2.352324,
+                        "std": 1.892935
+                    },
+                    "intf_brief_port_utilization_pct": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcns_reject_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fcdomain_instability_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "zone_merge_rejects_recvd_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "log_link_events": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_port_total": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_load_avg_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fspf_dead_interval_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_ctr_input_ols_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "fc2_drop_total_txdrop_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "env_temp_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "intf_brief_error_state_count": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "rscn_sw_rscn_rjt_sent_delta": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "flogi_churn_rate_5m": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    }
+                },
+                "health_score_formula": "ml_health_score = 1 - P(abnormal | z_features)",
+                "type": "random_forest_isotonic_calibrated",
+                "input_features": [
+                    "flogi_total_z",
+                    "flogi_distinct_port_names_z",
+                    "flogi_distinct_node_names_z",
+                    "flogi_interfaces_with_logins_z",
+                    "flogi_max_per_interface_z",
+                    "fcns_total_entries_z",
+                    "rscn_scr_entries_z",
+                    "fspf_operational_up_z",
+                    "fspf_lsr_count_z",
+                    "fspf_lsr_maxage_z",
+                    "fcdomain_free_fcids_z",
+                    "fcdomain_assigned_fcids_z",
+                    "fcdomain_reserved_fcids_z",
+                    "sma_total_events_z",
+                    "sma_alarm_events_z",
+                    "sma_warning_events_z",
+                    "sma_falling_events_z",
+                    "sma_distinct_counters_z",
+                    "sma_distinct_entities_z",
+                    "sma_policy_with_events_z",
+                    "mds_load_avg_1m_z",
+                    "mds_load_avg_5m_z",
+                    "mds_load_avg_15m_z",
+                    "mds_processes_total_z",
+                    "mds_processes_running_z",
+                    "mds_cpu_user_pct_z",
+                    "mds_cpu_kernel_pct_z",
+                    "mds_cpu_idle_pct_z",
+                    "mds_cpu_total_used_pct_z",
+                    "mds_mem_total_kb_z",
+                    "mds_mem_used_kb_z",
+                    "mds_mem_free_kb_z",
+                    "mds_mem_used_pct_z",
+                    "cpu_history_1m_avg_pct_z",
+                    "cpu_history_5m_avg_pct_z",
+                    "cpu_history_15m_avg_pct_z",
+                    "cpu_history_peak_60s_pct_z",
+                    "fspf_db_domain_count_z",
+                    "fspf_db_total_links_z",
+                    "fspf_db_path_diversity_z",
+                    "fspf_db_distinct_neighbors_z",
+                    "fspf_local_domain_id_z",
+                    "fspf_intf_count_z",
+                    "fspf_intf_full_count_z",
+                    "fspf_intf_cost_min_z",
+                    "fspf_intf_cost_max_z",
+                    "fspf_intf_distinct_neighbor_count_z",
+                    "intf_brief_total_ports_z",
+                    "intf_brief_up_ports_z",
+                    "intf_brief_used_port_count_z",
+                    "intf_brief_port_utilization_pct_z",
+                    "intf_brief_error_state_count_z",
+                    "intf_brief_mode_F_z",
+                    "intf_brief_mode_TE_z",
+                    "intf_brief_status_up_z",
+                    "intf_brief_status_trunking_z",
+                    "intf_brief_status_down_z",
+                    "intf_brief_status_sfpAbsent_z",
+                    "intf_brief_status_init_z",
+                    "intf_brief_status_other_z",
+                    "fc2_port_total_z",
+                    "fc2_port_up_z",
+                    "fc2_port_down_z",
+                    "fc2_flogi_entry_count_z",
+                    "fc2_flogi_distinct_vsans_z",
+                    "intf_bb_tx_credit_z",
+                    "intf_bb_rx_credit_z",
+                    "intf_bb_rx_remaining_z",
+                    "intf_bb_tx_remaining_z",
+                    "intf_bb_tx_lp_remaining_z",
+                    "sfp_present_z",
+                    "sfp_rx_power_dBm_z",
+                    "sfp_tx_power_dBm_z",
+                    "sfp_temperature_C_z",
+                    "sfp_voltage_V_z",
+                    "sfp_current_mA_z",
+                    "sfp_rx_power_margin_dBm_z",
+                    "sfp_tx_fault_count_z",
+                    "sfp_rx_alarm_low_dBm_z",
+                    "sfp_rx_warn_low_dBm_z",
+                    "env_sensor_count_z",
+                    "env_sensor_ok_count_z",
+                    "env_inlet_temp_max_z",
+                    "env_outlet_temp_max_z",
+                    "env_asic_temp_max_z",
+                    "env_cpu_temp_z",
+                    "env_temp_minor_margin_min_z",
+                    "log_total_lines_z",
+                    "log_severity_1_alert_z",
+                    "log_severity_2_critical_z",
+                    "log_severity_3_error_z",
+                    "log_severity_4_warning_z",
+                    "log_fc2_events_z",
+                    "log_zone_events_z",
+                    "log_link_events_z",
+                    "log_fspf_events_z",
+                    "log_distinct_facilities_z",
+                    "intf_ctr_input_rate_bps_z",
+                    "intf_ctr_output_rate_bps_z",
+                    "fcns_rscns_received_delta_z",
+                    "fcns_queries_received_delta_z",
+                    "fcns_rscns_sent_delta_z",
+                    "fcns_queries_sent_delta_z",
+                    "fcns_reject_responses_sent_delta_z",
+                    "rscn_sw_rscn_sent_delta_z",
+                    "rscn_sw_rscn_received_delta_z",
+                    "rscn_sw_rscn_acc_sent_delta_z",
+                    "rscn_sw_rscn_acc_received_delta_z",
+                    "rscn_sw_rscn_rjt_sent_delta_z",
+                    "rscn_rscn_sent_delta_z",
+                    "rscn_rscn_received_delta_z",
+                    "rscn_rscn_acc_sent_delta_z",
+                    "rscn_rscn_acc_received_delta_z",
+                    "rscn_cswr_sent_delta_z",
+                    "rscn_cswr_received_delta_z",
+                    "fspf_spf_computations_delta_z",
+                    "fspf_tx_retransmitted_lsu_delta_z",
+                    "fspf_rx_error_packets_delta_z",
+                    "fspf_checksum_errors_delta_z",
+                    "fspf_tx_hello_delta_z",
+                    "fspf_rx_hello_delta_z",
+                    "fspf_tx_lsu_delta_z",
+                    "fspf_rx_lsu_delta_z",
+                    "fspf_tx_lsa_delta_z",
+                    "fspf_rx_lsa_delta_z",
+                    "fspf_intf_rx_hello_total_delta_z",
+                    "fspf_intf_tx_hello_total_delta_z",
+                    "fcdomain_disruptive_reconfigs_delta_z",
+                    "fcdomain_non_disruptive_reconfigs_delta_z",
+                    "fcdomain_principal_switch_selections_delta_z",
+                    "zone_rscn_sent_delta_z",
+                    "zone_change_rejects_recvd_delta_z",
+                    "zone_merge_requests_recvd_delta_z",
+                    "zone_merge_requests_sent_delta_z",
+                    "zone_merge_rejects_recvd_delta_z",
+                    "zone_merge_rejects_sent_delta_z",
+                    "intf_ctr_input_frames_delta_z",
+                    "intf_ctr_output_frames_delta_z",
+                    "intf_ctr_input_bytes_delta_z",
+                    "intf_ctr_output_bytes_delta_z",
+                    "intf_ctr_input_errors_delta_z",
+                    "intf_ctr_crc_fcs_delta_z",
+                    "intf_ctr_output_discards_delta_z",
+                    "intf_ctr_output_errors_delta_z",
+                    "intf_ctr_zone_drops_delta_z",
+                    "intf_ctr_fib_drops_delta_z",
+                    "intf_ctr_timeout_discards_delta_z",
+                    "intf_ctr_credit_loss_delta_z",
+                    "intf_ctr_link_failures_delta_z",
+                    "intf_ctr_sync_losses_delta_z",
+                    "intf_ctr_signal_losses_delta_z",
+                    "intf_ctr_input_ols_delta_z",
+                    "intf_ctr_output_ols_delta_z",
+                    "fc2_total_txpkts_delta_z",
+                    "fc2_total_rxpkts_delta_z",
+                    "fc2_total_txdrop_delta_z",
+                    "fc2_total_rxdrop_delta_z",
+                    "fc2_total_txerr_delta_z",
+                    "fc2_very_bad_frames_rx_delta_z",
+                    "fc2_drop_total_txdrop_delta_z",
+                    "fc2_drop_total_rxdrop_delta_z",
+                    "fc2_drop_total_txerr_delta_z",
+                    "fspf_spf_rate_5m_z",
+                    "fspf_error_rate_5m_z",
+                    "rscn_total_sent_rate_5m_z",
+                    "zone_reject_rate_5m_z",
+                    "fcns_reject_rate_5m_z",
+                    "flogi_change_3poll_z",
+                    "fspf_spf_sustained_3poll_z",
+                    "fcdomain_instability_5m_z",
+                    "flogi_churn_rate_5m_z",
+                    "fcns_flogi_delta_z",
+                    "fspf_adjacency_instability_5m_z",
+                    "fspf_dead_interval_rate_5m_z",
+                    "fspf_lsdb_change_rate_5m_z",
+                    "fcns_dereg_rate_5m_z",
+                    "zone_merge_activity_5m_z",
+                    "intf_error_rate_5m_z",
+                    "link_flap_rate_5m_z",
+                    "fc2_drop_rate_5m_z",
+                    "log_error_burst_5m_z",
+                    "sfp_rx_degraded_3poll_z",
+                    "env_temp_delta_z",
+                    "power_margin_pct_z",
+                    "mem_pressure_pct_z",
+                    "cpu_load_trend_5m_z",
+                    "fcdomain_state_stable_z",
+                    "zone_default_permit_z",
+                    "zone_active_db_available_z",
+                    "zone_mode_enhanced_z",
+                    "zone_distribute_full_z",
+                    "zone_full_db_bytes_z",
+                    "zone_active_db_bytes_z",
+                    "zone_full_db_zones_z",
+                    "zone_active_db_zones_z",
+                    "zone_full_db_zonesets_z",
+                    "zone_merge_status_ok_z",
+                    "zone_distribution_ok_z",
+                    "fc2_vsan_total_z",
+                    "acct_distinct_users_z",
+                    "acct_distinct_sources_z",
+                    "module_total_z",
+                    "module_active_z",
+                    "sys_health_all_ok_z",
+                    "sys_health_running_z",
+                    "sys_health_test_count_z",
+                    "system_uptime_seconds_z",
+                    "env_fan_total_z",
+                    "env_fan_ok_z",
+                    "env_fan_absent_z",
+                    "env_fan_all_ok_z",
+                    "env_psu_total_z",
+                    "env_psu_ok_z",
+                    "env_psu_absent_z",
+                    "env_power_capacity_w_z",
+                    "env_power_allocated_w_z",
+                    "env_power_available_w_z",
+                    "env_power_redundancy_ok_z"
+                ],
+                "normalization": {
+                    "min_polls_required": 10,
+                    "fallback": "fleet_wide_from_training",
+                    "norm_window_polls": 60,
+                    "strategy": "rolling_per_host",
+                    "note": "At inference time, compute mean/std from the last norm_window_polls readings FOR THIS HOST. When a host has fewer than min_polls_required, use fallback_norm_params (fleet-wide stats from training)."
+                },
+                "decision_threshold": 0.929825,
+                "note": "ml_health_score = 1 - P(abnormal). RandomForest with 218 features exported via m2cgen. Inputs are z-scored using rolling per-host stats. Trained on 3091-row dataset with hard negatives and healthy-only normalization."
+            },
+            "sub_components": {
+                "fspf_instability": {
+                    "description": "FSPF SPF recomputation storms, error packets, checksum failures"
+                },
+                "sma_alarm": {
+                    "description": "SMA alarm event spikes (threshold-crossing monitor)"
+                },
+                "fcdomain_instability": {
+                    "description": "FC domain disruptive reconfigs, principal switch elections"
+                },
+                "port_flap": {
+                    "description": "Port flap instability (link_flap_rate, intf init/error state spikes)"
+                },
+                "fcns_errors": {
+                    "description": "FCNS reject response spikes + deregistration storms (name-server errors)"
+                },
+                "zone_failure": {
+                    "description": "Zone change/merge reject spikes, active DB unavailable"
+                },
+                "fc2_drops": {
+                    "description": "FC2 layer drop storms (tx/rx drops, tx errors, port down/up flaps, FLOGI churn)"
+                },
+                "fspf_adjacency_loss": {
+                    "description": "FSPF adjacency loss (dead interval expiry + neighbor transitions)"
+                },
+                "rscn_storm": {
+                    "description": "RSCN notification storms (SW-RSCN + non-SW-RSCN + CSWR bursts)"
+                },
+                "link_errors": {
+                    "description": "Link-layer errors (CRC/FCS, signal/sync loss, credit loss, output errors, FIB drops)"
+                },
+                "flogi_loss": {
+                    "description": "FLOGI session drops (device logout events)"
+                },
+                "multi_protocol_cascade": {
+                    "description": "Multi-protocol simultaneous failure (FSPF+RSCN+FCNS+Zone+FCDOMAIN)"
+                },
+                "sfp_degraded": {
+                    "description": "SFP transceiver degradation (Rx/Tx power margin, temperature, voltage, current)"
+                },
+                "env_power": {
+                    "description": "PSU failure / power redundancy lost / insufficient power budget"
+                },
+                "zone_merge_failure": {
+                    "description": "Zone merge failure (merge_status=failure, distribution error)"
+                },
+                "env_thermal": {
+                    "description": "Environment over-temperature / sensor failure / fan degradation"
+                }
+            },
+            "scoring_mode": "ml"
+        },
+        "oversubscription_within_180s": {
+            "ml_model": {
+                "pr_auc": 0.6869,
+                "best_f1": 0.7051,
+                "positive_class_fraction": 0.1257,
+                "trained_at": "2026-03-13T14:55:17.370870",
+                "roc_auc": 0.8358,
+                "decision_threshold": 0.6538,
+                "feature_importances": {
+                    "obfl_txwait_delta_ms_2m": 0.100899,
+                    "credit_not_avail_delta_2m": 0.046249,
+                    "txwait_pct_1s_slope_2m": 0.045115,
+                    "link_util_spikiness_2m": 0.05995,
+                    "tx_b2b_zero_delta_2m": 0.056956,
+                    "link_util_mean_2m": 0.230247,
+                    "timeout_discards_delta_2m": 0.088862,
+                    "slowport_oper_delay_ms": 0.020108,
+                    "slowport_count_delta_2m": 0.019591,
+                    "obfl_event_count_2m": 0.170885,
+                    "txwait_std_2m": 0.099948,
+                    "txwait_pct_1s": 0.06119
+                },
+                "brier_score": 0.0632,
+                "note": "Trained on improved synthetic data with realistic distributions"
+            }
+        },
+        "sfp_transceiver_health": {
+            "weight": 0.27,
+            "source_model": {
+                "meta_file": "transceiver_eval_transceiver_engineered/transceiver_port_status_ok_vs_failing_meta_20260211_113609.json",
+                "eval_folder": "transceiver_eval_transceiver_engineered",
+                "data_csv": "extracted_transceiver_with_sfp_like_features_v2.csv",
+                "performance": {
+                    "random_forest": {
+                        "mcc": 0.093,
+                        "accuracy": 0.832,
+                        "f1": 0.908,
+                        "recall": 0.989
+                    },
+                    "time_series_window": {
+                        "mcc": 0.413,
+                        "accuracy": 0.856,
+                        "f1": 0.916,
+                        "recall": 0.945
+                    }
+                },
+                "trained_feature_importances": {
+                    "time_series_window_all106": {
+                        "overall_margin_score": 0.002638957780186,
+                        "power_budget_usage_pct": 0.000871385105518,
+                        "current_margin_pct": 0.002768662840845,
+                        "temp_margin_high_pct": 0.001942991317197,
+                        "volt_headroom_high": 0.000914164162409,
+                        "rx_pwr_headroom_low_db": 0.00065397060988,
+                        "current_volatility": 0.000396150842808,
+                        "laser_bias_efficiency": 0.000351538452273,
+                        "volt_margin_high_pct": 0.000457024103043,
+                        "rx_power_ema_diff": 0.000328138255492,
+                        "volt_headroom_low": 0.0,
+                        "tx_pwr_margin_pct": 0.00246267030995,
+                        "is_lane_port": 0.000344443896475,
+                        "volt_high_alarm": 0.000313345580249,
+                        "temp_warn_proximity": 0.002821318790877,
+                        "tx_pwr_headroom_low_db": 0.000784561554212,
+                        "temp_margin_pct": 0.000463289626874,
+                        "rx_power": 0.002220285369871,
+                        "link_budget_usage_pct": 0.000616923979193,
+                        "volt_warn_proximity": 0.00106751710279,
+                        "curr_margin_low_pct": 0.002897116678474,
+                        "tx_pwr_margin_low_pct": 0.003729386143687,
+                        "temp_trend_direction": 0.000193040089494,
+                        "power_consumption_mw": 0.002221048020652,
+                        "curr_margin_pct": 0.002231507813941,
+                        "tx_fault_count": 0.002085011707346,
+                        "rx_pwr_warn_proximity": 0.003543889521276,
+                        "los_duration_ms": 0.002171925794902,
+                        "volt_high_warn": 0.000377563585929,
+                        "tx_power_margin_dbm": 0.004335712307984,
+                        "curr_low_alarm": 0.001379077109099,
+                        "current_rate_of_change": 0.001791125092868,
+                        "rx_power_margin_dbm": 0.002871761679648,
+                        "volt_low_warn": 0.000452915172288,
+                        "volt_low_alarm": 0.000136654796626,
+                        "current_acceleration": 0.000751186577437,
+                        "thermal_health_score": 0.000401032898469,
+                        "rx_pwr_margin_low_pct": 0.000621072404271,
+                        "tx_pwr_high_warn": 0.001502461280267,
+                        "power_budget_remaining_db": 0.001393947580929,
+                        "curr_margin_high_pct": 0.00109641345962,
+                        "voltage_margin_pct": 0.000785546910637,
+                        "voltage_volatility": 0.000453739607445,
+                        "current": 0.002304009806854,
+                        "volt_margin_low_pct": 0.000718781955533,
+                        "rx_pwr_margin_high_pct": 0.002091134215611,
+                        "total_error_count": 0.004169888942312,
+                        "curr_high_warn": 0.000804759199298,
+                        "temp_headroom_high": 0.001357533606256,
+                        "voltage": 0.001969410034613,
+                        "temp_margin_low_pct": 0.003952262615321,
+                        "is_fc_port": 0.000132940943616,
+                        "optical_loss_db": 0.000436745731249,
+                        "curr_high_alarm": 0.002322386206639,
+                        "volt_margin_pct": 0.001021052697675,
+                        "rx_pwr_low_warn": 0.000853613128556,
+                        "rx_link_failures": 0.000148970458079,
+                        "rx_power_volatility": 0.000687438651448,
+                        "rx_pwr_high_alarm": 0.001785525775582,
+                        "optical_health_score": 0.0024853575611,
+                        "curr_warn_proximity": 0.000520340917307,
+                        "temp_high_alarm": 0.001097680704976,
+                        "voltage_stability_index": 0.000284161747898,
+                        "tx_power": 0.002467920119157,
+                        "rx_sync_losses": 0.001273093007829,
+                        "tx_pwr_low_alarm": 0.002428982943799,
+                        "rx_pwr_high_warn": 0.001131187445998,
+                        "tx_pwr_high_alarm": 0.000604147342138,
+                        "tx_rx_power_ratio_linear": 0.0,
+                        "power_budget_used_db": 0.000527540903609,
+                        "tx_pwr_warn_proximity": 0.005270725678102,
+                        "curr_low_warn": 0.00072694527648,
+                        "thermal_power_density": 0.001953368616875,
+                        "link_loss_db": 0.000715555356443,
+                        "is_ethernet_port": 6.3386435075e-05,
+                        "curr_headroom_low": 0.00288026966703,
+                        "criticality_score": 0.0,
+                        "temp_headroom_low": 0.00336535142909,
+                        "power_efficiency_pct": 0.000145646165454,
+                        "temp_volatility": 0.00163944746037,
+                        "rx_power_acceleration": 0.000549398238274,
+                        "rx_pwr_headroom_high_db": 0.001760009368008,
+                        "rx_invalid_words": 0.001426829161089,
+                        "error_severity_score": 0.002849501264035,
+                        "rx_power_rate_of_change": 0.001306402945185,
+                        "health_trend_score": 0.001042286599405,
+                        "rx_power_trend_direction": 0.000247156661836,
+                        "temp_rate_of_change": 0.000991353479337,
+                        "temp_ema_diff": 0.000566193090518,
+                        "electrical_health_score": 0.00042782825644,
+                        "temp_low_alarm": 0.000534479614736,
+                        "margin_degradation_rate": 0.001909960739004,
+                        "tx_pwr_headroom_high_db": 0.005431970962595,
+                        "temp_acceleration": 0.000401229141835,
+                        "temp_low_warn": 0.001025260508326,
+                        "curr_headroom_high": 0.002185220777166,
+                        "rx_signal_losses": 0.00043319878301,
+                        "rx_invalid_crcs": 0.00350017654101,
+                        "power_budget_db": 0.000828006739878,
+                        "tx_power_volatility": 0.000693630502045,
+                        "tx_pwr_low_warn": 0.000557465315258,
+                        "temperature": 0.002922688937436,
+                        "rx_pwr_margin_pct": 0.000495760768541,
+                        "tx_pwr_margin_high_pct": 0.003328357578919,
+                        "rx_pwr_low_alarm": 0.0012505664197,
+                        "temp_high_warn": 0.000284303581661
+                    },
+                    "random_forest_all106": {
+                        "overall_margin_score": 0.023054114621454,
+                        "power_budget_usage_pct": 0.005193023274822,
+                        "current_margin_pct": 0.021269043149937,
+                        "temp_margin_high_pct": 0.009360430157497,
+                        "volt_headroom_high": 0.006773322981505,
+                        "rx_pwr_headroom_low_db": 0.012670274084569,
+                        "current_volatility": 0.005590084506291,
+                        "laser_bias_efficiency": 0.012320272962368,
+                        "volt_margin_high_pct": 0.005078892986492,
+                        "rx_power_ema_diff": 0.005747730013659,
+                        "volt_headroom_low": 0.003243020437102,
+                        "tx_pwr_margin_pct": 0.017179144715675,
+                        "is_lane_port": 0.000571637542642,
+                        "volt_high_alarm": 0.000793650419198,
+                        "temp_warn_proximity": 0.007733284779048,
+                        "tx_pwr_headroom_low_db": 0.019075275559653,
+                        "temp_margin_pct": 0.009647653337354,
+                        "rx_power": 0.020596488253201,
+                        "link_budget_usage_pct": 0.005653486443731,
+                        "volt_warn_proximity": 0.00635833412761,
+                        "temp_trend_direction": 0.001417514250572,
+                        "tx_pwr_margin_low_pct": 0.014424549574832,
+                        "curr_margin_low_pct": 0.011370597018589,
+                        "power_consumption_mw": 0.011949837302,
+                        "curr_margin_pct": 0.019713473188929,
+                        "tx_fault_count": 0.007643641907404,
+                        "rx_pwr_warn_proximity": 0.022828196683815,
+                        "los_duration_ms": 0.003471956229219,
+                        "volt_high_warn": 0.0033239468354,
+                        "tx_power_margin_dbm": 0.022992259255889,
+                        "temp_rate_of_change": 0.006583029247983,
+                        "current_rate_of_change": 0.005611485644561,
+                        "rx_power_margin_dbm": 0.01211662843654,
+                        "volt_low_warn": 0.002784171354888,
+                        "volt_low_alarm": 0.000757499431068,
+                        "current_acceleration": 0.005075592864685,
+                        "thermal_health_score": 0.008702712045571,
+                        "rx_pwr_margin_low_pct": 0.015585666163293,
+                        "tx_pwr_high_warn": 0.003647830942376,
+                        "power_budget_remaining_db": 0.010529319503639,
+                        "curr_margin_high_pct": 0.029561506314449,
+                        "voltage_margin_pct": 0.00366890598399,
+                        "voltage_volatility": 0.003533294280297,
+                        "current": 0.01602859880732,
+                        "volt_margin_low_pct": 0.003583926132215,
+                        "volt_margin_pct": 0.005894782554025,
+                        "total_error_count": 0.013093867696548,
+                        "curr_high_warn": 0.006774575086501,
+                        "temp_headroom_high": 0.010110729423515,
+                        "voltage": 0.002845335387687,
+                        "temp_margin_low_pct": 0.015408043401702,
+                        "is_fc_port": 0.000495431846832,
+                        "optical_loss_db": 0.011560910312071,
+                        "curr_high_alarm": 0.006645840209135,
+                        "rx_pwr_margin_high_pct": 0.023705546553291,
+                        "rx_pwr_low_warn": 0.003110261563494,
+                        "rx_link_failures": 0.001792598318043,
+                        "rx_power_volatility": 0.004737523559138,
+                        "rx_pwr_high_alarm": 0.009845371140312,
+                        "optical_health_score": 0.025300644714405,
+                        "curr_warn_proximity": 0.026949610601256,
+                        "temp_high_alarm": 0.003233339062674,
+                        "voltage_stability_index": 0.004560706011964,
+                        "tx_power": 0.017905219153487,
+                        "rx_sync_losses": 0.0037744620241,
+                        "tx_pwr_low_alarm": 0.00744024013829,
+                        "rx_pwr_high_warn": 0.004886780194257,
+                        "tx_pwr_high_alarm": 0.008453402797622,
+                        "tx_rx_power_ratio_linear": 0.007862535910874,
+                        "power_budget_used_db": 0.006945722791494,
+                        "tx_pwr_warn_proximity": 0.016012198699767,
+                        "curr_low_warn": 0.004008350649722,
+                        "thermal_power_density": 0.010191312681266,
+                        "link_loss_db": 0.002824302819435,
+                        "is_ethernet_port": 0.00034462373601,
+                        "curr_headroom_low": 0.009096330726692,
+                        "criticality_score": 0.038777779472452,
+                        "temp_headroom_low": 0.01777862051253,
+                        "power_efficiency_pct": 0.004148323259945,
+                        "temp_volatility": 0.00480558108928,
+                        "rx_power_acceleration": 0.005044965806822,
+                        "rx_pwr_headroom_high_db": 0.020798323250237,
+                        "rx_invalid_words": 0.010640513046911,
+                        "error_severity_score": 0.012908347058251,
+                        "rx_power_rate_of_change": 0.011091924577728,
+                        "health_trend_score": 0.004293652630465,
+                        "rx_power_trend_direction": 0.000564386563141,
+                        "curr_low_alarm": 0.004115098464482,
+                        "temp_ema_diff": 0.006853287322395,
+                        "electrical_health_score": 0.00923759688725,
+                        "temp_low_alarm": 0.002942924805125,
+                        "margin_degradation_rate": 0.010141187218832,
+                        "tx_pwr_headroom_high_db": 0.00794756754663,
+                        "temp_acceleration": 0.002488067721984,
+                        "temp_low_warn": 0.001636388423087,
+                        "curr_headroom_high": 0.003661051293151,
+                        "rx_signal_losses": 0.001587109921938,
+                        "rx_invalid_crcs": 0.01094006438481,
+                        "power_budget_db": 0.009376322126466,
+                        "tx_power_volatility": 0.002508653073277,
+                        "tx_pwr_low_warn": 0.006804690968337,
+                        "temperature": 0.018752369999531,
+                        "rx_pwr_margin_pct": 0.030370538985257,
+                        "tx_pwr_margin_high_pct": 0.007552685797022,
+                        "rx_pwr_low_alarm": 0.008543294963729,
+                        "temp_high_warn": 0.003062779309992
+                    },
+                    "_note": "All 106 engineered features from each model bundle, sorted by importance descending."
+                },
+                "n_rows": 2089,
+                "recommended_model": "time_series_window",
+                "rationale": "Highest MCC (0.413) = best balanced performance on imbalanced dataset. random_forest is a strong fallback with near-perfect recall.",
+                "bundle_dir": "transceiver_eval_transceiver_engineered/saved_models/",
+                "class_balance": {
+                    "ok": 349,
+                    "failing": 1740
+                },
+                "label": "port_status_label (ok vs failing)",
+                "algorithm": "time_series_window (best), random_forest (second)",
+                "n_features": 106,
+                "engineered_with": "compute_sfp_like_features_from_transceiver.py"
+            },
+            "horizon_sec": null,
+            "scoring_note": "Map model output: failing=1.0 risk, ok=0.0 risk. If model exposes probability, use P(failing) directly.",
+            "risk_direction": "higher_is_worse",
+            "description": "Binary SFP/transceiver port health (ok vs failing). Derived from optical measurement thresholds and engineered telemetry features. Physical layer signal."
+        },
+        "oversubscription_within_60s": {
+            "weight": 0.18,
+            "source_model": {
+                "calibration": {
+                    "y": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.004694835680751174,
+                        0.004694835680751174,
+                        0.004694835680751174,
+                        0.009345794392523364,
+                        0.028169014084507043,
+                        0.028169014084507043,
+                        0.028169014084507043,
+                        0.04672897196261682,
+                        0.046948356807511735,
+                        0.07009345794392523,
+                        0.12149532710280374,
+                        0.1308411214953271,
+                        0.29577464788732394,
+                        0.29906542056074764,
+                        0.3364485981308411,
+                        0.4953271028037383,
+                        0.5633802816901409,
+                        0.6635514018691588,
+                        0.7616822429906542,
+                        0.8691588785046729,
+                        0.8691588785046729
+                    ],
+                    "bins": 24,
+                    "x": [
+                        0.0,
+                        0.047807430766573324,
+                        0.08441318542201767,
+                        0.11461841295284962,
+                        0.14077570657097957,
+                        0.16634167923049475,
+                        0.1923228444741984,
+                        0.21455433647684416,
+                        0.23711602578539198,
+                        0.2566943092471506,
+                        0.27359308888140743,
+                        0.2893436667274987,
+                        0.304919447069499,
+                        0.3203301921871623,
+                        0.33752971691267414,
+                        0.3567936000123249,
+                        0.3820355349484536,
+                        0.41335982254709425,
+                        0.45413258642549525,
+                        0.512981006439608,
+                        0.5815117167794398,
+                        0.6601942509760879,
+                        0.7476330426221862,
+                        0.8251117717882106,
+                        0.8946473384993322,
+                        1.0
+                    ],
+                    "method": "piecewise_linear_monotonic"
+                },
+                "algorithm": "RandomForestClassifier",
+                "alert_eval_file": "exported_models/oversub_within_60s_alert_eval.json",
+                "label": "label_oversub_within_60s",
+                "meta_file": "exported_models/oversub_within_60s_meta.json",
+                "performance": {
+                    "fbeta_beta3": 0.6403,
+                    "precision": 0.5465,
+                    "recall": 0.6528,
+                    "event_recall_alert_eval": 0.0923,
+                    "lead_time_p50_sec": 60,
+                    "lead_time_mean_sec": 43,
+                    "auc": 0.8084
+                },
+                "trained_feature_importances": {
+                    "link_util_spikiness_2m": 0.21722,
+                    "tx_b2b_zero_delta_2m": 0.078533,
+                    "link_util_mean_2m": 0.128953,
+                    "obfl_txwait_delta_ms_2m": 0.073084,
+                    "timeout_discards_delta_2m": 0.072362,
+                    "txwait_std_2m": 0.058167,
+                    "txwait_pct_1s_slope_2m": 0.140353,
+                    "txwait_pct_1s": 0.070876
+                },
+                "operating_threshold": 0.32848875234396785
+            },
+            "horizon_sec": 60,
+            "ml_model": {
+                "pr_auc": 0.84,
+                "best_f1": 0.8314,
+                "positive_class_fraction": 0.0906,
+                "trained_at": "2026-03-13T14:55:16.412922",
+                "roc_auc": 0.9493,
+                "decision_threshold": 0.4995,
+                "feature_importances": {
+                    "obfl_txwait_delta_ms_2m": 0.092559,
+                    "credit_not_avail_delta_2m": 0.043206,
+                    "txwait_pct_1s_slope_2m": 0.046318,
+                    "link_util_spikiness_2m": 0.07022,
+                    "tx_b2b_zero_delta_2m": 0.048897,
+                    "link_util_mean_2m": 0.248006,
+                    "timeout_discards_delta_2m": 0.088069,
+                    "slowport_oper_delay_ms": 0.018804,
+                    "slowport_count_delta_2m": 0.01815,
+                    "obfl_event_count_2m": 0.163353,
+                    "txwait_std_2m": 0.089741,
+                    "txwait_pct_1s": 0.072675
+                },
+                "brier_score": 0.029,
+                "note": "Trained on improved synthetic data with realistic distributions"
+            },
+            "scoring_note": "Use calibrated probability output directly as risk score [0,1].",
+            "risk_direction": "higher_is_worse",
+            "description": "Probability that an oversubscription event will start within the NEXT 60 seconds on this port."
+        },
+        "system_resources": {
+            "ml_model": {
+                "pr_auc": 0.8946,
+                "trained_at": "2026-03-16T10:09:42.605278+00:00",
+                "positive_weights": {
+                    "mds_load_avg_5m_z": 0.030234,
+                    "cpu_delta_1poll_z": 0.089941,
+                    "mds_cpu_total_used_pct_z": 0.125119,
+                    "mds_mem_used_kb_z": 0.007115,
+                    "mds_processes_total_z": 0.017502,
+                    "mds_top_proc_cpu_1sec_pct_z": 0.094988,
+                    "cpu_slope_10m_z": 0.066857,
+                    "mds_load_avg_15m_z": 0.033078,
+                    "mds_cpu_kernel_pct_z": 0.10992,
+                    "cpu_kernel_delta_1poll_z": 0.145079,
+                    "mds_load_avg_1m_z": 0.051193,
+                    "mds_processes_running_z": 0.017335,
+                    "mds_mem_used_pct_z": 0.0688,
+                    "_note": "Risk-direction features only, normalized to sum=1.0. For full picture see feature_coefs.",
+                    "mds_cpu_sustained_high_10m_final_z": 0.02668,
+                    "mds_mem_free_kb_z": 0.002656,
+                    "mds_cpu_user_pct_z": 0.113504
+                },
+                "ml_enabled": true,
+                "brier_score": 0.0269,
+                "fallback_norm_params": {
+                    "mds_mem_used_pct": {
+                        "mean": 50.702606,
+                        "std": 12.895562
+                    },
+                    "cpu_slope_10m": {
+                        "mean": 0.180721,
+                        "std": 1.210054
+                    },
+                    "mds_processes_total": {
+                        "mean": 352.579366,
+                        "std": 68.099824
+                    },
+                    "mds_mem_free_kb": {
+                        "mean": 3001364.429093,
+                        "std": 1259443.272512
+                    },
+                    "mds_load_avg_1m": {
+                        "mean": 0.386856,
+                        "std": 0.432835
+                    },
+                    "mds_load_avg_15m": {
+                        "mean": 0.269945,
+                        "std": 0.182397
+                    },
+                    "mds_cpu_user_pct": {
+                        "mean": 2.482307,
+                        "std": 3.870796
+                    },
+                    "cpu_delta_1poll": {
+                        "mean": 4.003353,
+                        "std": 16.357568
+                    },
+                    "mds_cpu_idle_pct": {
+                        "mean": 92.6406,
+                        "std": 11.12271
+                    },
+                    "cpu_kernel_delta_1poll": {
+                        "mean": 3.361197,
+                        "std": 12.114806
+                    },
+                    "mds_mem_used_kb": {
+                        "mean": 2983001.901508,
+                        "std": 1004909.601804
+                    },
+                    "mds_cpu_sustained_high_10m_final": {
+                        "mean": 0.488691,
+                        "std": 0.723564
+                    },
+                    "mds_mem_total_kb": {
+                        "mean": 6013771.197093,
+                        "std": 1666934.867837
+                    },
+                    "mds_proc_faults_24h": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_top_proc_mem_used": {
+                        "mean": 1041989230.259665,
+                        "std": 567211497.953297
+                    },
+                    "mds_mem_buffers_kb": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_load_avg_5m": {
+                        "mean": 0.298512,
+                        "std": 0.230284
+                    },
+                    "mem_free_delta_30m_kb": {
+                        "mean": -664.102085,
+                        "std": 7835.203522
+                    },
+                    "mds_cpu_total_used_pct": {
+                        "mean": 7.345505,
+                        "std": 11.111763
+                    },
+                    "mds_mem_cache_kb": {
+                        "mean": 0.0,
+                        "std": 1.0
+                    },
+                    "mds_cpu_kernel_pct": {
+                        "mean": 4.863198,
+                        "std": 8.203226
+                    },
+                    "mds_processes_running": {
+                        "mean": 1.468714,
+                        "std": 0.771968
+                    },
+                    "mds_top_proc_cpu_1sec_pct": {
+                        "mean": 4.167959,
+                        "std": 8.517573
+                    },
+                    "mds_proc_mem_headroom_min": {
+                        "mean": 115759055.798854,
+                        "std": 47460988.401269
+                    }
+                },
+                "feature_coefs": {
+                    "mds_load_avg_5m_z": {
+                        "abs_weight": 0.026681,
+                        "direction": "risk",
+                        "coefficient": 0.0582747
+                    },
+                    "cpu_delta_1poll_z": {
+                        "abs_weight": 0.079371,
+                        "direction": "risk",
+                        "coefficient": 0.17335771
+                    },
+                    "mds_cpu_total_used_pct_z": {
+                        "abs_weight": 0.110415,
+                        "direction": "risk",
+                        "coefficient": 0.24116226
+                    },
+                    "mds_mem_used_kb_z": {
+                        "abs_weight": 0.006279,
+                        "direction": "risk",
+                        "coefficient": 0.01371482
+                    },
+                    "mds_processes_total_z": {
+                        "abs_weight": 0.015445,
+                        "direction": "risk",
+                        "coefficient": 0.03373501
+                    },
+                    "mem_free_delta_30m_kb_z": {
+                        "abs_weight": 0.01031,
+                        "direction": "health",
+                        "coefficient": -0.02251825
+                    },
+                    "mds_top_proc_cpu_1sec_pct_z": {
+                        "abs_weight": 0.083825,
+                        "direction": "risk",
+                        "coefficient": 0.1830859
+                    },
+                    "cpu_slope_10m_z": {
+                        "abs_weight": 0.059,
+                        "direction": "risk",
+                        "coefficient": 0.12886394
+                    },
+                    "mds_load_avg_15m_z": {
+                        "abs_weight": 0.029191,
+                        "direction": "risk",
+                        "coefficient": 0.0637573
+                    },
+                    "mds_cpu_kernel_pct_z": {
+                        "abs_weight": 0.097002,
+                        "direction": "risk",
+                        "coefficient": 0.21186743
+                    },
+                    "mds_cpu_idle_pct_z": {
+                        "abs_weight": 0.107208,
+                        "direction": "health",
+                        "coefficient": -0.23415863
+                    },
+                    "mds_load_avg_1m_z": {
+                        "abs_weight": 0.045177,
+                        "direction": "risk",
+                        "coefficient": 0.09867358
+                    },
+                    "mds_processes_running_z": {
+                        "abs_weight": 0.015298,
+                        "direction": "risk",
+                        "coefficient": 0.03341219
+                    },
+                    "mds_mem_used_pct_z": {
+                        "abs_weight": 0.060715,
+                        "direction": "risk",
+                        "coefficient": 0.13261077
+                    },
+                    "mds_mem_total_kb_z": {
+                        "abs_weight": 1e-06,
+                        "direction": "health",
+                        "coefficient": -1.19e-06
+                    },
+                    "mds_cpu_sustained_high_10m_final_z": {
+                        "abs_weight": 0.023545,
+                        "direction": "risk",
+                        "coefficient": 0.05142482
+                    },
+                    "cpu_kernel_delta_1poll_z": {
+                        "abs_weight": 0.128029,
+                        "direction": "risk",
+                        "coefficient": 0.27963534
+                    },
+                    "mds_mem_free_kb_z": {
+                        "abs_weight": 0.002344,
+                        "direction": "risk",
+                        "coefficient": 0.00511945
+                    },
+                    "mds_cpu_user_pct_z": {
+                        "abs_weight": 0.100165,
+                        "direction": "risk",
+                        "coefficient": 0.21877539
+                    }
+                },
+                "type": "logistic_regression_isotonic_calibrated",
+                "input_features": [
+                    "mds_cpu_total_used_pct_z",
+                    "mds_cpu_user_pct_z",
+                    "mds_cpu_kernel_pct_z",
+                    "mds_cpu_idle_pct_z",
+                    "mds_load_avg_1m_z",
+                    "mds_load_avg_5m_z",
+                    "mds_load_avg_15m_z",
+                    "mds_processes_total_z",
+                    "mds_processes_running_z",
+                    "mds_mem_used_pct_z",
+                    "mds_mem_total_kb_z",
+                    "mds_mem_used_kb_z",
+                    "mds_mem_free_kb_z",
+                    "mds_mem_buffers_kb_z",
+                    "mds_mem_cache_kb_z",
+                    "mds_proc_mem_headroom_min_z",
+                    "mds_top_proc_cpu_1sec_pct_z",
+                    "mds_top_proc_mem_used_z",
+                    "mds_proc_faults_24h_z",
+                    "cpu_slope_10m_z",
+                    "cpu_delta_1poll_z",
+                    "cpu_kernel_delta_1poll_z",
+                    "mem_free_delta_30m_kb_z",
+                    "mds_cpu_sustained_high_10m_final_z"
+                ],
+                "normalization": {
+                    "min_polls_required": 10,
+                    "fallback": "fleet_wide_from_training",
+                    "norm_window_polls": 60,
+                    "strategy": "rolling_per_host",
+                    "note": "At inference time, compute mean/std from the last norm_window_polls readings FOR THIS HOST. This makes the model host-agnostic \u2014 works on any switch including ones not seen during training. When a host has fewer than min_polls_required readings, use fallback_norm_params (fleet-wide stats from training)."
+                },
+                "decision_threshold": 0.48,
+                "health_score_formula": "ml_health_score = 1 - P(abnormal | z_features)",
+                "note": "ml_health_score = 1 - P(abnormal).  Inputs are z-scored using rolling per-host stats (NOT frozen training stats).  Positive coef = risk factor.  Negative coef = health factor."
+            },
+            "calibration_status": "calibrated_from_per_host_medians",
+            "score_formula_fallback_note": "Used ONLY when scoring_mode=rule_based. When scoring_mode=ml, the ml_model block drives scoring.",
+            "notes": [
+                "Primary scoring via ML model (scoring_mode=ml). Sub-components are fallback only.",
+                "mds_mem_buffers_kb / mds_mem_cache_kb are None on this NX-OS version \u2014 omitted from scoring.",
+                "Fallback sub-component weights sum to 1.0 (0.35+0.30+0.20+0.15) matching score_formula_fallback.",
+                "ML model uses 10 z-scored features with rolling per-host normalization \u2014 no frozen per-host stats (mds_mem_free_kb dropped: corr=-0.77 with mds_mem_used_pct)."
+            ],
+            "output_key": "system_resources_score",
+            "description": "Switch-level CPU, memory, process headroom and fault-log health. Primary scoring via ML model (logistic regression, isotonic calibrated, PR-AUC=0.917). Rule-based sub_components retained as fallback when scoring_mode=rule_based or model unavailable.",
+            "collection_interval_sec": 60,
+            "sub_components": {
+                "fault_score": {
+                    "weight": 0.15,
+                    "metric": "mds_proc_faults_24h",
+                    "weight_basis": "Expert judgment \u2014 lowest weight. ML model shows zero coefficient (no faults in training data). Weight retained for safety.",
+                    "description": "Abnormal-exit process faults in last 24h. 0=1.0; each fault -0.25 (min 0).",
+                    "thresholds": {
+                        "ok_count": 0,
+                        "penalty_per_fault": 0.25,
+                        "formula": "max(0, 1.0 - faults_24h * 0.25)"
+                    }
+                },
+                "cpu_score": {
+                    "weight": 0.35,
+                    "metric": "mds_cpu_total_used_pct",
+                    "weight_basis": "Expert judgment \u2014 highest sub-component weight, consistent with ML model where CPU features dominate (coef=1.81).",
+                    "description": "CPU utilisation penalty. Score=1.0 below 60%; linearly declines to 0 at 95%.",
+                    "thresholds": {
+                        "ok_below_pct": 8.03,
+                        "critical_above_pct": 23.03,
+                        "formula": "clamp((95 - cpu_pct) / (95 - 60), 0, 1)"
+                    }
+                },
+                "headroom_score": {
+                    "weight": 0.2,
+                    "metric": "mds_proc_mem_headroom_min",
+                    "weight_basis": "Expert judgment \u2014 ML model shows near-zero coefficient for headroom (constant across training hosts), kept for safety.",
+                    "description": "Min per-process memory headroom (bytes). Score=1.0 above 500 MB; 0 below 50 MB. None=1.0.",
+                    "thresholds": {
+                        "ok_above_bytes": 152661068,
+                        "critical_below_bytes": 132661068,
+                        "formula": "1.0 if headroom is None else clamp((headroom - 52428800) / (524288000 - 52428800), 0, 1)"
+                    }
+                },
+                "_status": "FALLBACK ONLY \u2014 active when scoring_mode=rule_based or ML model unavailable.",
+                "mem_score": {
+                    "weight": 0.3,
+                    "metric": "mds_mem_used_pct",
+                    "weight_basis": "Expert judgment \u2014 no incident labels to validate. Matches score_formula_fallback.",
+                    "description": "Memory utilisation penalty. Score=1.0 below 70%; linearly declines to 0 at 95%.",
+                    "thresholds": {
+                        "ok_below_pct": 50.61,
+                        "critical_above_pct": 65.61,
+                        "formula": "clamp((95 - mem_pct) / (95 - 70), 0, 1)"
+                    }
+                }
+            },
+            "weight_basis": "UNVALIDATED 0.10 \u2014 no incident labels available to derive component weights mathematically. Requires stacking meta-learner trained on incident data. See weight_summary._TODO.",
+            "calibrated_from_host": "multi-host (3 hosts)",
+            "weight": 0.1,
+            "sub_weight_note": "FALLBACK ONLY. Sub-component weights apply when scoring_mode=rule_based. When scoring_mode=ml, the ML model's learned coefficients determine feature importance directly. Sub-component weights set to match score_formula (0.35/0.30/0.20/0.15).",
+            "calibration_note": "Rule-based thresholds calibrated from 24h telemetry across 3 hosts (median of per-host auto-calibration). ML model uses isotonic calibration on held-out calibration set (Brier=0.024). Re-calibrate periodically or after adding new hosts.",
+            "input_metrics": {
+                "mds_mem_used_pct": "stage_1.metrics.mds_mem_used_pct",
+                "mds_cpu_total_used_pct": "stage_1.metrics.mds_cpu_total_used_pct",
+                "mds_mem_free_kb": "stage_1.metrics.mds_mem_free_kb",
+                "mds_top_proc_cpu_1sec_pct": "stage_2a.derived.mds_top_proc_cpu_1sec_pct",
+                "mds_proc_faults_24h": "stage_2c.derived.mds_proc_faults_24h",
+                "mds_top_proc_mem_used": "stage_2b.derived.mds_top_proc_mem_used",
+                "mds_load_avg_1m": "stage_1.metrics.mds_load_avg_1m",
+                "mds_proc_mem_headroom_min": "stage_2b.derived.mds_proc_mem_headroom_min"
+            },
+            "scoring_mode": "ml",
+            "score_formula_fallback": "cpu_score*0.35 + mem_score*0.30 + headroom_score*0.20 + fault_score*0.15",
+            "calibrated_at": "2026-02-24T05:27:07.456568+00:00",
+            "calibration_basis": {
+                "hdr_crit": 132661068,
+                "cpu_ok": 8.03,
+                "per_host": {
+                    "10.197.155.114": {
+                        "hdr_crit": 132775750,
+                        "cpu_ok": 7.12,
+                        "hdr_ok": 152775750,
+                        "n_rows": 1080,
+                        "cpu_crit": 22.12,
+                        "mem_crit": 49.71,
+                        "mem_ok": 34.71
+                    },
+                    "10.197.111.187": {
+                        "hdr_crit": 37937267,
+                        "cpu_ok": 52.52,
+                        "hdr_ok": 57937267,
+                        "n_rows": 980,
+                        "cpu_crit": 67.52000000000001,
+                        "mem_crit": 76.13,
+                        "mem_ok": 61.13
+                    },
+                    "10.105.184.12": {
+                        "hdr_crit": 132661068,
+                        "cpu_ok": 8.03,
+                        "hdr_ok": 152661068,
+                        "n_rows": 1045,
+                        "cpu_crit": 23.03,
+                        "mem_crit": 65.61,
+                        "mem_ok": 50.61
+                    }
+                },
+                "n_hosts": 3,
+                "hdr_ok": 152661068,
+                "hosts": [
+                    "10.105.184.12",
+                    "10.197.111.187",
+                    "10.197.155.114"
+                ],
+                "cpu_crit": 23.03,
+                "mem_crit": 65.61,
+                "mem_ok": 50.61,
+                "basis": "median_of_per_host_auto_calibration"
+            },
+            "sub_weight_status": "unvalidated_expert_judgment",
+            "data_source": "mds_sysresources_collect.py  \u2192  /tmp/mds_metrics.json",
+            "scoring_type": "ml"
+        },
+        "slow_drain_within_180s": {
+            "ml_model": {
+                "pr_auc": 0.6447,
+                "best_f1": 0.7407,
+                "positive_class_fraction": 0.0512,
+                "trained_at": "2026-03-13T14:55:16.767683",
+                "roc_auc": 0.862,
+                "decision_threshold": 0.3376,
+                "feature_importances": {
+                    "obfl_txwait_delta_ms_2m": 0.046256,
+                    "credit_not_avail_delta_2m": 0.122994,
+                    "txwait_pct_1s_slope_2m": 0.019035,
+                    "link_util_spikiness_2m": 0.016825,
+                    "tx_b2b_zero_delta_2m": 0.124889,
+                    "link_util_mean_2m": 0.070505,
+                    "timeout_discards_delta_2m": 0.207964,
+                    "slowport_oper_delay_ms": 0.027381,
+                    "slowport_count_delta_2m": 0.023196,
+                    "obfl_event_count_2m": 0.121199,
+                    "txwait_std_2m": 0.06339,
+                    "txwait_pct_1s": 0.156365
+                },
+                "brier_score": 0.0315,
+                "note": "Trained on improved synthetic data with realistic distributions"
+            }
+        }
+    },
+    "slow_drain_60s_details": {
+        "_note": "Expanded details for the primary signal. This is the component most directly actionable.",
+        "false_positive_rate": 0.545,
+        "horizon_interpretation": "A score above the threshold means the model predicts a slow-drain condition will begin within the next 60 seconds on this port. The average lead time is 48 s (p50=60s), giving the operator approximately 1 minute to intervene (e.g. isolate port, trigger remediation script).",
+        "event_recall": 0.606,
+        "recommended_action_on_alert": [
+            "1. Log the port, its calibrated score, and the top contributing features.",
+            "2. Check txwait_pct_1s and slowport_oper_delay_ms for confirmation.",
+            "3. If score > 0.30 (high confidence zone from calibration curve): trigger auto-isolation or notify NOC.",
+            "4. If score in [threshold, 0.30]: increase polling frequency to 5s; re-evaluate after 30s."
+        ]
+    },
+    "description": "Switch-level health score configuration. Combines SFP/transceiver physical health (mds-llm-p1) with fabric congestion risk signals (mds-llm-p2). Score range: 0.0 (critical) to 1.0 (healthy). Computed per-port then aggregated to switch level.",
+    "score_definition": {
+        "interpretation": {
+            "0.40_to_0.60": "Degraded  \u2013 proactive investigation recommended",
+            "0.00_to_0.40": "Critical  \u2013 immediate intervention required",
+            "0.60_to_0.80": "Warning   \u2013 monitor closely, review noisy ports",
+            "0.80_to_1.00": "Healthy   \u2013 no action needed"
+        },
+        "port_aggregation": {
+            "weight_field": "link_util_mean_2m",
+            "fallback": "uniform_mean",
+            "method": "weighted_mean",
+            "note": "Switch score = weighted mean of per-port health scores. Ports with higher link utilisation carry more weight; uniform mean used when link_util_mean_2m is unavailable."
+        },
+        "range": [
+            0.0,
+            1.0
+        ],
+        "formula": "health_score = 1.0 - clamp( sum(component.weight * component.port_risk_score), 0.0, 1.0 )"
+    },
+    "created": "2026-02-23"
+}

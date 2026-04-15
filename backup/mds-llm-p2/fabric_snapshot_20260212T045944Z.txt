@@ -1,0 +1,1481 @@
+MDS FABRIC SNAPSHOT (UTC 20260212T045944Z)
+CLI_WRAPPER: /isan/bin/vsh -c
+================================================================================
+
+################################################################################
+CMD: show logging last 500
+RC: 0  DURATION_MS: 1912
+--------------------------------------------------------------------------------
+STDOUT:
+2026 Feb 12 00:02:17 Apex2 %DAEMON-5-SYSTEM_MSG: available at https://www.nwtime.org/support - ntpd[15742]
+2026 Feb 12 00:02:17 Apex2 %DAEMON-5-SYSTEM_MSG: ---------------------------------------------------- - ntpd[15742]
+2026 Feb 12 00:02:22 Apex2 %NTP-3-NTP_SYSLOG_ERR: : select timed out, nothing received
+2026 Feb 12 00:02:22 Apex2 %NTP-3-NTP_SYSLOG_ERR: : Server reports data not found
+2026 Feb 12 00:02:22 Apex2 %NTP-3-NTP_SYSLOG_ERR: : Could not get peer list, ret_val = 1077346326, num_recvd = 0
+2026 Feb 12 00:04:57 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1328170362 - process
+2026 Feb 12 00:04:57 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1328170362 - process
+2026 Feb 12 00:05:04 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15359/environ - sudo
+2026 Feb 12 00:05:04 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15676/environ - sudo
+2026 Feb 12 00:05:04 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16006/environ - sudo
+2026 Feb 12 00:05:04 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:07:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16244/environ - sudo
+2026 Feb 12 00:07:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15359/environ - sudo
+2026 Feb 12 00:07:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15676/environ - sudo
+2026 Feb 12 00:07:22 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:09:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1328465511 - process
+2026 Feb 12 00:09:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1328465511 - process
+2026 Feb 12 00:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15359/environ - sudo
+2026 Feb 12 00:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15676/environ - sudo
+2026 Feb 12 00:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16478/environ - sudo
+2026 Feb 12 00:10:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:12:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16757/environ - sudo
+2026 Feb 12 00:12:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15676/environ - sudo
+2026 Feb 12 00:12:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:12:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16837/environ - sudo
+2026 Feb 12 00:12:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/15676/environ - sudo
+2026 Feb 12 00:12:54 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:14:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1328764885 - process
+2026 Feb 12 00:14:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1328764885 - process
+2026 Feb 12 00:15:44 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:15:44 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16837/environ - sudo
+2026 Feb 12 00:15:44 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 00:15:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:15:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16837/environ - sudo
+2026 Feb 12 00:15:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17166/environ - sudo
+2026 Feb 12 00:15:53 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 00:16:47 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:16:47 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/16837/environ - sudo
+2026 Feb 12 00:16:47 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17356/environ - sudo
+2026 Feb 12 00:16:47 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:19:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1329065531 - process
+2026 Feb 12 00:19:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1329065531 - process
+2026 Feb 12 00:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17640/environ - sudo
+2026 Feb 12 00:20:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:22:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:22:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17926/environ - sudo
+2026 Feb 12 00:22:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:24:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1329366379 - process
+2026 Feb 12 00:24:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1329366379 - process
+2026 Feb 12 00:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/18156/environ - sudo
+2026 Feb 12 00:25:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/18381/environ - sudo
+2026 Feb 12 00:27:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:27:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/17090/environ - sudo
+2026 Feb 12 00:27:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/18451/environ - sudo
+2026 Feb 12 00:27:53 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:29:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1329665109 - process
+2026 Feb 12 00:29:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1329665109 - process
+2026 Feb 12 00:34:57 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1329971261 - process
+2026 Feb 12 00:34:57 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1329971261 - process
+2026 Feb 12 00:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19101/environ - sudo
+2026 Feb 12 00:35:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:37:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19315/environ - sudo
+2026 Feb 12 00:37:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:39:17 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19478/environ - sudo
+2026 Feb 12 00:39:17 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19315/environ - sudo
+2026 Feb 12 00:39:17 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 00:39:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1330265222 - process
+2026 Feb 12 00:39:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1330265222 - process
+2026 Feb 12 00:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19478/environ - sudo
+2026 Feb 12 00:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19579/environ - sudo
+2026 Feb 12 00:40:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:42:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19478/environ - sudo
+2026 Feb 12 00:42:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19847/environ - sudo
+2026 Feb 12 00:42:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:42:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19478/environ - sudo
+2026 Feb 12 00:42:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19920/environ - sudo
+2026 Feb 12 00:42:51 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:44:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1330564379 - process
+2026 Feb 12 00:44:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1330564379 - process
+2026 Feb 12 00:49:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1330865126 - process
+2026 Feb 12 00:49:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1330865126 - process
+2026 Feb 12 00:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/19478/environ - sudo
+2026 Feb 12 00:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/20521/environ - sudo
+2026 Feb 12 00:50:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:52:19 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/20773/environ - sudo
+2026 Feb 12 00:52:19 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:54:58 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1331172557 - process
+2026 Feb 12 00:54:58 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1331172557 - process
+2026 Feb 12 00:55:02 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/20773/environ - sudo
+2026 Feb 12 00:55:02 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21012/environ - sudo
+2026 Feb 12 00:55:02 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 00:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21012/environ - sudo
+2026 Feb 12 00:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21063/environ - sudo
+2026 Feb 12 00:55:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 00:57:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21289/environ - sudo
+2026 Feb 12 00:57:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21012/environ - sudo
+2026 Feb 12 00:57:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 00:57:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21012/environ - sudo
+2026 Feb 12 00:57:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21358/environ - sudo
+2026 Feb 12 00:57:51 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 00:59:49 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1331463159 - process
+2026 Feb 12 00:59:49 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1331463159 - process
+2026 Feb 12 01:04:59 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1331772640 - process
+2026 Feb 12 01:04:59 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1331772640 - process
+2026 Feb 12 01:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22061/environ - sudo
+2026 Feb 12 01:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/21012/environ - sudo
+2026 Feb 12 01:05:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:07:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22290/environ - sudo
+2026 Feb 12 01:07:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:09:54 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1332067584 - process
+2026 Feb 12 01:09:54 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1332067584 - process
+2026 Feb 12 01:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22499/environ - sudo
+2026 Feb 12 01:10:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:12:12 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22499/environ - sudo
+2026 Feb 12 01:12:12 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22731/environ - sudo
+2026 Feb 12 01:12:12 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:12:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22731/environ - sudo
+2026 Feb 12 01:12:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22824/environ - sudo
+2026 Feb 12 01:12:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:12:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22908/environ - sudo
+2026 Feb 12 01:12:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22731/environ - sudo
+2026 Feb 12 01:12:54 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:14:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1332364942 - process
+2026 Feb 12 01:14:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1332364942 - process
+2026 Feb 12 01:19:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1332665173 - process
+2026 Feb 12 01:19:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1332665173 - process
+2026 Feb 12 01:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22731/environ - sudo
+2026 Feb 12 01:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/23502/environ - sudo
+2026 Feb 12 01:20:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:22:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/23770/environ - sudo
+2026 Feb 12 01:22:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/22731/environ - sudo
+2026 Feb 12 01:22:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:24:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1332963053 - process
+2026 Feb 12 01:24:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1332963053 - process
+2026 Feb 12 01:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24001/environ - sudo
+2026 Feb 12 01:25:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:27:23 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24216/environ - sudo
+2026 Feb 12 01:27:23 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:27:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24273/environ - sudo
+2026 Feb 12 01:27:53 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:28:29 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24426/environ - sudo
+2026 Feb 12 01:28:29 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24273/environ - sudo
+2026 Feb 12 01:28:29 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:29:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1333264402 - process
+2026 Feb 12 01:29:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1333264402 - process
+2026 Feb 12 01:34:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1333565113 - process
+2026 Feb 12 01:34:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1333565113 - process
+2026 Feb 12 01:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24426/environ - sudo
+2026 Feb 12 01:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24963/environ - sudo
+2026 Feb 12 01:35:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:37:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/24426/environ - sudo
+2026 Feb 12 01:37:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25189/environ - sudo
+2026 Feb 12 01:37:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:39:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1333864816 - process
+2026 Feb 12 01:39:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1333864816 - process
+2026 Feb 12 01:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25389/environ - sudo
+2026 Feb 12 01:40:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:42:23 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25669/environ - sudo
+2026 Feb 12 01:42:23 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:42:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25735/environ - sudo
+2026 Feb 12 01:42:53 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1334163065 - process
+2026 Feb 12 01:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1334163065 - process
+2026 Feb 12 01:45:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25735/environ - sudo
+2026 Feb 12 01:45:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25952/environ - sudo
+2026 Feb 12 01:45:00 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:49:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1334465483 - process
+2026 Feb 12 01:49:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1334465483 - process
+2026 Feb 12 01:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25952/environ - sudo
+2026 Feb 12 01:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/26370/environ - sudo
+2026 Feb 12 01:50:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:52:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/26639/environ - sudo
+2026 Feb 12 01:52:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25952/environ - sudo
+2026 Feb 12 01:52:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:54:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1334765970 - process
+2026 Feb 12 01:54:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1334765970 - process
+2026 Feb 12 01:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/25952/environ - sudo
+2026 Feb 12 01:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/26846/environ - sudo
+2026 Feb 12 01:55:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:57:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27095/environ - sudo
+2026 Feb 12 01:57:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 01:57:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27153/environ - sudo
+2026 Feb 12 01:57:54 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 01:59:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1335064994 - process
+2026 Feb 12 01:59:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1335064994 - process
+2026 Feb 12 02:00:48 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27493/environ - sudo
+2026 Feb 12 02:00:48 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27153/environ - sudo
+2026 Feb 12 02:00:48 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:04:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1335365417 - process
+2026 Feb 12 02:04:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1335365417 - process
+2026 Feb 12 02:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27493/environ - sudo
+2026 Feb 12 02:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27897/environ - sudo
+2026 Feb 12 02:05:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:07:19 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27493/environ - sudo
+2026 Feb 12 02:07:19 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28122/environ - sudo
+2026 Feb 12 02:07:19 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:09:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1335664599 - process
+2026 Feb 12 02:09:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1335664599 - process
+2026 Feb 12 02:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/27493/environ - sudo
+2026 Feb 12 02:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28321/environ - sudo
+2026 Feb 12 02:10:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:12:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28616/environ - sudo
+2026 Feb 12 02:12:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:12:52 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28681/environ - sudo
+2026 Feb 12 02:12:52 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:14:56 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1335969605 - process
+2026 Feb 12 02:14:56 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1335969605 - process
+2026 Feb 12 02:16:10 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28987/environ - sudo
+2026 Feb 12 02:16:10 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28681/environ - sudo
+2026 Feb 12 02:16:10 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:19:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1336263501 - process
+2026 Feb 12 02:19:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1336263501 - process
+2026 Feb 12 02:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28987/environ - sudo
+2026 Feb 12 02:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/29322/environ - sudo
+2026 Feb 12 02:20:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 02:22:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28987/environ - sudo
+2026 Feb 12 02:22:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/29587/environ - sudo
+2026 Feb 12 02:22:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 02:24:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1336564872 - process
+2026 Feb 12 02:24:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1336564872 - process
+2026 Feb 12 02:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/28987/environ - sudo
+2026 Feb 12 02:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/29801/environ - sudo
+2026 Feb 12 02:25:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30043/environ - sudo
+2026 Feb 12 02:27:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:27:58 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30103/environ - sudo
+2026 Feb 12 02:27:58 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:29:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1336863800 - process
+2026 Feb 12 02:29:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1336863800 - process
+2026 Feb 12 02:31:18 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30461/environ - sudo
+2026 Feb 12 02:31:18 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30103/environ - sudo
+2026 Feb 12 02:31:18 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:34:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1337164567 - process
+2026 Feb 12 02:34:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1337164567 - process
+2026 Feb 12 02:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30461/environ - sudo
+2026 Feb 12 02:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30796/environ - sudo
+2026 Feb 12 02:35:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:37:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30461/environ - sudo
+2026 Feb 12 02:37:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31018/environ - sudo
+2026 Feb 12 02:37:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:39:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1337465380 - process
+2026 Feb 12 02:39:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1337465380 - process
+2026 Feb 12 02:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/30461/environ - sudo
+2026 Feb 12 02:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31266/environ - sudo
+2026 Feb 12 02:40:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 02:42:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31497/environ - sudo
+2026 Feb 12 02:42:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:42:55 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31575/environ - sudo
+2026 Feb 12 02:42:55 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 02:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1337764112 - process
+2026 Feb 12 02:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1337764112 - process
+2026 Feb 12 02:47:33 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31575/environ - sudo
+2026 Feb 12 02:47:33 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31977/environ - sudo
+2026 Feb 12 02:47:33 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:49:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1338065795 - process
+2026 Feb 12 02:49:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1338065795 - process
+2026 Feb 12 02:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31977/environ - sudo
+2026 Feb 12 02:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/32214/environ - sudo
+2026 Feb 12 02:50:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:52:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/32497/environ - sudo
+2026 Feb 12 02:52:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31977/environ - sudo
+2026 Feb 12 02:52:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:55:00 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1338374245 - process
+2026 Feb 12 02:55:00 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1338374245 - process
+2026 Feb 12 02:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31977/environ - sudo
+2026 Feb 12 02:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/32755/environ - sudo
+2026 Feb 12 02:55:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:57:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/489/environ - sudo
+2026 Feb 12 02:57:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31977/environ - sudo
+2026 Feb 12 02:57:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 02:57:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/31977/environ - sudo
+2026 Feb 12 02:57:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/559/environ - sudo
+2026 Feb 12 02:57:54 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 02:59:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1338665766 - process
+2026 Feb 12 02:59:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1338665766 - process
+2026 Feb 12 03:04:31 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1240/environ - sudo
+2026 Feb 12 03:04:31 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/559/environ - sudo
+2026 Feb 12 03:04:31 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 03:05:00 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1338974566 - process
+2026 Feb 12 03:05:00 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1338974566 - process
+2026 Feb 12 03:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1240/environ - sudo
+2026 Feb 12 03:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1319/environ - sudo
+2026 Feb 12 03:05:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:07:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1240/environ - sudo
+2026 Feb 12 03:07:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1546/environ - sudo
+2026 Feb 12 03:07:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:09:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1339264063 - process
+2026 Feb 12 03:09:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1339264063 - process
+2026 Feb 12 03:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1240/environ - sudo
+2026 Feb 12 03:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1794/environ - sudo
+2026 Feb 12 03:10:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:12:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1240/environ - sudo
+2026 Feb 12 03:12:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2029/environ - sudo
+2026 Feb 12 03:12:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:12:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/1240/environ - sudo
+2026 Feb 12 03:12:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2107/environ - sudo
+2026 Feb 12 03:12:51 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:14:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1339566064 - process
+2026 Feb 12 03:14:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1339566064 - process
+2026 Feb 12 03:19:56 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1339870856 - process
+2026 Feb 12 03:19:56 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1339870856 - process
+2026 Feb 12 03:20:02 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2719/environ - sudo
+2026 Feb 12 03:20:02 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2107/environ - sudo
+2026 Feb 12 03:20:02 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2719/environ - sudo
+2026 Feb 12 03:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2770/environ - sudo
+2026 Feb 12 03:20:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:22:19 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2719/environ - sudo
+2026 Feb 12 03:22:19 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/3018/environ - sudo
+2026 Feb 12 03:22:19 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:24:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1340164219 - process
+2026 Feb 12 03:24:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1340164219 - process
+2026 Feb 12 03:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2719/environ - sudo
+2026 Feb 12 03:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/3292/environ - sudo
+2026 Feb 12 03:25:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:27:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2719/environ - sudo
+2026 Feb 12 03:27:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/3490/environ - sudo
+2026 Feb 12 03:27:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:27:57 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/2719/environ - sudo
+2026 Feb 12 03:27:57 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/3567/environ - sudo
+2026 Feb 12 03:27:57 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:29:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1340466169 - process
+2026 Feb 12 03:29:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1340466169 - process
+2026 Feb 12 03:34:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1340764112 - process
+2026 Feb 12 03:34:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1340764112 - process
+2026 Feb 12 03:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4211/environ - sudo
+2026 Feb 12 03:35:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:36:23 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4211/environ - sudo
+2026 Feb 12 03:36:23 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4335/environ - sudo
+2026 Feb 12 03:36:23 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 03:37:25 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4335/environ - sudo
+2026 Feb 12 03:37:25 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4479/environ - sudo
+2026 Feb 12 03:37:25 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:39:49 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1341063311 - process
+2026 Feb 12 03:39:49 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1341063311 - process
+2026 Feb 12 03:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4742/environ - sudo
+2026 Feb 12 03:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4335/environ - sudo
+2026 Feb 12 03:40:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:42:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4335/environ - sudo
+2026 Feb 12 03:42:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4964/environ - sudo
+2026 Feb 12 03:42:22 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:42:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/5069/environ - sudo
+2026 Feb 12 03:42:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/4335/environ - sudo
+2026 Feb 12 03:42:54 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1341363904 - process
+2026 Feb 12 03:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1341363904 - process
+2026 Feb 12 03:49:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1341664092 - process
+2026 Feb 12 03:49:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1341664092 - process
+2026 Feb 12 03:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/5667/environ - sudo
+2026 Feb 12 03:50:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:52:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/5925/environ - sudo
+2026 Feb 12 03:52:22 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 03:53:25 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/5925/environ - sudo
+2026 Feb 12 03:53:25 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6024/environ - sudo
+2026 Feb 12 03:53:25 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:54:53 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1341966817 - process
+2026 Feb 12 03:54:53 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1341966817 - process
+2026 Feb 12 03:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6024/environ - sudo
+2026 Feb 12 03:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6236/environ - sudo
+2026 Feb 12 03:55:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:57:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6412/environ - sudo
+2026 Feb 12 03:57:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6024/environ - sudo
+2026 Feb 12 03:57:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:57:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6024/environ - sudo
+2026 Feb 12 03:57:54 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/6507/environ - sudo
+2026 Feb 12 03:57:54 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 03:59:55 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1342268375 - process
+2026 Feb 12 03:59:55 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1342268375 - process
+2026 Feb 12 04:04:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1342565427 - process
+2026 Feb 12 04:04:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1342565427 - process
+2026 Feb 12 04:05:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7330/environ - sudo
+2026 Feb 12 04:05:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:07:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7655/environ - sudo
+2026 Feb 12 04:07:22 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:09:32 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7845/environ - sudo
+2026 Feb 12 04:09:32 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7655/environ - sudo
+2026 Feb 12 04:09:32 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:09:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1342864961 - process
+2026 Feb 12 04:09:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1342864961 - process
+2026 Feb 12 04:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7845/environ - sudo
+2026 Feb 12 04:10:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7963/environ - sudo
+2026 Feb 12 04:10:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:12:23 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7845/environ - sudo
+2026 Feb 12 04:12:23 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/8230/environ - sudo
+2026 Feb 12 04:12:23 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:12:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7845/environ - sudo
+2026 Feb 12 04:12:51 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/8329/environ - sudo
+2026 Feb 12 04:12:51 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:14:53 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1343167755 - process
+2026 Feb 12 04:14:53 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1343167755 - process
+2026 Feb 12 04:19:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1343464908 - process
+2026 Feb 12 04:19:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1343464908 - process
+2026 Feb 12 04:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/7845/environ - sudo
+2026 Feb 12 04:20:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/8942/environ - sudo
+2026 Feb 12 04:20:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:22:25 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9217/environ - sudo
+2026 Feb 12 04:22:25 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:23:15 Apex2 %AUTHPRIV-5-SYSTEM_MSG: pam_unix(aaa:auth): authentication failure; logname= uid=0 euid=0 tty= ruser= rhost=  user=admin - aaad
+2026 Feb 12 04:23:17 Apex2 %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 173.39.52.149 - dcos_sshd[9306]
+2026 Feb 12 04:23:17 Apex2 %AUTHPRIV-5-SYSTEM_MSG: Login failed for user **** - dcos_sshd[9306]
+2026 Feb 12 04:23:17 Apex2 %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 173.39.52.149 - dcos_sshd[9305]
+2026 Feb 12 04:23:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9217/environ - sudo
+2026 Feb 12 04:23:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:23:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:24:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1343765453 - process
+2026 Feb 12 04:24:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1343765453 - process
+2026 Feb 12 04:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:25:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9546/environ - sudo
+2026 Feb 12 04:25:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:25:12 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9604/environ - sudo
+2026 Feb 12 04:25:12 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:25:12 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9546/environ - sudo
+2026 Feb 12 04:25:12 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:26:39 Apex2 %AUTHPRIV-5-SYSTEM_MSG: pam_unix(aaa:auth): authentication failure; logname= uid=0 euid=0 tty= ruser= rhost=  user=admin - aaad
+2026 Feb 12 04:26:41 Apex2 %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 173.39.52.149 - dcos_sshd[9767]
+2026 Feb 12 04:26:41 Apex2 %AUTHPRIV-5-SYSTEM_MSG: Login failed for user **** - dcos_sshd[9767]
+2026 Feb 12 04:26:41 Apex2 %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 173.39.52.149 - dcos_sshd[9766]
+2026 Feb 12 04:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9604/environ - sudo
+2026 Feb 12 04:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9836/environ - sudo
+2026 Feb 12 04:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9837/environ - sudo
+2026 Feb 12 04:27:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9838/environ - sudo
+2026 Feb 12 04:27:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:27:52 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9604/environ - sudo
+2026 Feb 12 04:27:52 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:27:52 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9992/environ - sudo
+2026 Feb 12 04:27:52 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9993/environ - sudo
+2026 Feb 12 04:27:52 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9999/environ - sudo
+2026 Feb 12 04:27:52 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:29:54 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1344068487 - process
+2026 Feb 12 04:29:54 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1344068487 - process
+2026 Feb 12 04:34:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1344365952 - process
+2026 Feb 12 04:34:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1344365952 - process
+2026 Feb 12 04:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9604/environ - sudo
+2026 Feb 12 04:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:35:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/10896/environ - sudo
+2026 Feb 12 04:35:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:37:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11231/environ - sudo
+2026 Feb 12 04:37:20 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:37:20 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:39:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1344664858 - process
+2026 Feb 12 04:39:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1344664858 - process
+2026 Feb 12 04:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11484/environ - sudo
+2026 Feb 12 04:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:40:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11579/environ - sudo
+2026 Feb 12 04:40:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:42:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11843/environ - sudo
+2026 Feb 12 04:42:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11842/environ - sudo
+2026 Feb 12 04:42:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11848/environ - sudo
+2026 Feb 12 04:42:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:42:00 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11579/environ - sudo
+2026 Feb 12 04:42:00 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:42:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11843/environ - sudo
+2026 Feb 12 04:42:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:42:21 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11982/environ - sudo
+2026 Feb 12 04:42:21 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:42:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11843/environ - sudo
+2026 Feb 12 04:42:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/9311/environ - sudo
+2026 Feb 12 04:42:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12117/environ - sudo
+2026 Feb 12 04:42:53 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1344964150 - process
+2026 Feb 12 04:44:50 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1344964150 - process
+2026 Feb 12 04:49:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1345266160 - process
+2026 Feb 12 04:49:52 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1345266160 - process
+2026 Feb 12 04:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11843/environ - sudo
+2026 Feb 12 04:50:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12746/environ - sudo
+2026 Feb 12 04:50:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:52:05 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11843/environ - sudo
+2026 Feb 12 04:52:05 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12746/environ - sudo
+2026 Feb 12 04:52:05 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/6 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12967/environ - sudo
+2026 Feb 12 04:52:05 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:52:24 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/11843/environ - sudo
+2026 Feb 12 04:52:24 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12967/environ - sudo
+2026 Feb 12 04:52:24 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13082/environ - sudo
+2026 Feb 12 04:52:24 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:54:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Successfully authenticated user 'admin' from '172.31.248.80' and started NXAPI session 1345565333 - process
+2026 Feb 12 04:54:51 Apex2 %USER-5-SYSTEM_MSG: NXAPI-SESSION-INFO: Started NXAPI session 1345565333 - process
+2026 Feb 12 04:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13364/environ - sudo
+2026 Feb 12 04:55:03 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12967/environ - sudo
+2026 Feb 12 04:55:03 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 30 - vsh
+2026 Feb 12 04:56:57 Apex2 %AUTHPRIV-5-SYSTEM_MSG: pam_unix(aaa:auth): authentication failure; logname= uid=0 euid=0 tty= ruser= rhost=  user=admin - aaad
+2026 Feb 12 04:56:59 Apex2 %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 173.39.52.149 - dcos_sshd[13551]
+2026 Feb 12 04:56:59 Apex2 %AUTHPRIV-5-SYSTEM_MSG: Login failed for user **** - dcos_sshd[13551]
+2026 Feb 12 04:56:59 Apex2 %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 173.39.52.149 - dcos_sshd[13550]
+2026 Feb 12 04:57:16 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13364/environ - sudo
+2026 Feb 12 04:57:16 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13570/environ - sudo
+2026 Feb 12 04:57:16 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/5 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12967/environ - sudo
+2026 Feb 12 04:57:16 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:57:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13570/environ - sudo
+2026 Feb 12 04:57:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12967/environ - sudo
+2026 Feb 12 04:57:22 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/7 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13646/environ - sudo
+2026 Feb 12 04:57:22 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+2026 Feb 12 04:57:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13778/environ - sudo
+2026 Feb 12 04:57:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/13570/environ - sudo
+2026 Feb 12 04:57:53 Apex2 %AUTHPRIV-5-SYSTEM_MSG:    admin : TTY=pts/4 ; PWD=/var/sysmgr/vsh ; USER=root ; COMMAND=/usr/bin/strings /proc/12967/environ - sudo
+2026 Feb 12 04:57:53 Apex2 %USER-5-SYSTEM_MSG: cleanup_mts_q = 31 - vsh
+
+################################################################################
+CMD: show interface brief
+RC: 0  DURATION_MS: 572
+--------------------------------------------------------------------------------
+STDOUT:
+
+-----------------------------------------------------------------------------------------
+Interface  Vsan   Admin  Admin   Status       SFP    Oper  Oper   Port     Logical
+                  Mode   Trunk                       Mode  Speed  Channel   Type
+                         Mode                              (Gbps)
+-----------------------------------------------------------------------------------------
+fc1/1       1      auto   on      notConnected swl   --     --     --       --       
+fc1/2       1      auto   on      notConnected swl   --     --     --       --       
+fc1/3       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/4       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/5       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/6       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/7       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/8       1      auto   on      notConnected swl   --     --     --       --       
+fc1/9       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/10      1      E      on      down         swl   --     --     --       --       
+fc1/11      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/12      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/13      1      auto   on      down         swl   --     --     --       --       
+fc1/14      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/15      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/16      1      auto   on      notConnected swl   --     --     --       --       
+fc1/17      1      auto   on      notConnected swl   --     --     --       --       
+fc1/18      1      auto   on      notConnected swl   --     --     --       --       
+fc1/19      50     E      on      notConnected swl   --     --     1        --       
+fc1/20      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/21      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/22      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/23      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/24      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/25      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/26      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/27      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/28      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/29      50     E      on      notConnected swl   --     --     1        --       
+fc1/30      1      auto   on      notConnected swl   --     --     --       --       
+fc1/31      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/32      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/33      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/34      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/35      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/36      1      auto   on      notConnected swl   --     --     --       --       
+fc1/37      1      F      on      sfpAbsent    --    --     --     --       --       
+fc1/38      1      auto   on      notConnected swl   --     --     --       --       
+fc1/39      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/40      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/41      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/42      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/43      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/44      1      auto   on      down         swl   --     --     --       --       
+fc1/45      1      F      on      sfpAbsent    --    --     --     --       --       
+fc1/46      1      auto   on      up           swl   F      32     --       edge     
+fc1/47      1      auto   on      up           swl   F      16     --       edge     
+fc1/48      1      auto   on      notConnected swl   --     --     --       --       
+fc4/1       1      auto   on      down         swl   --     --     --       --       
+fc4/2       1      auto   on      down         swl   --     --     --       --       
+fc4/3       1      auto   on      down         swl   --     --     --       --       
+fc4/4       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/5       1      auto   on      down         swl   --     --     --       --       
+fc4/6       1      auto   on      down         swl   --     --     --       --       
+fc4/7       1      auto   on      down         swl   --     --     --       --       
+fc4/8       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/9       1      auto   on      down         swl   --     --     --       --       
+fc4/10      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/11      1      auto   on      down         swl   --     --     --       --       
+fc4/12      1      auto   on      down         swl   --     --     --       --       
+fc4/13      1      auto   on      down         swl   --     --     --       --       
+fc4/14      1      auto   on      down         swl   --     --     --       --       
+fc4/15      1      auto   on      down         swl   --     --     --       --       
+fc4/16      1      auto   on      down         swl   --     --     --       --       
+fc4/17      1      auto   on      hwFailure    swl   --     --     --       --       
+fc4/18      1      auto   on      hwFailure    swl   --     --     --       --       
+fc4/19      1      auto   on      hwFailure    swl   --     --     --       --       
+fc4/20      1      auto   on      hwFailure    swl   --     --     --       --       
+fc4/21      1      auto   on      hwFailure    --    --     --     --       --       
+fc4/22      1      auto   on      hwFailure    --    --     --     --       --       
+fc4/23      1      auto   on      hwFailure    --    --     --     --       --       
+fc4/24      1      auto   on      hwFailure    swl   --     --     --       --       
+fc4/25      1      auto   on      down         swl   --     --     --       --       
+fc4/26      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/27      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/28      1      auto   on      down         swl   --     --     --       --       
+fc4/29      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/30      1      auto   on      down         swl   --     --     --       --       
+fc4/31      1      auto   on      down         swl   --     --     --       --       
+fc4/32      1      auto   on      down         swl   --     --     --       --       
+fc4/33      1      auto   on      down         swl   --     --     --       --       
+fc4/34      1      auto   on      down         swl   --     --     --       --       
+fc4/35      1      auto   on      down         swl   --     --     --       --       
+fc4/36      1      auto   on      down         swl   --     --     --       --       
+fc4/37      1      auto   on      down         swl   --     --     --       --       
+fc4/38      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc4/39      1      auto   on      down         swl   --     --     --       --       
+fc4/40      1      auto   on      down         swl   --     --     --       --       
+fc4/41      1      auto   on      down         swl   --     --     --       --       
+fc4/42      1      auto   on      down         swl   --     --     --       --       
+fc4/43      1      auto   on      down         swl   --     --     --       --       
+fc4/44      1      auto   on      down         swl   --     --     --       --       
+fc4/45      1      auto   on      down         swl   --     --     --       --       
+fc4/46      1      auto   on      down         swl   --     --     --       --       
+fc4/47      1      auto   on      down         swl   --     --     --       --       
+fc4/48      1      auto   on      down         swl   --     --     --       --       
+fc7/1       1      auto   on      down         swl   --     --     --       --       
+fc7/2       1      auto   on      down         swl   --     --     --       --       
+fc7/3       1      auto   on      down         swl   --     --     --       --       
+fc7/4       1      auto   on      down         swl   --     --     --       --       
+fc7/5       1      auto   on      down         swl   --     --     --       --       
+fc7/6       1      auto   on      down         swl   --     --     --       --       
+fc7/7       1      auto   on      down         swl   --     --     --       --       
+fc7/8       1      auto   on      down         swl   --     --     --       --       
+fc7/9       1      auto   on      down         swl   --     --     --       --       
+fc7/10      1      auto   on      down         swl   --     --     --       --       
+fc7/11      1      auto   on      down         swl   --     --     --       --       
+fc7/12      1      auto   on      down         swl   --     --     --       --       
+fc7/13      1      auto   on      down         swl   --     --     --       --       
+fc7/14      1      auto   on      down         swl   --     --     --       --       
+fc7/15      1      auto   on      down         swl   --     --     --       --       
+fc7/16      1      auto   on      down         swl   --     --     --       --       
+fc7/17      1      auto   on      down         swl   --     --     --       --       
+fc7/18      1      auto   on      down         swl   --     --     --       --       
+fc7/19      1      auto   on      down         swl   --     --     --       --       
+fc7/20      1      auto   on      down         swl   --     --     --       --       
+fc7/21      1      auto   on      down         swl   --     --     --       --       
+fc7/22      1      auto   on      down         swl   --     --     --       --       
+fc7/23      1      auto   on      errDisabled  --    --     --     --       --       
+fc7/24      1      auto   on      down         swl   --     --     --       --       
+fc8/1       1      auto   on      down         swl   --     --     --       --       
+fc8/2       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/3       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/4       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/5       1      auto   on      down         swl   --     --     --       --       
+fc8/6       1      auto   on      down         swl   --     --     --       --       
+fc8/7       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/8       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/9       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/10      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/11      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/12      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/13      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/14      1      auto   on      down         swl   --     --     --       --       
+fc8/15      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/16      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/17      1      auto   on      down         swl   --     --     --       --       
+fc8/18      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/19      1      auto   on      down         swl   --     --     --       --       
+fc8/20      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/21      1      auto   on      down         swl   --     --     --       --       
+fc8/22      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/23      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/24      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/25      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/26      1      auto   on      down         swl   --     --     --       --       
+fc8/27      1      auto   on      down         swl   --     --     --       --       
+fc8/28      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/29      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/30      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/31      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/32      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/33      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/34      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/35      1      auto   on      down         swl   --     --     --       --       
+fc8/36      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/37      1      auto   on      down         swl   --     --     --       --       
+fc8/38      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/39      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/40      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/41      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/42      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/43      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/44      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/45      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/46      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/47      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc8/48      1      auto   on      down         swl   --     --     --       --       
+fc9/1       1      E      on      down         swl   --     --     --       --       
+fc9/2       1      auto   on      down         swl   --     --     --       --       
+fc9/3       1      auto   on      down         swl   --     --     --       --       
+fc9/4       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/5       1      auto   on      down         swl   --     --     --       --       
+fc9/6       1      auto   on      down         swl   --     --     --       --       
+fc9/7       1      auto   on      down         swl   --     --     --       --       
+fc9/8       1      auto   on      down         swl   --     --     --       --       
+fc9/9       1      auto   on      down         swl   --     --     --       --       
+fc9/10      1      auto   on      down         swl   --     --     --       --       
+fc9/11      1      auto   on      down         swl   --     --     --       --       
+fc9/12      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/13      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/14      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/15      1      auto   on      down         swl   --     --     --       --       
+fc9/16      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/17      1      auto   on      down         swl   --     --     --       --       
+fc9/18      1      auto   on      down         swl   --     --     --       --       
+fc9/19      1      auto   on      down         swl   --     --     --       --       
+fc9/20      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/21      1      auto   on      down         swl   --     --     --       --       
+fc9/22      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/23      1      auto   on      down         swl   --     --     --       --       
+fc9/24      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/25      1      auto   on      down         swl   --     --     --       --       
+fc9/26      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/27      1      auto   on      down         swl   --     --     --       --       
+fc9/28      1      auto   on      down         swl   --     --     --       --       
+fc9/29      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/30      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/31      1      auto   on      down         swl   --     --     --       --       
+fc9/32      1      auto   on      down         swl   --     --     --       --       
+fc9/33      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/34      1      auto   on      down         swl   --     --     --       --       
+fc9/35      1      auto   on      down         swl   --     --     --       --       
+fc9/36      1      auto   on      down         swl   --     --     --       --       
+fc9/37      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/38      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/39      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/40      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/41      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/42      1      auto   on      down         swl   --     --     --       --       
+fc9/43      1      auto   on      down         swl   --     --     --       --       
+fc9/44      1      auto   on      down         swl   --     --     --       --       
+fc9/45      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/46      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/47      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc9/48      1      auto   on      down         swl   --     --     --       --       
+
+-------------------------------------------------------------------------------
+Interface                Status                            Speed
+                                                           (Gbps)
+-------------------------------------------------------------------------------
+sup-fc0                  up                                1
+
+--------------------------------------------------------------------------------
+Interface              Status         IP Address        Speed     MTU
+--------------------------------------------------------------------------------
+IPStorage7/1           sfpAbsent      --                 auto      1500
+IPStorage7/2           down           --                 auto      1500
+IPStorage7/3           down           --                 auto      1500
+IPStorage7/4           sfpAbsent      --                 auto      1500
+IPStorage7/5           down           --                 auto      1500
+IPStorage7/6           down           --                 auto      1500
+IPStorage7/7           down           --                 auto      1500
+IPStorage7/8           down           --                 auto      1500
+IPStorage7/9           outOfServc     --                 auto      1500
+IPStorage7/10          outOfServc     --                 auto      1500
+
+-------------------------------------------------------------------------------
+Interface              Status         IP Address        Speed     MTU
+-------------------------------------------------------------------------------
+mgmt0                  up             10.105.184.12/24   1 Gbps    1500
+
+-----------------------------------------------------------------------------------------
+Interface             Vsan  Admin  Status        Oper  Oper    IP              Logical
+                            Trunk                Mode  Speed   Address         Type
+                            Mode                       (Gbps)
+-----------------------------------------------------------------------------------------
+port-channel1         50    on     noOperMembers  --   --      --              --       
+
+################################################################################
+CMD: show trunk
+RC: 19  DURATION_MS: 153
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show trunk'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show port-channel summary
+RC: 0  DURATION_MS: 155
+--------------------------------------------------------------------------------
+STDOUT:
+--------------------------------------------------------------------------------
+Interface                 Total Ports        Oper Ports        First Oper Port
+--------------------------------------------------------------------------------
+port-channel 1                 2                 0                 --
+
+################################################################################
+CMD: show vsan
+RC: 0  DURATION_MS: 150
+--------------------------------------------------------------------------------
+STDOUT:
+vsan 1 information
+	 name:VSAN0001  state:active 
+	 interoperability mode:default 
+	 loadbalancing:src-id/dst-id/oxid 
+	 operational state:up 
+
+vsan 10 information
+	 name:VSAN0010  state:active 
+	 interoperability mode:default 
+	 loadbalancing:src-id/dst-id/oxid 
+	 operational state:down 
+
+vsan 50 information
+	 name:VSAN0050  state:active 
+	 interoperability mode:default 
+	 loadbalancing:src-id/dst-id/oxid 
+	 operational state:down 
+
+vsan 60 information
+	 name:VSAN0060  state:active 
+	 interoperability mode:default 
+	 loadbalancing:src-id/dst-id/oxid 
+	 operational state:down 
+
+vsan 70 information
+	 name:VSAN0070  state:active 
+	 interoperability mode:default 
+	 loadbalancing:src-id/dst-id/oxid 
+	 operational state:down 
+
+vsan 4079:evfp_isolated_vsan
+
+vsan 4094:isolated_vsan
+
+
+################################################################################
+CMD: show vsan membership
+RC: 0  DURATION_MS: 146
+--------------------------------------------------------------------------------
+STDOUT:
+vsan 1 interfaces:
+    fc1/1             fc1/2             fc1/3             fc1/4             
+    fc1/5             fc1/6             fc1/7             fc1/8             
+    fc1/9             fc1/10            fc1/11            fc1/12            
+    fc1/13            fc1/14            fc1/15            fc1/16            
+    fc1/17            fc1/18            fc1/20            fc1/21            
+    fc1/22            fc1/23            fc1/24            fc1/25            
+    fc1/26            fc1/27            fc1/28            fc1/30            
+    fc1/31            fc1/32            fc1/33            fc1/34            
+    fc1/35            fc1/36            fc1/37            fc1/38            
+    fc1/39            fc1/40            fc1/41            fc1/42            
+    fc1/43            fc1/44            fc1/45            fc1/46            
+    fc1/47            fc1/48            fc4/1             fc4/2             
+    fc4/3             fc4/4             fc4/5             fc4/6             
+    fc4/7             fc4/8             fc4/9             fc4/10            
+    fc4/11            fc4/12            fc4/13            fc4/14            
+    fc4/15            fc4/16            fc4/17            fc4/18            
+    fc4/19            fc4/20            fc4/21            fc4/22            
+    fc4/23            fc4/24            fc4/25            fc4/26            
+    fc4/27            fc4/28            fc4/29            fc4/30            
+    fc4/31            fc4/32            fc4/33            fc4/34            
+    fc4/35            fc4/36            fc4/37            fc4/38            
+    fc4/39            fc4/40            fc4/41            fc4/42            
+    fc4/43            fc4/44            fc4/45            fc4/46            
+    fc4/47            fc4/48            fc7/1             fc7/2             
+    fc7/3             fc7/4             fc7/5             fc7/6             
+    fc7/7             fc7/8             fc7/9             fc7/10            
+    fc7/11            fc7/12            fc7/13            fc7/14            
+    fc7/15            fc7/16            fc7/17            fc7/18            
+    fc7/19            fc7/20            fc7/21            fc7/22            
+    fc7/23            fc7/24            fc8/1             fc8/2             
+    fc8/3             fc8/4             fc8/5             fc8/6             
+    fc8/7             fc8/8             fc8/9             fc8/10            
+    fc8/11            fc8/12            fc8/13            fc8/14            
+    fc8/15            fc8/16            fc8/17            fc8/18            
+    fc8/19            fc8/20            fc8/21            fc8/22            
+    fc8/23            fc8/24            fc8/25            fc8/26            
+    fc8/27            fc8/28            fc8/29            fc8/30            
+    fc8/31            fc8/32            fc8/33            fc8/34            
+    fc8/35            fc8/36            fc8/37            fc8/38            
+    fc8/39            fc8/40            fc8/41            fc8/42            
+    fc8/43            fc8/44            fc8/45            fc8/46            
+    fc8/47            fc8/48            fc9/1             fc9/2             
+    fc9/3             fc9/4             fc9/5             fc9/6             
+    fc9/7             fc9/8             fc9/9             fc9/10            
+    fc9/11            fc9/12            fc9/13            fc9/14            
+    fc9/15            fc9/16            fc9/17            fc9/18            
+    fc9/19            fc9/20            fc9/21            fc9/22            
+    fc9/23            fc9/24            fc9/25            fc9/26            
+    fc9/27            fc9/28            fc9/29            fc9/30            
+    fc9/31            fc9/32            fc9/33            fc9/34            
+    fc9/35            fc9/36            fc9/37            fc9/38            
+    fc9/39            fc9/40            fc9/41            fc9/42            
+    fc9/43            fc9/44            fc9/45            fc9/46            
+    fc9/47            fc9/48            
+
+vsan 10 interfaces:
+
+
+vsan 50 interfaces:
+    fc1/19            fc1/29            port-channel1     
+
+vsan 60 interfaces:
+
+
+vsan 70 interfaces:
+
+
+vsan 4079(evfp_isolated_vsan) interfaces:
+
+
+vsan 4094(isolated_vsan) interfaces:
+
+
+
+################################################################################
+CMD: show fcdomain
+RC: 0  DURATION_MS: 158
+--------------------------------------------------------------------------------
+STDOUT:
+
+VSAN 1
+The local switch is the Principal Switch.
+
+Local switch run time information:
+        State: Stable
+        Local switch WWN:    20:01:54:7f:ee:de:b1:01
+        Running fabric name: 20:01:54:7f:ee:de:b1:01
+        Running priority: 128
+        Current domain ID: 0xd2(210) 
+
+Local switch configuration information:
+        State: Enabled
+        FCID persistence: Enabled
+        Auto-reconfiguration: Disabled
+        Contiguous-allocation: Disabled
+        Configured fabric name: 20:01:00:05:30:00:28:df
+        Optimize Mode: Enabled (Scale Restart)
+        Configured priority: 128
+        Configured domain ID: 0x00(0) (preferred) 
+
+Principal switch run time information:
+        Running priority: 128
+
+No interfaces available.
+
+VSAN 10
+The local switch is the Principal Switch.
+
+Local switch run time information:
+        State: Stable
+        Local switch WWN:    20:0a:54:7f:ee:de:b1:01
+        Running fabric name: 20:0a:54:7f:ee:de:b1:01
+        Running priority: 128
+        Current domain ID: 0xeb(235) 
+
+Local switch configuration information:
+        State: Enabled
+        FCID persistence: Enabled
+        Auto-reconfiguration: Disabled
+        Contiguous-allocation: Disabled
+        Configured fabric name: 20:01:00:05:30:00:28:df
+        Optimize Mode: Enabled (Scale Restart)
+        Configured priority: 128
+        Configured domain ID: 0x00(0) (preferred) 
+
+Principal switch run time information:
+        Running priority: 128
+
+No interfaces available.
+
+VSAN 50
+The local switch is the Principal Switch.
+
+Local switch run time information:
+        State: Stable
+        Local switch WWN:    20:32:54:7f:ee:de:b1:01
+        Running fabric name: 20:32:54:7f:ee:de:b1:01
+        Running priority: 128
+        Current domain ID: 0xa6(166) 
+
+Local switch configuration information:
+        State: Enabled
+        FCID persistence: Enabled
+        Auto-reconfiguration: Disabled
+        Contiguous-allocation: Disabled
+        Configured fabric name: 20:01:00:05:30:00:28:df
+        Optimize Mode: Enabled (Scale Restart)
+        Configured priority: 128
+        Configured domain ID: 0x00(0) (preferred) 
+
+Principal switch run time information:
+        Running priority: 128
+
+No interfaces available.
+
+VSAN 60
+The local switch is the Principal Switch.
+
+Local switch run time information:
+        State: Stable
+        Local switch WWN:    20:3c:54:7f:ee:de:b1:01
+        Running fabric name: 20:3c:54:7f:ee:de:b1:01
+        Running priority: 128
+        Current domain ID: 0xda(218) 
+
+Local switch configuration information:
+        State: Enabled
+        FCID persistence: Enabled
+        Auto-reconfiguration: Disabled
+        Contiguous-allocation: Disabled
+        Configured fabric name: 20:01:00:05:30:00:28:df
+        Optimize Mode: Enabled (Scale Restart)
+        Configured priority: 128
+        Configured domain ID: 0x00(0) (preferred) 
+
+Principal switch run time information:
+        Running priority: 128
+
+No interfaces available.
+
+VSAN 70
+The local switch is the Principal Switch.
+
+Local switch run time information:
+        State: Stable
+        Local switch WWN:    20:46:54:7f:ee:de:b1:01
+        Running fabric name: 20:46:54:7f:ee:de:b1:01
+        Running priority: 128
+        Current domain ID: 0xcd(205) 
+
+Local switch configuration information:
+        State: Enabled
+        FCID persistence: Enabled
+        Auto-reconfiguration: Disabled
+        Contiguous-allocation: Disabled
+        Configured fabric name: 20:01:00:05:30:00:28:df
+        Optimize Mode: Enabled (Scale Restart)
+        Configured priority: 128
+        Configured domain ID: 0x00(0) (preferred) 
+
+Principal switch run time information:
+        Running priority: 128
+
+No interfaces available.
+
+################################################################################
+CMD: show fcdomain domain-list
+RC: 0  DURATION_MS: 145
+--------------------------------------------------------------------------------
+STDOUT:
+
+VSAN 1
+Number of domains: 1
+Domain ID              WWN
+---------    -----------------------
+0xd2(210)    20:01:54:7f:ee:de:b1:01 [Local] [Principal]
+
+VSAN 10
+Number of domains: 1
+Domain ID              WWN
+---------    -----------------------
+0xeb(235)    20:0a:54:7f:ee:de:b1:01 [Local] [Principal]
+
+VSAN 50
+Number of domains: 1
+Domain ID              WWN
+---------    -----------------------
+0xa6(166)    20:32:54:7f:ee:de:b1:01 [Local] [Principal]
+
+VSAN 60
+Number of domains: 1
+Domain ID              WWN
+---------    -----------------------
+0xda(218)    20:3c:54:7f:ee:de:b1:01 [Local] [Principal]
+
+VSAN 70
+Number of domains: 1
+Domain ID              WWN
+---------    -----------------------
+0xcd(205)    20:46:54:7f:ee:de:b1:01 [Local] [Principal]
+
+################################################################################
+CMD: show fcdomain local
+RC: 16  DURATION_MS: 141
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fcdomain local'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show flogi database
+RC: 0  DURATION_MS: 147
+--------------------------------------------------------------------------------
+STDOUT:
+--------------------------------------------------------------------------------
+INTERFACE        VSAN    FCID           PORT NAME               NODE NAME       
+--------------------------------------------------------------------------------
+fc1/46           1     0xd20061  20:04:00:11:0d:6c:5c:00 20:04:00:11:0d:6c:5c:00 
+fc1/47           1     0xd20081  30:00:10:94:00:00:00:02 30:00:10:94:00:00:00:02 
+
+Total number of flogi = 2.
+
+
+################################################################################
+CMD: show fcns database
+RC: 0  DURATION_MS: 146
+--------------------------------------------------------------------------------
+STDOUT:
+
+VSAN 1:
+--------------------------------------------------------------------------
+FCID        TYPE  PWWN                    (VENDOR)        FC4-TYPE:FEATURE
+--------------------------------------------------------------------------
+0xd20061    N     20:04:00:11:0d:6c:5c:00                 scsi-fcp:init 
+0xd20081    N     30:00:10:94:00:00:00:02                 scsi-fcp:target 
+
+Total number of entries = 2
+
+################################################################################
+CMD: show rscn
+RC: 19  DURATION_MS: 143
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show rscn'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show cfs status
+RC: 0  DURATION_MS: 146
+--------------------------------------------------------------------------------
+STDOUT:
+Distribution : Enabled
+Distribution over IP : Disabled
+IPv4 multicast address : 239.255.70.83
+IPv6 multicast address : ff15::efff:4653
+Distribution over Ethernet : Disabled
+
+################################################################################
+CMD: show cfs peers
+RC: 0  DURATION_MS: 147
+--------------------------------------------------------------------------------
+STDOUT:
+
+Physical Fabric
+-------------------------------------------------------------------------
+ Switch WWN              IP Address             
+-------------------------------------------------------------------------
+ 20:00:54:7f:ee:de:b1:00 10.105.184.12                           [Local]
+                         [Apex2]
+
+Total number of entries = 1
+
+
+################################################################################
+CMD: show zoneset status
+RC: 16  DURATION_MS: 140
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show zoneset status'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show zoneset active
+RC: 0  DURATION_MS: 149
+--------------------------------------------------------------------------------
+STDOUT:
+zoneset name AI vsan 1
+  zone name tshoot vsan 1
+    pwwn 50:08:01:60:02:3d:5d:06
+    pwwn 30:00:10:94:00:00:00:01
+    pwwn 50:08:01:60:02:3d:5d:07
+    pwwn 40:00:10:94:00:00:00:01
+  * fcid 0xd20081 [pwwn 30:00:10:94:00:00:00:02]
+
+  zone name $default_zone$ vsan 1
+  * fcid 0xd20061
+
+################################################################################
+CMD: show processes cpu
+RC: 0  DURATION_MS: 318
+--------------------------------------------------------------------------------
+STDOUT:
+
+CPU utilization for five seconds: 15%/0%; one minute: 4%; five minutes: 3%
+PID    Runtime(ms)  Invoked   uSecs  5Sec    1Min    5Min    TTY  Process                1Sec    
+-----  -----------  --------  -----  ------  ------  ------  ---  --------------------  ------  
+    1        31090    579245      0   0.00%   0.00%   0.00%    -                 init    0.00%
+ 1487        81510   2778737      0   0.00%   0.00%   0.00%   S0                  vsh    0.00%
+ 1961        61220   1888962      0   0.00%   0.00%   0.00%    2                  vsh    0.00%
+ 2982        20370    102864      0   0.00%   0.00%   0.00%    -            dcos_sshd    0.00%
+ 4321        60950   1887582      0   0.00%   0.00%   0.00%    3                  vsh    0.00%
+ 4920        61440   1887332      0   0.00%   0.00%   0.00%    0                  vsh    0.00%
+ 5357        61260   1886951      0   0.01%   0.00%   0.00%    1                  vsh    0.00%
+ 5903            0         1      0   0.00%   0.00%   0.00%    -               mcelog    0.00%
+ 5912         2820     96303      0   0.00%   0.00%   0.00%    -              rpcbind    0.00%
+ 5940            0         1      0   0.00%   0.00%   0.00%    -           rpc.mountd    0.00%
+ 5942            0         9      0   0.00%   0.00%   0.00%    -            rpc.statd    0.00%
+ 6349       473060   6872509      0   0.00%   0.00%   0.00%    -               sysmgr    0.00%
+ 7040            0         3      0   0.00%   0.00%   0.00%    -               xinetd    0.00%
+ 7041         1040      9175      0   0.00%   0.00%   0.00%    -                tftpd    0.00%
+ 7042       119850   2940646      0   0.00%   0.00%   0.00%    -              syslogd    0.00%
+ 7043          140        68      2   0.00%   0.00%   0.00%    -              sdwrapd    0.00%
+ 7044         4440       765      5   0.00%   0.00%   0.00%    -            pfm_dummy    0.00%
+ 7045    342328500  15755989     21   1.43%   1.47%   1.48%    -             platform    0.00%
+ 7141           50       190      0   0.00%   0.00%   0.00%    -                klogd    0.00%
+ 7146      1813910    973565      1   0.00%   0.00%   0.00%    -                cmond    0.00%
+ 7150        64780   2887024      0   0.00%   0.00%   0.00%    -    mts_telemetry_mgr    0.00%
+ 7152       229960   4364508      0   0.00%   0.00%   0.00%    -                 vshd    0.00%
+ 7153           70         9      7   0.00%   0.00%   0.00%    -                  smm    0.00%
+ 7154        22600    578164      0   0.00%   0.00%   0.00%    -          session-mgr    0.00%
+ 7157        76300   2887143      0   0.00%   0.00%   0.00%    -            psshelper    0.00%
+ 7159        23430    579417      0   0.00%   0.00%   0.00%    -              pixm_vl    0.00%
+ 7160        23880    578402      0   0.00%   0.00%   0.00%    -              pixm_gl    0.00%
+ 7161          100        11      9   0.00%   0.00%   0.00%    -                 pdsd    0.00%
+ 7162        29960    674182      0   0.00%   0.00%   0.00%    -               licmgr    0.00%
+ 7163        36720    333629      0   0.00%   0.00%   0.00%    -            fs-daemon    0.00%
+ 7164        26270    722344      0   0.00%   0.00%   0.00%    -          feature-mgr    0.00%
+ 7165          190       667      0   0.00%   0.00%   0.00%    -            confcheck    0.00%
+ 7166        11560    288969      0   0.00%   0.00%   0.00%    -           capability    0.00%
+ 7167        11960    335955      0   0.00%   0.00%   0.00%    -             bloggerd    0.00%
+ 7168        75690   2887120      0   0.00%   0.00%   0.00%    -       psshelper_gsvc    0.00%
+ 7179        28110    189087      0   0.00%   0.00%   0.00%    -                 clis    0.00%
+ 7181         4550     96781      0   0.00%   0.00%   0.00%    -         port-profile    0.00%
+ 7206          320      8835      0   0.00%   0.00%   0.00%    -                dhcpd    0.00%
+ 7211        34580    962593      0   0.00%   0.00%   0.00%    -                xmlma    0.00%
+ 7212        22460    578414      0   0.00%   0.00%   0.00%    -                  vmm    0.00%
+ 7213        22230    578300      0   0.00%   0.00%   0.00%    -              vdc_mgr    0.00%
+ 7214        79920    578018      0   0.00%   0.00%   0.00%    -               usbhsd    0.00%
+ 7215        40990   1443583      0   0.00%   0.00%   0.00%    -                 ttyd    0.00%
+ 7216        22120    578219      0   0.00%   0.00%   0.00%    -  third_party_manager    0.00%
+ 7217        12220    288767      0   0.01%   0.03%   0.03%    -              sysinfo    0.00%
+ 7218       259800    867933      0   0.00%   0.00%   0.00%    -        statsprofiler    0.00%
+ 7219        11580    288816      0   0.00%   0.00%   0.00%    -         snmpmib_proc    0.00%
+ 7220        83630   2887097      0   0.00%   0.00%   0.00%    -                 sksd    0.00%
+ 7221        70230    339269      0   0.00%   0.00%   0.00%    -            scheduler    0.00%
+ 7222        42980    624333      0   0.00%   0.00%   0.00%    -          rtd_monitor    0.00%
+ 7223        42020    310542      0   0.00%   0.00%   0.00%    -              res_mgr    0.00%
+ 7224        74430   2890050      0   0.00%   0.00%   0.00%    -               plugin    0.00%
+ 7225        22980    588207      0   0.00%   0.00%   0.00%    -             plog_sup    0.00%
+ 7227         2340     48433      0   0.00%   0.00%   0.00%    -                nxapi    0.00%
+ 7228          160        29      5   0.00%   0.00%   0.00%    -                npacl    0.00%
+ 7229           30        32      0   0.00%   0.00%   0.00%    -       netstack_dummy    0.00%
+ 7230         7920    192677      0   0.00%   0.00%   0.00%    -                 mvsh    0.00%
+ 7231           30        31      0   0.00%   0.00%   0.00%    -         mping_server    0.00%
+ 7232           30        38      0   0.00%   0.00%   0.00%    -             ip_dummy    0.00%
+ 7233        32250    407188      0   0.00%   0.00%   0.00%    -           intersight    0.00%
+ 7234          190        60      3   0.00%   0.00%   0.00%    -               fw_app    0.00%
+ 7235         7830    193626      0   0.00%   0.00%   0.00%    -                 evms    0.00%
+ 7236         6110    144808      0   0.00%   0.00%   0.00%    -                 evmc    0.00%
+ 7237          190        44      4   0.00%   0.00%   0.00%    -   epld_upgrade_stdby    0.00%
+ 7238      2743090   4131243      0   0.01%   0.01%   0.00%    -              diagmgr    0.00%
+ 7239         6990    145160      0   0.00%   0.00%   0.00%    -        crdcfg_server    0.00%
+ 7240          290      1364      0   0.00%   0.00%   0.00%    -            core-dmon    0.00%
+ 7243       238930   2530619      0   0.00%   0.00%   0.00%    -              clk_mgr    0.00%
+ 7244     22859320  612979570      0   0.01%   0.08%   0.09%    -                  cdp    0.00%
+ 7245        20840    578107      0   0.00%   0.00%   0.00%    -          bios_daemon    0.00%
+ 7246        13490    347747      0   0.00%   0.00%   0.00%    -            ascii-cfg    0.00%
+ 7247       112740   3053639      0   0.00%   0.00%   0.00%    -            securityd    0.00%
+ 7248        76640   2887070      0   0.00%   0.00%   0.00%    -          cert_enroll    0.00%
+ 7250       492100   3607537      0   0.03%   0.00%   0.00%    -                  aaa    0.00%
+ 7253        12820    347555      0   0.00%   0.00%   0.00%    -                 obfl    0.00%
+ 7254           20        34      0   0.00%   0.00%   0.00%    -           ipv6_dummy    0.00%
+ 7255           30        30      1   0.00%   0.00%   0.00%    -         tcpudp_dummy    0.00%
+ 7259         3120      5799      0   0.00%   0.00%   0.00%    -          dcos-xinetd    0.00%
+ 7261      4373360   1645340      2   0.05%   0.01%   0.01%    -           diagclient    0.00%
+ 7269        99920   2887170      0   0.00%   0.00%   0.00%    -               radius    0.00%
+ 7272       191670   4053683      0   0.00%   0.00%   0.00%    -          device_test    0.00%
+ 7275        22150    578245      0   0.00%   0.00%   0.00%    -       eem_policy_dir    0.00%
+ 7281          130        31      4   0.00%   0.00%   0.00%    -                 l3vm    0.00%
+ 7282          140        29      4   0.00%   0.00%   0.00%    -                 urib    0.00%
+ 7298     13073180  146577858      0   0.00%   0.02%   0.06%    -                snmpd    0.00%
+ 7355          110        25      4   0.03%   0.01%   0.01%    -               adjmgr    0.00%
+ 7357       453090   1622360      0   0.00%   0.00%   0.00%    -                  cfs    0.00%
+ 7359        40790    466257      0   0.00%   0.00%   0.00%    -                  ntp    0.00%
+ 7363          120        27      4   0.00%   0.00%   0.00%    -                u6rib    0.00%
+ 7394        91960   2779351      0   0.00%   0.00%   0.00%    -             callhome    0.00%
+ 7498         9820    224116      0   0.00%   0.00%   0.00%    -                 xbar    0.00%
+ 7501       866120   7720544      0   0.00%   0.00%   0.00%    -               module    0.00%
+ 7505          200        72      2   0.00%   0.00%   0.00%    -         ExceptionLog    0.00%
+ 7506       140510   1485048      0   0.00%   0.00%   0.00%    -              bootvar    0.00%
+ 7507        27450    577614      0   0.00%   0.00%   0.00%    -           cardclient    0.00%
+ 7508        52030    815282      0   0.00%   0.00%   0.00%    -                ifmgr    0.00%
+ 7516          100        27      3   0.00%   0.00%   0.00%    -               pktmgr    0.00%
+ 7550        22680    578248      0   0.00%   0.00%   0.00%    -             clp_elam    0.00%
+ 7551      2007470  23458219      0   0.01%   0.00%   0.00%    -              clp_fwd    0.00%
+ 7552       366260   1816965      0   0.00%   0.00%   0.00%    -               clp_l3    0.00%
+ 7553     36154400  34463873      1   0.11%   0.14%   0.14%    -              clp_mac    0.00%
+ 7554     23276670   4639338      5   0.05%   0.08%   0.09%    -             clp_xbar    0.00%
+ 7556      4375250   6143730      0   0.05%   0.01%   0.01%    -                  lit    0.00%
+ 7557     19868530  12848831      1   0.03%   0.07%   0.08%    -              sac_usd    0.00%
+ 7558      2652340   1518920      1   0.09%   0.01%   0.01%    -               sensor    0.00%
+ 7559     29527570  37492789      0   0.01%   0.11%   0.12%    -             sm15_usd    0.00%
+ 7585            0         2      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7594            0         2      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7601            0         2      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7607            0         2      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7613            0         2      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7623       117490     72784      1   0.01%   0.00%   0.00%    -              nginx_1    0.00%
+ 7624       827740   3409001      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7625       835300   3477507      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7626       833080   3408579      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7627       847700   3232373      0   0.00%   0.00%   0.00%    -              nginx_1    0.00%
+ 7764       126660    675657      0   0.00%   0.00%   0.00%    -         pltfm_config    0.00%
+ 7765        22430    578190      0   0.00%   0.00%   0.00%    -                 plsm    0.00%
+ 7766        22680    578691      0   0.00%   0.00%   0.00%    -                pixmc    0.00%
+ 7767        44140    481706      0   0.00%   0.00%   0.00%    -               pfstat    0.00%
+ 7768        22380    578205      0   0.00%   0.00%   0.00%    -             monitorc    0.00%
+ 7769        28800    193429      0   0.00%   0.00%   0.00%    -                 lldp    0.00%
+ 7770        29850    644760      0   0.00%   0.00%   0.00%    -                  lim    0.00%
+ 7771         8320    192796      0   0.00%   0.00%   0.00%    -                 eltm    0.00%
+ 7773        25950    579841      0   0.00%   0.00%   0.00%    -              monitor    0.00%
+ 7777        17390    296216      0   0.00%   0.00%   0.00%    -     eth_port_channel    0.00%
+ 7778        12230    289127      0   0.00%   0.00%   0.00%    -             vlan_mgr    0.00%
+ 7811        75180    978934      0   0.00%   0.00%   0.00%    -              eth-qos    0.00%
+ 7813         2830     54452      0   0.00%   0.00%   0.00%    -           eth_dstats    0.00%
+ 7817        26950    454621      0   0.00%   0.00%   0.00%    -                ethpm    0.00%
+ 7819        15450    293822      0   0.00%   0.00%   0.00%    -                 l2fm    0.00%
+ 7840       514900  12151136      0   0.00%   0.00%   0.00%    -                  stp    0.00%
+ 7975        10880    288782      0   0.00%   0.00%   0.00%    -       port-resources    0.00%
+ 7976         3170     49176      0   0.00%   0.00%   0.00%    -             isl_diag    0.00%
+ 7977      6219980  25092352      0   0.19%   0.02%   0.02%    -         diag_port_lb    0.00%
+ 8042        11310    288742      0   0.00%   0.00%   0.00%    -                   u2    0.00%
+ 8043         9890    192730      0   0.00%   0.00%   0.00%    -                 mfdm    0.00%
+ 8044        23440    578122      0   0.00%   0.00%   0.00%    -                  mcm    0.00%
+ 8045        24030    578258      0   0.00%   0.00%   0.00%    -                 l2pt    0.00%
+ 8046         7300    144544      0   0.00%   0.00%   0.00%    -                m2rib    0.00%
+ 8057      1415350  21810365      0   0.00%   0.00%   0.00%    -                 vsan    0.00%
+ 8058         8840    200899      0   0.00%   0.00%   0.00%    -           ilc_helper    0.00%
+ 8061        19730    578145      0   0.00%   0.00%   0.00%    -                 fscm    0.00%
+ 8062        19590    578774      0   0.00%   0.00%   0.00%    -                fcfwd    0.00%
+ 8063        23020    578476      0   0.00%   0.00%   0.00%    -                 fc2d    0.00%
+ 8064       527120   4641541      0   0.00%   0.00%   0.00%    -                  acl    0.00%
+ 8065        13100    288502      0   0.00%   0.00%   0.00%    -                  aam    0.00%
+ 8066         5910     62008      0   0.00%   0.00%   0.00%    -                  rib    0.00%
+ 8067        34900    194585      0   0.00%   0.00%   0.00%    -                  wwn    0.00%
+ 8069        13800    307546      0   0.00%   0.00%   0.00%    -         device-alias    0.00%
+ 8070        26030    582195      0   0.00%   0.00%   0.00%    -                  epp    0.00%
+ 8071      1075730  28963881      0   0.03%   0.00%   0.00%    -             fcdomain    0.00%
+ 8072        45460   1152868      0   0.00%   0.00%   0.00%    -                 fcns    0.00%
+ 8073        21930    580168      0   0.00%   0.00%   0.00%    -                 rlir    0.00%
+ 8074        12450    293719      0   0.00%   0.00%   0.00%    -                 rscn    0.00%
+ 8075        19490    373803      0   0.00%   0.00%   0.00%    -         port-channel    0.00%
+ 8076        14690    292131      0   0.00%   0.00%   0.00%    -                flogi    0.00%
+ 8077        90530   2895469      0   0.00%   0.00%   0.00%    -        port-security    0.00%
+ 8078         4760    116322      0   0.00%   0.00%   0.00%    -                  rdl    0.00%
+ 8079         2510     49150      0   0.00%   0.00%   0.00%    -          scsi-target    0.00%
+ 8080        67710   1270121      0   0.00%   0.00%   0.00%    -              ethport    0.00%
+ 8081        45750   1083999      0   0.00%   0.00%   0.00%    -                  fcs    0.00%
+ 8082        48100   1444290      0   0.00%   0.00%   0.00%    -                 ipfc    0.00%
+ 8083        37010    474288      0   0.00%   0.00%   0.00%    -               ipconf    0.00%
+ 8087       704960  14032979      0   0.00%   0.00%   0.00%    -                 fspf    0.00%
+ 8089      5478580   1522879      3   0.00%   0.00%   0.00%    -                 zone    0.00%
+ 8091        38860   1454278      0   0.00%   0.00%   0.00%    -                  vni    0.00%
+ 8094       280270   2967343      0   0.01%   0.00%   0.00%    -             vrrp-eng    0.00%
+ 8095       133920   5251977      0   0.00%   0.00%   0.00%    -                mcast    0.00%
+ 8096      5584170  74900295      0   0.09%   0.01%   0.02%    -                 port    0.00%
+ 8097        13480    293891      0   0.00%   0.00%   0.00%    -                  fpm    0.00%
+ 8098        23960    535941      0   0.00%   0.00%   0.00%    -             vrrp-cfg    0.00%
+ 8099         1700      3786      0   0.00%   0.00%   0.00%    -          fc-redirect    0.00%
+ 8100        94280   2895762      0   0.00%   0.00%   0.00%    -            fc-tunnel    0.00%
+ 8101        65300    647872      0   0.00%   0.00%   0.00%    -             fcoe_mgr    0.00%
+ 8102        36130    978809      0   0.00%   0.00%   0.00%    -                 fdmi    0.00%
+ 8104        87350   2970462      0   0.00%   0.00%   0.00%    -                ipacl    0.00%
+ 8105        67630    975128      0   0.00%   0.00%   0.00%    -                  ips    0.00%
+ 8106        20020    580328      0   0.00%   0.00%   0.00%    -                  qos    0.00%
+ 8108        11990    289398      0   0.00%   0.00%   0.00%    -                  sma    0.00%
+ 8120        22680    578603      0   0.00%   0.00%   0.00%    -            assoc_mgr    0.00%
+ 8260           20        49      0   0.00%   0.00%   0.00%   S0                login    0.00%
+ 8330        11390    288766      0   0.00%   0.00%   0.00%    -          port_client    0.00%
+ 8331     25258430  30366955      0   0.00%   0.07%   0.10%    -          statsclient    0.00%
+ 8332         9720    241315      0   0.00%   0.00%   0.00%    -          xbar_client    0.00%
+ 8578            0         2      0   0.00%   0.00%   0.00%    -             nginx-dm    0.00%
+ 8581        52340     19147      2   0.00%   0.00%   0.00%    -             nginx-dm    0.00%
+ 8657       179100   2974090      0   0.00%   0.00%   0.00%    -                 fvpd    0.00%
+ 9493         1740        37     47   0.00%   0.00%   0.00%    -              nxos_dc    0.00%
+12964          250       697      0   0.00%   0.00%   0.00%    -            dcos_sshd    0.00%
+12967          190       746      0   0.00%   0.00%   0.00%    6                  vsh    0.00%
+13567          220        57      3   0.00%   0.00%   0.00%    -            dcos_sshd    0.00%
+13570          140       178      0   0.00%   0.00%   0.00%    5                  vsh    0.00%
+13778          130       144      0   0.00%   0.00%   0.00%    4                  vsh    0.00%
+13987          130        77      1   0.00%   0.00%   0.00%    6            nxpython3    0.00%
+14037          110        10     11   0.00%   0.00%   0.00%    6                  vsh    0.00%
+14038           50        14      3   0.00%   0.00%   0.00%    3                  vsh    0.00%
+
+################################################################################
+CMD: show system resources
+RC: 0  DURATION_MS: 1168
+--------------------------------------------------------------------------------
+STDOUT:
+Load average:   1 minute: 1.05   5 minutes: 0.43   15 minutes: 0.31
+Processes   :   455 total, 2 running
+CPU states  :   4.12% user,   4.50% kernel,   91.37% idle
+	CPU0 states  :   12.00% user,   4.00% kernel,   84.00% idle
+	CPU1 states  :   3.00% user,   3.00% kernel,   94.00% idle
+	CPU2 states  :   3.00% user,   16.00% kernel,   81.00% idle
+	CPU3 states  :   0.00% user,   2.00% kernel,   98.00% idle
+	CPU4 states  :   11.00% user,   1.00% kernel,   88.00% idle
+	CPU5 states  :   2.00% user,   7.00% kernel,   91.00% idle
+	CPU6 states  :   0.00% user,   1.00% kernel,   99.00% idle
+	CPU7 states  :   2.00% user,   2.00% kernel,   96.00% idle
+Memory usage:   8143972K total,   4079508K used,   4064464K free
+Current memory status: OK
+
+################################################################################
+CMD: show module
+RC: 0  DURATION_MS: 223
+--------------------------------------------------------------------------------
+STDOUT:
+Mod  Ports  Module-Type                         Model              Status
+---  -----  ----------------------------------- ------------------ ----------
+1    48     4/8/16/32 Gbps Advanced FC Module   DS-X9648-1536K9    ok
+2    48     8/16/32/64 Gbps Advanced FC Module                     powered-dn
+3    48     1/10 Gbps Ethernet Module                              powered-dn
+4    48     2/4/8/10/16 Gbps Advanced FC Module DS-X9448-768K9     ok
+5    0      Supervisor Module-3                 DS-X97-SF1-K9      ha-standby
+6    0      Supervisor Module-3                 DS-X97-SF1-K9      active *
+7    34     1/10/40G IPS,2/4/8/10/16G FC Module DS-X9334-K9        ok
+8    48     2/4/8/10/16 Gbps Advanced FC Module DS-X9448-768K9     ok
+9    48     4/8/16/32 Gbps Advanced FC Module   DS-X9648-1536K9    ok
+10   48     2/4/8/10/16 Gbps Advanced FC Module DS-X9448-768K9     powered-dn
+
+Mod  Power-Status  Reason 
+---  ------------  ---------------------------
+2    powered-dn     Unsupported/Unknown Module
+3    powered-dn     Unsupported/Unknown Module
+10   powered-dn     Configured Power down
+
+Mod  Sw               Hw
+---  ---------------  ------
+1    9.4(4.74)        1.1     
+4    9.4(4.74)        0.302   
+5    9.4(4.74)        1.1     
+6    9.4(4.74)        0.302   
+7    9.4(4.74)        0.304   
+8    9.4(4.74)        1.1     
+9    9.4(4.74)        0.203   
+
+
+Mod  MAC-Address(es)                         Serial-Num
+---  --------------------------------------  ----------
+1   3c-51-0e-a0-36-32 to 3c-51-0e-a0-36-66   JAE23460LQ8
+2   00-00-00-00-00-00 to 00-00-00-00-00-00   JAE25040X6Z
+3   00-00-00-00-00-00 to 00-00-00-00-00-00   JAE173000QF
+4   00-22-bd-f1-6f-a0 to 00-22-bd-f1-6f-a3   JAE1645086X
+5   3c-0e-23-c4-77-d5 to 3c-0e-23-c4-77-e7   JAE174904XQ
+6   1c-df-0f-78-80-2b to 1c-df-0f-78-80-3d   JAE16440AGX
+7   00-cc-fc-48-cd-00 to 00-cc-fc-48-cd-0f   JAE200806SA
+8   3c-0e-23-c5-18-b4 to 3c-0e-23-c5-18-b7   JAE180605XR
+9   00-42-5a-e3-f1-56 to 00-42-5a-e3-f1-8a   JAE203901ZV
+10  00-00-00-00-00-00 to 00-00-00-00-00-00   JAE170407Z1
+
+Mod  Online Diag Status
+---  ------------------
+1    Pass
+4    Fail
+5    Pass
+6    Pass
+7    Pass
+8    Pass
+9    Pass
+
+Xbar Ports  Module-Type                         Model              Status
+---  -----  ----------------------------------- ------------------ ----------
+2    0      Fabric Module 1                     DS-X9710-FAB1      ok
+5    0      Fabric Module 1                     DS-X9710-FAB1      ok
+
+Xbar Sw               Hw
+---  ---------------  ------
+2    NA               0.3     
+5    NA               1.0     
+
+
+Xbar MAC-Address(es)                         Serial-Num
+---  --------------------------------------  ----------
+2   NA                                       JAE1644061U
+5   NA                                       JAE20260A5Y
+
+* this terminal session 
+

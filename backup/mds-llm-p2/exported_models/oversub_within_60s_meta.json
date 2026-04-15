@@ -1,0 +1,194 @@
+{
+  "label": "label_oversub_within_60s",
+  "horizon_sec": 60,
+  "features": [
+    "txwait_pct_1s",
+    "txwait_pct_1s_slope_2m",
+    "txwait_std_2m",
+    "slowport_oper_delay_ms",
+    "slowport_count_delta_2m",
+    "credit_not_avail_delta_2m",
+    "tx_b2b_zero_delta_2m",
+    "timeout_discards_delta_2m",
+    "link_util_mean_2m",
+    "link_util_spikiness_2m",
+    "obfl_txwait_delta_ms_2m",
+    "obfl_event_count_2m"
+  ],
+  "model": "RandomForestClassifier",
+  "model_params": {
+    "n_estimators": 80,
+    "max_depth": 8,
+    "min_samples_leaf": 8,
+    "random_state": 42,
+    "n_jobs": -1,
+    "class_weight": "balanced_subsample"
+  },
+  "calibration": {
+    "method": "piecewise_linear_monotonic",
+    "bins": 24,
+    "x": [
+      0.0,
+      0.047807430766573324,
+      0.08441318542201767,
+      0.11461841295284962,
+      0.14077570657097957,
+      0.16634167923049475,
+      0.1923228444741984,
+      0.21455433647684416,
+      0.23711602578539198,
+      0.2566943092471506,
+      0.27359308888140743,
+      0.2893436667274987,
+      0.304919447069499,
+      0.3203301921871623,
+      0.33752971691267414,
+      0.3567936000123249,
+      0.3820355349484536,
+      0.41335982254709425,
+      0.45413258642549525,
+      0.512981006439608,
+      0.5815117167794398,
+      0.6601942509760879,
+      0.7476330426221862,
+      0.8251117717882106,
+      0.8946473384993322,
+      1.0
+    ],
+    "y": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.004694835680751174,
+      0.004694835680751174,
+      0.004694835680751174,
+      0.009345794392523364,
+      0.028169014084507043,
+      0.028169014084507043,
+      0.028169014084507043,
+      0.04672897196261682,
+      0.046948356807511735,
+      0.07009345794392523,
+      0.12149532710280374,
+      0.1308411214953271,
+      0.29577464788732394,
+      0.29906542056074764,
+      0.3364485981308411,
+      0.4953271028037383,
+      0.5633802816901409,
+      0.6635514018691588,
+      0.7616822429906542,
+      0.8691588785046729,
+      0.8691588785046729
+    ]
+  },
+  "model_diagnostics": {
+    "top_feature_importances": [
+      {
+        "feature": "link_util_spikiness_2m",
+        "importance": 0.217220486237882
+      },
+      {
+        "feature": "txwait_pct_1s_slope_2m",
+        "importance": 0.14035345990627646
+      },
+      {
+        "feature": "link_util_mean_2m",
+        "importance": 0.12895294319010395
+      },
+      {
+        "feature": "tx_b2b_zero_delta_2m",
+        "importance": 0.07853267060412654
+      },
+      {
+        "feature": "obfl_txwait_delta_ms_2m",
+        "importance": 0.0730844917650524
+      },
+      {
+        "feature": "timeout_discards_delta_2m",
+        "importance": 0.07236204875604806
+      },
+      {
+        "feature": "txwait_pct_1s",
+        "importance": 0.07087568163321076
+      },
+      {
+        "feature": "txwait_std_2m",
+        "importance": 0.058167159892228
+      }
+    ]
+  },
+  "split_strategy": "group_port(seed=42)",
+  "default_threshold": 0.32848875234396785,
+  "operating_target": {
+    "beta": 3.0,
+    "min_recall": 0.65
+  },
+  "metrics": {
+    "auc": 0.8083600823045268,
+    "avg_precision": 0.5620397417107079,
+    "precision": 0.5465116279069767,
+    "recall": 0.6527777777777778,
+    "fbeta": 0.6403269754768393,
+    "beta_target": 3.0
+  },
+  "alert_evaluator": {
+    "signal_type": "oversub",
+    "horizon_sec": 60,
+    "threshold": 0.32848875234396785,
+    "event_total": 65,
+    "event_caught": 6,
+    "event_missed": 59,
+    "event_recall": 0.09230769230769231,
+    "lead_time_sec": {
+      "p50": 60.0,
+      "p90": 60.0,
+      "mean": 43.333333333333336
+    },
+    "alerts": {
+      "enter_total": 76,
+      "per_port_hour": 8.0,
+      "per_switch_hour": 48.0,
+      "false_enter_total": 16,
+      "late_enter_total": 58,
+      "true_ahead_enter_total": 2,
+      "false_enter_ratio": 0.21052631578947367
+    },
+    "episodes": {
+      "count": 76,
+      "avg_duration_sec": 177.6315789473684,
+      "p50_duration_sec": 160.0,
+      "p90_duration_sec": 260.0,
+      "flap_count": 49
+    },
+    "top_talker_ports": [
+      {
+        "port": "fc1/17",
+        "alert_enters": 16,
+        "alerts_per_port_hour": 10.105263157894738
+      },
+      {
+        "port": "fc1/1",
+        "alert_enters": 13,
+        "alerts_per_port_hour": 8.210526315789474
+      },
+      {
+        "port": "fc1/24",
+        "alert_enters": 13,
+        "alerts_per_port_hour": 8.210526315789474
+      },
+      {
+        "port": "fc1/18",
+        "alert_enters": 12,
+        "alerts_per_port_hour": 7.578947368421053
+      },
+      {
+        "port": "fc1/2",
+        "alert_enters": 12,
+        "alerts_per_port_hour": 7.578947368421053
+      }
+    ]
+  }
+}

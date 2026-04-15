@@ -1,0 +1,1223 @@
+MDS FABRIC + FSPF SNAPSHOT (UTC 20260217T105411Z)
+CLI_WRAPPER: /isan/bin/vsh -c
+TIMEOUT_SEC: 30
+VSANS: 1,4079,4094
+INTFS: (none)
+================================================================================
+
+################################################################################
+CMD: show clock
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Time source is Hardware Calendar
+10:54:11.173 UTC Tue Feb 17 2026
+
+################################################################################
+CMD: show version
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Cisco Nexus Operating System (NX-OS) Software
+TAC support: http://www.cisco.com/tac
+Documents: http://www.cisco.com/en/US/products/ps9372/tsd_products_support_series_home.html
+Copyright (c) 2002-2026, Cisco Systems, Inc. All rights reserved.
+The copyrights to certain works contained herein are owned by
+other third parties and are used and distributed under license.
+Some parts of this software are covered under the GNU Public
+License. A copy of the license is available at
+http://www.gnu.org/licenses/gpl.html.
+
+Software
+  BIOS:      version 1.47.0
+  loader:    version N/A
+  kickstart: version 9.4(5) [build 9.4(5.1)] [gdb]
+  system:    version 9.4(5) [build 9.4(5.1)] [gdb]
+  BIOS compile time:       03/14/2024
+  kickstart image file is: bootflash:///m9100-s6ek9-kickstart-mzg.9.4.5.1.bin
+  kickstart compile time:  2/11/2026 12:00:00 [12/17/2025 21:59:49]
+  system image file is:    bootflash:///test_sys
+  system compile time:     2/11/2026 12:00:00 [01/14/2026 10:58:47]
+
+
+Hardware
+  cisco MDS 9132T 32X32G FC (1 RU) Chassis ("4/8/16/32 Gbps FC/Sup-4")
+  Intel(R) Xeon(R) CPU D-1530 @ 2.40GHz with 5986724 kB of memory.
+  Processor Board ID JAE244314GG
+
+  Device name: switch
+  bootflash:    3735552 kB
+
+Kernel uptime is 6 day(s), 20 hour(s), 0 minute(s), 35 second(s)
+
+Last reset at 572926 usecs after Tue Feb 10 14:52:37 2026
+  Reason: Feature NPV disabled
+  System version: 9.4(5.1)
+  Service: 
+
+plugin
+  Core Plugin
+
+################################################################################
+CMD: show logging last 500
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+2026 Feb 10 15:22:41 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/8 is down (Administratively down)   
+2026 Feb 10 15:35:02 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/7 is up in mode F   
+2026 Feb 10 15:35:14 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/8 is up in mode F   
+2026 Feb 10 16:01:26 switch %PORT-5-IF_TRUNK_UP: %$VSAN 1%$ Interface fc1/5, vsan 1 is up   
+2026 Feb 10 16:03:31 switch %PORT-5-IF_DOWN_PORT_ACT_LICENSE_NOT_AVAILABLE: %$VSAN 1%$ Interface fc1/13 is not allowed to come up (port activation license not available   
+2026 Feb 10 16:03:39 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/13 is down (Administratively down)   
+2026 Feb 10 16:03:41 switch %PORT-5-IF_LICENSE_STATE: Interface fc1/13 licensing state updated to eligible
+2026 Feb 10 16:04:06 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/3 is down (Administratively down)   
+2026 Feb 10 16:04:10 switch %PORT-5-IF_LICENSE_STATE: Interface fc1/3 licensing state updated to not eligible
+2026 Feb 10 16:04:13 switch %PORT-5-IF_DOWN_PORT_ACT_LICENSE_NOT_AVAILABLE: %$VSAN 1%$ Interface fc1/3 is not allowed to come up (port activation license not available   
+2026 Feb 10 16:04:21 switch %PORT-5-IF_LICENSE_STATE: Interface fc1/13 licensing state updated to acquire
+2026 Feb 10 16:05:06 switch %PORT-5-IF_TRUNK_UP: %$VSAN 1%$ Interface fc1/13, vsan 1 is up   
+2026 Feb 10 16:26:12 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/1 is down (Administratively down)   
+2026 Feb 10 16:26:12 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/2 is down (Administratively down)   
+2026 Feb 10 16:26:15 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 10 16:26:15 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 10 16:57:03 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on console0
+2026 Feb 11 09:29:38 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on console0
+2026 Feb 11 14:00:57 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/1 is down (OLS received)   
+2026 Feb 11 14:00:57 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 11 14:04:45 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 14:04:46 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 14:05:48 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 14:05:48 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 14:09:12 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 14:09:15 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 14:36:38 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 14:36:38 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 14:40:00 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 14:40:03 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 14:44:23 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 14:44:23 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 14:47:43 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 14:47:46 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 14:48:43 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 14:48:43 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 14:52:04 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 14:52:07 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 14:56:28 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 14:56:28 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 15:00:38 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 15:00:41 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 15:09:25 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/1 is down (OLS received)   
+2026 Feb 11 15:09:25 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 11 15:13:17 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 15:13:17 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 15:15:38 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 15:15:38 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 15:18:59 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 15:19:02 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 15:25:47 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 15:25:47 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 15:29:10 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 15:29:13 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 15:35:24 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 15:35:24 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 15:38:45 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 15:38:48 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 11 15:59:27 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 11 15:59:27 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 11 16:03:33 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 11 16:03:36 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 07:42:53 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/1 is down (OLS received)   
+2026 Feb 12 07:42:53 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 12 07:46:41 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 07:46:41 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 07:47:43 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 12 07:47:43 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 12 07:51:06 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 07:51:09 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 07:52:48 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 12 07:52:48 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 12 07:56:10 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 07:56:13 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 08:41:00 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/1 is down (Link failure loss of signal)   
+2026 Feb 12 08:41:00 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure loss of signal)   
+2026 Feb 12 11:12:14 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 11:12:16 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:12:26 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:12:30 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:12:40 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:12:43 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:12:53 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:12:53 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 171.68.208.53 - dcos_sshd[24884]
+2026 Feb 12 11:12:53 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 171.68.208.53 - dcos_sshd[24883]
+2026 Feb 12 11:12:56 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:13:06 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:13:09 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:13:19 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:13:23 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:13:33 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:13:36 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:13:39 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/2 is down (Administratively down)   
+2026 Feb 12 11:13:45 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:13:55 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:13:58 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:14:08 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:14:11 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:14:21 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:14:25 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:14:35 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:14:38 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:14:48 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:14:51 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:15:01 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:15:04 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:15:14 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:15:17 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:15:27 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:15:31 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:15:41 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:15:44 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:15:54 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:15:57 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:16:07 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:16:11 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:16:21 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:16:24 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:16:34 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:16:37 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:16:47 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:16:50 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:17:00 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:17:04 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:17:14 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:17:17 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:17:27 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:17:30 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:17:40 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:17:43 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:17:53 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:17:57 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:18:07 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:18:10 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:18:20 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:18:23 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:18:33 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:18:36 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:18:46 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:18:49 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:18:59 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:19:03 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:19:13 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:19:16 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:19:26 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:19:29 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:19:39 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:19:42 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:19:52 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:19:56 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:20:06 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:20:09 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:20:19 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:20:22 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:20:32 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:20:36 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:20:46 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:20:49 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:20:59 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:21:02 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:21:12 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:21:15 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:21:25 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:21:29 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:21:39 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:21:42 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:21:52 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:21:55 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:22:05 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:22:08 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:22:18 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:22:22 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:22:32 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:22:35 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:22:45 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:22:48 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:22:58 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:23:01 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:23:11 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:23:15 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:23:25 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:23:28 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:23:38 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:23:41 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:23:51 switch %PORT-5-IF_DOWN_LINK_FAILURE: %$VSAN 1%$ Interface fc1/2 is down (Link failure )   
+2026 Feb 12 11:23:54 switch %PORT-5-IF_DOWN_OFFLINE: %$VSAN 1%$ Interface fc1/2 is down (Offline)   
+2026 Feb 12 11:23:58 switch %PORT-5-IF_DOWN_INITIALIZING: %$VSAN 1%$ Interface fc1/1 is down (Initializing)   
+2026 Feb 12 11:24:01 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/2 is down (Administratively down)   
+2026 Feb 12 11:24:01 switch %PORT-5-IF_DOWN_ADMIN_DOWN: %$VSAN 1%$ Interface fc1/1 is down (Administratively down)   
+2026 Feb 12 11:25:18 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 11:26:08 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 12 11:26:09 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 11:26:10 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 12 11:26:13 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 11:26:23 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 12 11:26:24 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 11:26:25 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/2 is down (OLS received)   
+2026 Feb 12 11:26:27 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/2 is up in mode F   
+2026 Feb 12 11:26:43 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/1 is down (OLS received)   
+2026 Feb 12 11:26:44 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 11:26:45 switch %PORT-5-IF_DOWN_OLS_RCVD: %$VSAN 1%$ Interface fc1/1 is down (OLS received)   
+2026 Feb 12 11:26:47 switch %PORT-5-IF_UP: %$VSAN 1%$ Interface fc1/1 is up in mode F   
+2026 Feb 12 11:58:10 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on 171.68.208.53@pts/0
+2026 Feb 14 18:02:28 switch %DAEMON-3-SYSTEM_MSG: error: Protocol major versions differ: 2 vs. 1 - dcos_sshd[5593]
+2026 Feb 14 18:03:06 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[5693]
+2026 Feb 14 18:03:06 switch %DAEMON-3-SYSTEM_MSG: error: Protocol major versions differ: 2 vs. 1 - dcos_sshd[5693]
+2026 Feb 15 08:33:19 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: read: Connection reset by peer - dcos_sshd[10914]
+2026 Feb 15 08:33:27 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[10916]
+2026 Feb 15 08:34:37 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[10948]
+2026 Feb 15 08:34:53 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: read: Connection reset by peer - dcos_sshd[10952]
+2026 Feb 15 08:35:07 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[10959]
+2026 Feb 15 08:36:08 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11061]
+2026 Feb 15 08:36:08 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11064]
+2026 Feb 15 08:37:09 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11080]
+2026 Feb 15 08:37:11 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11081]
+2026 Feb 15 08:37:45 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11086]
+2026 Feb 15 08:38:48 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11097]
+2026 Feb 15 08:39:49 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11111]
+2026 Feb 15 08:39:52 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: client sent invalid protocol identifier "GET / HTTP/1.0" - dcos_sshd[11212]
+2026 Feb 15 08:40:25 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: client sent invalid protocol identifier "HELP" - dcos_sshd[11225]
+2026 Feb 15 08:40:33 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11229]
+2026 Feb 15 08:41:20 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11241]
+2026 Feb 15 08:41:20 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11242]
+2026 Feb 15 08:41:21 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11243]
+2026 Feb 15 08:41:21 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11244]
+2026 Feb 15 08:46:01 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[11475]
+2026 Feb 15 08:51:10 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: client sent invalid protocol identifier "GET / HTTP/1.1" - dcos_sshd[11719]
+2026 Feb 15 08:51:12 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: client sent invalid protocol identifier "GET login?hsgid=00000000-0000-0000-0000-000000000000&hasFP=1 HTTP/1.1" - dcos_sshd[11720]
+2026 Feb 15 08:52:20 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11741]
+2026 Feb 15 08:52:26 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11745]
+2026 Feb 15 08:52:26 switch %DAEMON-3-SYSTEM_MSG: error: Protocol major versions differ: 2 vs. 9 - dcos_sshd[11745]
+2026 Feb 15 08:52:28 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11746]
+2026 Feb 15 08:52:28 switch %DAEMON-3-SYSTEM_MSG: error: Protocol major versions differ: 2 vs. 1 - dcos_sshd[11746]
+2026 Feb 15 08:52:29 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11748]
+2026 Feb 15 08:52:29 switch %DAEMON-3-SYSTEM_MSG: error: Protocol major versions differ: 2 vs. 1 - dcos_sshd[11748]
+2026 Feb 15 08:52:32 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11749]
+2026 Feb 15 08:52:34 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11751]
+2026 Feb 15 08:52:37 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11753]
+2026 Feb 15 08:52:44 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11760]
+2026 Feb 15 08:52:49 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11763]
+2026 Feb 15 08:52:49 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11760]
+2026 Feb 15 08:52:51 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11760]
+2026 Feb 15 08:52:56 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11768]
+2026 Feb 15 08:53:01 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11770]
+2026 Feb 15 08:53:01 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11768]
+2026 Feb 15 08:53:01 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11771]
+2026 Feb 15 08:53:03 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11773]
+2026 Feb 15 08:53:04 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11774]
+2026 Feb 15 08:53:04 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[11771]
+2026 Feb 15 08:53:07 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11771]
+2026 Feb 15 08:53:10 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11776]
+2026 Feb 15 08:53:10 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11773]
+2026 Feb 15 08:53:13 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11779]
+2026 Feb 15 08:53:19 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11782]
+2026 Feb 15 08:53:19 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[11779]
+2026 Feb 15 08:53:21 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11779]
+2026 Feb 15 08:53:33 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11785]
+2026 Feb 15 08:53:34 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11786]
+2026 Feb 15 08:53:37 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11785]
+2026 Feb 15 08:53:38 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11786]
+2026 Feb 15 08:53:40 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11795]
+2026 Feb 15 08:53:41 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11797]
+2026 Feb 15 08:53:45 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11799]
+2026 Feb 15 08:53:45 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[11795]
+2026 Feb 15 08:53:47 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11801]
+2026 Feb 15 08:53:47 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11795]
+2026 Feb 15 08:53:48 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11803]
+2026 Feb 15 08:53:49 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11802]
+2026 Feb 15 08:53:49 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11801]
+2026 Feb 15 08:53:50 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11803]
+2026 Feb 15 08:53:51 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11801]
+2026 Feb 15 08:53:55 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11847]
+2026 Feb 15 08:53:55 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11848]
+2026 Feb 15 08:53:56 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11848]
+2026 Feb 15 08:53:57 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11854]
+2026 Feb 15 08:53:57 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11856]
+2026 Feb 15 08:53:57 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11857]
+2026 Feb 15 08:53:58 switch %DAEMON-2-SYSTEM_MSG: fatal: userauth_finish: send failure packet - Connection reset by peer - dcos_sshd[11857]
+2026 Feb 15 08:53:59 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11852]
+2026 Feb 15 08:53:59 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11847]
+2026 Feb 15 08:53:59 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11859]
+2026 Feb 15 08:53:59 switch %DAEMON-2-SYSTEM_MSG: fatal: userauth_finish: send failure packet - Connection reset by peer - dcos_sshd[11859]
+2026 Feb 15 08:53:59 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11861]
+2026 Feb 15 08:54:00 switch %DAEMON-2-SYSTEM_MSG: fatal: userauth_finish: send failure packet - Connection reset by peer - dcos_sshd[11861]
+2026 Feb 15 08:54:00 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11862]
+2026 Feb 15 08:54:01 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11847]
+2026 Feb 15 08:54:03 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11908]
+2026 Feb 15 08:54:03 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11862]
+2026 Feb 15 08:54:05 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11909]
+2026 Feb 15 08:54:06 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11862]
+2026 Feb 15 08:54:09 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11912]
+2026 Feb 15 08:54:09 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11909]
+2026 Feb 15 08:54:11 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11909]
+2026 Feb 15 08:54:12 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11915]
+2026 Feb 15 08:54:19 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11917]
+2026 Feb 15 08:54:20 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11918]
+2026 Feb 15 08:54:25 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11920]
+2026 Feb 15 08:54:25 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[11917]
+2026 Feb 15 08:54:30 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11922]
+2026 Feb 15 08:54:30 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11917]
+2026 Feb 15 08:54:30 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11918]
+2026 Feb 15 08:54:33 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11918]
+2026 Feb 15 08:54:36 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11924]
+2026 Feb 15 08:54:37 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11926]
+2026 Feb 15 08:54:40 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11927]
+2026 Feb 15 08:54:40 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11924]
+2026 Feb 15 08:54:43 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11929]
+2026 Feb 15 08:54:43 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11926]
+2026 Feb 15 08:54:45 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11924]
+2026 Feb 15 08:54:47 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11926]
+2026 Feb 15 08:54:53 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11933]
+2026 Feb 15 08:54:59 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11936]
+2026 Feb 15 08:54:59 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11933]
+2026 Feb 15 08:55:02 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11933]
+2026 Feb 15 08:55:08 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11940]
+2026 Feb 15 08:55:12 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12000]
+2026 Feb 15 08:55:12 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[11940]
+2026 Feb 15 08:55:13 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[11999]
+2026 Feb 15 08:55:14 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11940]
+2026 Feb 15 08:55:21 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12007]
+2026 Feb 15 08:55:21 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12010]
+2026 Feb 15 08:55:21 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[11999]
+2026 Feb 15 08:55:24 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[11999]
+2026 Feb 15 08:55:27 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12011]
+2026 Feb 15 08:55:27 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12007]
+2026 Feb 15 08:55:29 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12013]
+2026 Feb 15 08:55:29 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12007]
+2026 Feb 15 08:55:34 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12015]
+2026 Feb 15 08:55:34 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12013]
+2026 Feb 15 08:55:36 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12013]
+2026 Feb 15 08:55:38 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12016]
+2026 Feb 15 08:55:42 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12019]
+2026 Feb 15 08:55:44 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12021]
+2026 Feb 15 08:55:44 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12016]
+2026 Feb 15 08:55:45 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12019]
+2026 Feb 15 08:55:47 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12016]
+2026 Feb 15 08:55:50 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12026]
+2026 Feb 15 08:55:52 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12028]
+2026 Feb 15 08:55:52 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12026]
+2026 Feb 15 08:55:55 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12026]
+2026 Feb 15 08:55:59 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12030]
+2026 Feb 15 08:56:03 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12031]
+2026 Feb 15 08:56:05 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12033]
+2026 Feb 15 08:56:05 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12030]
+2026 Feb 15 08:56:08 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12035]
+2026 Feb 15 08:56:08 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12031]
+2026 Feb 15 08:56:09 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12030]
+2026 Feb 15 08:56:11 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12031]
+2026 Feb 15 08:56:18 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12038]
+2026 Feb 15 08:56:21 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12039]
+2026 Feb 15 08:56:23 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12041]
+2026 Feb 15 08:56:23 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12038]
+2026 Feb 15 08:56:25 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12038]
+2026 Feb 15 08:56:26 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12042]
+2026 Feb 15 08:56:26 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12039]
+2026 Feb 15 08:56:29 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12039]
+2026 Feb 15 08:56:30 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12044]
+2026 Feb 15 08:56:34 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12046]
+2026 Feb 15 08:56:36 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12047]
+2026 Feb 15 08:56:36 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12044]
+2026 Feb 15 08:56:37 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12046]
+2026 Feb 15 08:56:38 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12044]
+2026 Feb 15 08:56:39 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12052]
+2026 Feb 15 08:56:40 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: read: Connection reset by peer - dcos_sshd[12056]
+2026 Feb 15 08:56:43 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12057]
+2026 Feb 15 08:56:43 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12052]
+2026 Feb 15 08:56:45 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12052]
+2026 Feb 15 08:56:45 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12058]
+2026 Feb 15 08:56:47 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12060]
+2026 Feb 15 08:56:48 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12061]
+2026 Feb 15 08:56:48 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12058]
+2026 Feb 15 08:56:52 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12058]
+2026 Feb 15 08:56:54 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12103]
+2026 Feb 15 08:56:54 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12060]
+2026 Feb 15 08:56:56 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12105]
+2026 Feb 15 08:56:57 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12060]
+2026 Feb 15 08:56:59 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12107]
+2026 Feb 15 08:57:00 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12108]
+2026 Feb 15 08:57:00 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12105]
+2026 Feb 15 08:57:02 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12109]
+2026 Feb 15 08:57:03 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12105]
+2026 Feb 15 08:57:05 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12157]
+2026 Feb 15 08:57:05 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12156]
+2026 Feb 15 08:57:05 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12107]
+2026 Feb 15 08:57:07 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12107]
+2026 Feb 15 08:57:08 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12157]
+2026 Feb 15 08:57:09 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12159]
+2026 Feb 15 08:57:09 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12109]
+2026 Feb 15 08:57:13 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12109]
+2026 Feb 15 08:57:19 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12164]
+2026 Feb 15 08:57:21 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12168]
+2026 Feb 15 08:57:21 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12164]
+2026 Feb 15 08:57:23 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12164]
+2026 Feb 15 08:57:33 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12170]
+2026 Feb 15 08:57:38 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12172]
+2026 Feb 15 08:57:38 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12170]
+2026 Feb 15 08:57:40 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12170]
+2026 Feb 15 08:57:46 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12175]
+2026 Feb 15 08:57:50 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12179]
+2026 Feb 15 08:57:50 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12175]
+2026 Feb 15 08:57:53 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12175]
+2026 Feb 15 08:57:58 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12183]
+2026 Feb 15 08:58:03 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12186]
+2026 Feb 15 08:58:03 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12183]
+2026 Feb 15 08:58:05 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12183]
+2026 Feb 15 08:58:07 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12188]
+2026 Feb 15 08:58:10 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12189]
+2026 Feb 15 08:58:10 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12188]
+2026 Feb 15 08:58:13 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12188]
+2026 Feb 15 08:58:16 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12195]
+2026 Feb 15 08:58:19 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12196]
+2026 Feb 15 08:58:19 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12195]
+2026 Feb 15 08:58:21 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12195]
+2026 Feb 15 08:58:27 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12198]
+2026 Feb 15 08:58:30 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12200]
+2026 Feb 15 08:58:30 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12198]
+2026 Feb 15 08:58:33 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12198]
+2026 Feb 15 08:58:37 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12203]
+2026 Feb 15 08:58:39 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12205]
+2026 Feb 15 08:58:39 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12203]
+2026 Feb 15 08:58:41 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12203]
+2026 Feb 15 08:58:43 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12207]
+2026 Feb 15 08:58:45 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12208]
+2026 Feb 15 08:58:45 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12207]
+2026 Feb 15 08:58:46 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: banner line contains invalid characters - dcos_sshd[12210]
+2026 Feb 15 08:58:47 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12207]
+2026 Feb 15 08:58:49 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12211]
+2026 Feb 15 08:58:51 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12214]
+2026 Feb 15 08:58:51 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12211]
+2026 Feb 15 08:58:53 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12211]
+2026 Feb 15 08:58:55 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12216]
+2026 Feb 15 08:58:55 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12217]
+2026 Feb 15 08:58:57 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12219]
+2026 Feb 15 08:58:57 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12217]
+2026 Feb 15 08:59:00 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12217]
+2026 Feb 15 08:59:01 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12220]
+2026 Feb 15 08:59:04 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12222]
+2026 Feb 15 08:59:04 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12220]
+2026 Feb 15 08:59:07 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12220]
+2026 Feb 15 08:59:12 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12224]
+2026 Feb 15 08:59:15 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12226]
+2026 Feb 15 08:59:15 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12224]
+2026 Feb 15 08:59:18 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12224]
+2026 Feb 15 08:59:28 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12229]
+2026 Feb 15 08:59:34 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12233]
+2026 Feb 15 08:59:34 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 64.104.143.11 - dcos_sshd[12229]
+2026 Feb 15 08:59:37 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12229]
+2026 Feb 15 08:59:39 switch %DAEMON-2-SYSTEM_MSG: fatal: userauth_finish: send failure packet - Connection reset by peer - dcos_sshd[12229]
+2026 Feb 15 09:04:46 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12476]
+2026 Feb 15 09:05:02 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12484]
+2026 Feb 15 09:05:02 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12476]
+2026 Feb 15 09:05:05 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12476]
+2026 Feb 15 09:05:45 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - login
+2026 Feb 15 09:06:12 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12539]
+2026 Feb 15 09:06:32 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12591]
+2026 Feb 15 09:06:32 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12539]
+2026 Feb 15 09:06:34 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12539]
+2026 Feb 15 09:07:06 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - login
+2026 Feb 15 09:07:37 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12609]
+2026 Feb 15 09:07:37 switch %USER-3-SYSTEM_MSG: Attempt to login with an option! - telnetd[12615]
+2026 Feb 15 09:07:52 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12620]
+2026 Feb 15 09:07:52 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12609]
+2026 Feb 15 09:07:57 switch %USER-3-SYSTEM_MSG: Attempt to login with an option! - telnetd[12625]
+2026 Feb 15 09:07:57 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 64.104.143.11 - dcos_sshd[12624]
+2026 Feb 15 09:07:57 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for illegal user ***** from 64.104.143.11 - dcos_sshd[12609]
+2026 Feb 15 09:07:58 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12619]
+2026 Feb 15 09:08:52 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12641]
+2026 Feb 15 09:09:07 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12687]
+2026 Feb 15 09:09:15 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12735]
+2026 Feb 15 09:09:15 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12737]
+2026 Feb 15 09:09:19 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12739]
+2026 Feb 15 09:09:38 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12744]
+2026 Feb 15 09:09:43 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12745]
+2026 Feb 15 09:10:07 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12751]
+2026 Feb 15 09:10:08 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12752]
+2026 Feb 15 09:10:23 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12761]
+2026 Feb 15 09:10:41 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12765]
+2026 Feb 15 09:11:03 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12771]
+2026 Feb 15 09:11:21 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12776]
+2026 Feb 15 09:11:38 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12781]
+2026 Feb 15 09:12:03 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12827]
+2026 Feb 15 09:12:09 switch %USER-3-SYSTEM_MSG: Attempt to login with an option! - telnetd[12878]
+2026 Feb 15 09:12:09 switch %DAEMON-3-SYSTEM_MSG: error: protocol identification string lack carriage return - dcos_sshd[12876]
+2026 Feb 15 09:13:30 switch %DAEMON-3-SYSTEM_MSG: error: kex_exchange_identification: read: Connection reset by peer - dcos_sshd[12904]
+2026 Feb 17 08:10:06 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on 173.39.52.149@pts/0
+2026 Feb 17 08:11:23 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on 173.39.52.149@pts/0
+2026 Feb 17 08:12:48 switch last message repeated 3 times
+2026 Feb 17 08:24:56 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 173.39.52.149 - dcos_sshd[5751]
+2026 Feb 17 08:24:56 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 173.39.52.149 - dcos_sshd[5750]
+2026 Feb 17 08:25:58 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on 173.39.52.149@pts/1
+2026 Feb 17 08:26:23 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 173.39.52.149 - dcos_sshd[5891]
+2026 Feb 17 08:26:23 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 173.39.52.149 - dcos_sshd[5890]
+2026 Feb 17 08:27:53 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on 173.39.52.149@pts/1
+2026 Feb 17 09:05:36 switch %SYSLOG-4-SYSTEM_MSG: Certain/All debug element(s) for fspf is enabled for a long period in VTY: /dev/pts/1!
+2026 Feb 17 09:20:56 switch %SYSLOG-4-SYSTEM_MSG: Certain/All debug element(s) for fspf is enabled for a long period in VTY: /dev/pts/1!
+2026 Feb 17 09:50:54 switch %SYSLOG-4-SYSTEM_MSG: Certain/All debug element(s) for fspf is enabled for a long period in VTY: /dev/pts/1!
+2026 Feb 17 10:23:19 switch %VSHD-5-VSHD_SYSLOG_CONFIG_I: Configured from vty by admin on 173.39.52.149@pts/1
+2026 Feb 17 10:50:49 switch %SYSLOG-4-SYSTEM_MSG: Certain/All debug element(s) for fspf is enabled for a long period in VTY: /dev/pts/1!
+2026 Feb 17 10:51:44 switch %AUTHPRIV-3-SYSTEM_MSG: pam_aaa:Authentication failed from 173.39.52.149 - dcos_sshd[12474]
+2026 Feb 17 10:51:44 switch %DAEMON-3-SYSTEM_MSG: error: PAM: Authentication failure for ***** from 173.39.52.149 - dcos_sshd[12473]
+
+################################################################################
+CMD: show processes cpu
+RC: 0  DURATION_MS: 301
+--------------------------------------------------------------------------------
+STDOUT:
+
+CPU utilization for five seconds: 0%/0%; one minute: 1%; five minutes: 1%
+PID    Runtime(ms)  Invoked   uSecs  5Sec    1Min    5Min    TTY  Process                1Sec    
+-----  -----------  --------  -----  ------  ------  ------  ---  --------------------  ------  
+    1         3650    118397      0   0.00%   0.00%   0.00%    -                 init    0.00%
+ 3871            0         1      0   0.00%   0.00%   0.00%    -               mcelog    0.00%
+ 4291        38320   1193939      0   0.00%   0.00%   0.00%    -               sysmgr    0.00%
+ 4955            0         2      0   0.00%   0.00%   0.00%    -                tftpd    0.00%
+ 4956         9440    590161      0   0.00%   0.00%   0.00%    -              syslogd    0.00%
+ 4957           50        17      2   0.00%   0.00%   0.00%    -              sdwrapd    0.00%
+ 4958           40        14      2   0.00%   0.00%   0.00%    -            pfm_dummy    0.00%
+ 4960       321000    633204      0   0.00%   0.00%   0.00%    -             platform    0.00%
+ 5025            0        43      0   0.00%   0.00%   0.00%    -                klogd    0.00%
+ 5033         2090     74494      0   0.01%   0.00%   0.00%    -                 vshd    0.00%
+ 5034           80         8     10   0.00%   0.00%   0.00%    -                  smm    0.00%
+ 5035        14070    589788      0   0.00%   0.00%   0.00%    -            psshelper    0.00%
+ 5036         2370    117418      0   0.00%   0.00%   0.00%    -               licmgr    0.00%
+ 5037          940     13154      0   0.00%   0.00%   0.00%    -            fs-daemon    0.00%
+ 5038          860     49748      0   0.00%   0.00%   0.00%    -          feature-mgr    0.00%
+ 5039         1630    118149      0   0.00%   0.00%   0.00%    -                fcfwd    0.00%
+ 5040          100        82      1   0.00%   0.00%   0.00%    -            confcheck    0.00%
+ 5041         1100     59028      0   0.00%   0.00%   0.00%    -           capability    0.00%
+ 5042          910     59096      0   0.00%   0.00%   0.00%    -             bloggerd    0.00%
+ 5043         1140     58793      0   0.00%   0.00%   0.00%    -                  aam    0.00%
+ 5044        14280    589782      0   0.00%   0.00%   0.00%    -       psshelper_gsvc    0.00%
+ 5051         5840     38821      0   0.00%   0.00%   0.00%    -                 clis    0.00%
+ 5053         3050    196663      0   0.00%   0.00%   0.00%    -                xmlma    0.00%
+ 5054         1980    118011      0   0.00%   0.00%   0.00%    -                 xbar    0.00%
+ 5055         2260     29775      0   0.00%   0.00%   0.00%    -                  wwn    0.00%
+ 5056         8170    569006      0   0.00%   0.00%   0.00%    -                 vsan    0.00%
+ 5057         6600    117984      0   0.00%   0.00%   0.00%    -               usbhsd    0.00%
+ 5058         1010     59008      0   0.00%   0.00%   0.00%    -                   u2    0.00%
+ 5059         3310    294914      0   0.00%   0.00%   0.00%    -                 ttyd    0.00%
+ 5060         1890    118001      0   0.00%   0.00%   0.00%    -  third_party_manager    0.00%
+ 5061            0         8      0   0.00%   0.00%   0.00%    -         tcpudp_dummy    0.00%
+ 5062         1130     58993      0   0.00%   0.01%   0.01%    -              sysinfo    0.00%
+ 5063        11080    147553      0   0.00%   0.00%   0.00%    -        statsprofiler    0.00%
+ 5064         1280     59365      0   0.00%   0.00%   0.00%    -                 span    0.00%
+ 5065         1050     59030      0   0.00%   0.00%   0.00%    -         snmpmib_proc    0.00%
+ 5066         6690    589801      0   0.00%   0.00%   0.00%    -                 sksd    0.00%
+ 5068         4880    128015      0   0.00%   0.00%   0.00%    -          rtd_monitor    0.00%
+ 5069          260     11370      0   0.00%   0.00%   0.00%    -              res_mgr    0.00%
+ 5070         5700    590431      0   0.00%   0.00%   0.00%    -               plugin    0.00%
+ 5071         1850    118421      0   0.00%   0.00%   0.00%    -             plog_sup    0.00%
+ 5074         6730     68016      0   0.00%   0.00%   0.00%    -                  ntp    0.00%
+ 5075           10         9      1   0.00%   0.00%   0.00%    -       netstack_dummy    0.00%
+ 5076          750     39397      0   0.00%   0.00%   0.00%    -                 mvsh    0.00%
+ 5077           10        14      0   0.00%   0.00%   0.00%    -         mping_server    0.00%
+ 5079          310     10290      0   0.00%   0.00%   0.00%    -             isl_diag    0.00%
+ 5080         3590     66834      0   0.00%   0.00%   0.00%    -           intersight    0.00%
+ 5082         1960    118008      0   0.00%   0.00%   0.00%    -                 fc2d    0.00%
+ 5083          730     39686      0   0.00%   0.00%   0.00%    -                 evms    0.00%
+ 5085          550     29537      0   0.00%   0.00%   0.00%    -        crdcfg_server    0.00%
+ 5086          130       137      0   0.00%   0.00%   0.00%    -            core-dmon    0.00%
+ 5087         6530    137740      0   0.00%   0.00%   0.00%    -                  cdp    0.00%
+ 5092         1760    117156      0   0.00%   0.00%   0.00%    -          bios_daemon    0.00%
+ 5093         1400     71219      0   0.00%   0.00%   0.00%    -            ascii-cfg    0.00%
+ 5094         4840    119740      0   0.00%   0.00%   0.00%    -                  acl    0.00%
+ 5095       711150    392384      1   0.00%   0.00%   0.00%    -         SystemHealth    0.00%
+ 5096         8390    567956      0   0.00%   0.00%   0.00%    -            securityd    0.00%
+ 5097         6250    589809      0   0.00%   0.00%   0.00%    -          cert_enroll    0.00%
+ 5098         7450    591571      0   0.01%   0.00%   0.00%    -                  aaa    0.00%
+ 5100         1270     71066      0   0.00%   0.00%   0.00%    -                 obfl    0.00%
+ 5101          310       466      0   0.00%   0.00%   0.00%    -          dcos-xinetd    0.00%
+ 5102           10        13      0   0.00%   0.00%   0.00%    -             ip_dummy    0.00%
+ 5103           10        10      1   0.00%   0.00%   0.00%    -           ipv6_dummy    0.00%
+ 5104          390     10575      0   0.00%   0.00%   0.00%    -                  rib    0.00%
+ 5105         1080     59267      0   0.00%   0.00%   0.00%    -         device-alias    0.00%
+ 5106         2280    118138      0   0.00%   0.00%   0.00%    -                  epp    0.00%
+ 5107        49560   5897491      0   0.00%   0.00%   0.00%    -             fcdomain    0.00%
+ 5108         1180     60446      0   0.00%   0.00%   0.00%    -                 rscn    0.00%
+ 5113         1040     59051      0   0.00%   0.00%   0.00%    -       port-resources    0.00%
+ 5114         1920    117995      0   0.00%   0.00%   0.00%    -       eem_policy_dir    0.00%
+ 5115          600     29688      0   0.00%   0.00%   0.00%    -                 evmc    0.00%
+ 5121         8150    589903      0   0.00%   0.00%   0.00%    -               radius    0.00%
+ 5123         1130     59137      0   0.00%   0.00%   0.00%    -         port-channel    0.00%
+ 5130        17570    222487      0   0.00%   0.00%   0.00%    -                snmpd    0.00%
+ 5136         1630     60093      0   0.00%   0.00%   0.00%    -                flogi    0.00%
+ 5137          740     23735      0   0.00%   0.00%   0.00%    -                  rdl    0.00%
+ 5139          700     10408      0   0.00%   0.00%   0.00%    -          scsi-target    0.00%
+ 5141          260        16     16   0.00%   0.00%   0.00%    -          core-client    0.00%
+ 5148         2750    119343      0   0.00%   0.00%   0.00%    -                 fcns    0.00%
+ 5162          300      9871      0   0.00%   0.00%   0.00%    -               dstats    0.00%
+ 5163         1170     59196      0   0.00%   0.00%   0.00%    -              ethport    0.00%
+ 5178         8690    567740      0   0.00%   0.00%   0.00%    -             callhome    0.00%
+ 5180         2740    126520      0   0.00%   0.00%   0.00%    -                  fcs    0.00%
+ 5181         4130    295742      0   0.00%   0.00%   0.00%    -                 ipfc    0.00%
+ 5202         1430     74035      0   0.00%   0.00%   0.00%    -               ipconf    0.00%
+ 5205        38070   2412458      0   0.00%   0.00%   0.00%    -                 fspf    0.00%
+ 5207         3380    139987      0   0.00%   0.00%   0.00%    -                 zone    0.00%
+ 5210        82410    890927      0   0.00%   0.00%   0.00%    -                  cfs    0.00%
+ 5212        89300   1677090      0   0.00%   0.00%   0.00%    -             vrrp-eng    0.00%
+ 5213         1170     73797      0   0.00%   0.00%   0.00%    -             vrrp-cfg    0.00%
+ 5216         1660    118011      0   0.00%   0.00%   0.00%    -                 fscm    0.00%
+ 5218         7360    590743      0   0.00%   0.00%   0.00%    -        port-security    0.00%
+ 5231         9790   1073017      0   0.00%   0.00%   0.00%    -                mcast    0.00%
+ 5232         2710     64092      0   0.00%   0.00%   0.00%    -                 port    0.00%
+ 5249         1910    118725      0   0.00%   0.00%   0.00%    -                 fdmi    0.00%
+ 5252        15860    122704      0   0.00%   0.00%   0.00%    -               module    0.00%
+ 5253         1670    119055      0   0.00%   0.00%   0.00%    -                  qos    0.00%
+ 5254         1110     59109      0   0.00%   0.00%   0.00%    -                  sma    0.00%
+ 5255          120        19      6   0.00%   0.00%   0.00%    -         ExceptionLog    0.00%
+ 5256         3130    294924      0   0.00%   0.00%   0.00%    -              bootvar    0.00%
+ 5258          950     59002      0   0.00%   0.00%   0.00%    -                 tcap    0.00%
+ 5259         2970    294950      0   0.00%   0.00%   0.00%    -                  vni    0.00%
+ 5264         7110    589983      0   0.00%   0.00%   0.00%    -            fc-tunnel    0.00%
+ 5265         5500    589846      0   0.00%   0.00%   0.00%    -                ipacl    0.00%
+ 5474        25620   1192523      0   0.00%   0.00%   0.00%    -               sysmgr    0.00%
+ 5532            0         2      0   0.00%   0.00%   0.00%    -             nginx-dm    0.00%
+ 5535        11570      6876      1   0.00%   0.00%   0.00%    -             nginx-dm    0.00%
+ 5811           80      2665      0   0.00%   0.00%   0.00%    -      in.dcos-telnetd    0.00%
+ 5812            0        10      0   0.00%   0.00%   0.00%    1                login    0.00%
+ 5814          330      9582      0   0.00%   0.00%   0.00%    1                  vsh    0.00%
+ 5828           10         4      2   0.00%   0.00%   0.00%    -              sdwrapd    0.00%
+ 5829        15230    589750      0   0.00%   0.00%   0.00%    -       psshelper_gsvc    0.00%
+ 5830        15520    589763      0   0.00%   0.00%   0.00%    -            psshelper    0.00%
+ 5831         4370    124058      0   0.00%   0.00%   0.00%    -                 plog    0.00%
+ 5832         1210     70961      0   0.00%   0.00%   0.00%    -                 obfl    0.00%
+ 5833          740     39337      0   0.00%   0.00%   0.00%    -                 mvsh    0.00%
+ 5834         1100     59346      0   0.00%   0.00%   0.00%    -               lc_sma    0.00%
+ 5835         1080     58980      0   0.00%   0.00%   0.00%    -      lc_port_channel    0.00%
+ 5836         1100     57656      0   0.00%   0.00%   0.00%    -               lc-qos    0.00%
+ 5837          800     58978      0   0.00%   0.00%   0.00%    -             lc-fcfwd    0.00%
+ 5838          580     29558      0   0.00%   0.00%   0.00%    -                 evmc    0.00%
+ 5839         4680    142803      0   0.00%   0.00%   0.00%    -     analytics_client    0.00%
+ 5840         1580     73770      0   0.00%   0.00%   0.00%    -     System Health LC    0.00%
+ 5841        16540    196412      0   0.00%   0.00%   0.00%    -           cardclient    0.00%
+ 5844           20         8      2   0.00%   0.00%   0.00%    -               fw_app    0.00%
+ 5926        33650    468704      0   0.00%   0.00%   0.00%    -           f32cmn_usd    0.00%
+ 5927         1910    118083      0   0.00%   0.00%   0.00%    -               ncpmgr    0.00%
+ 5928       638080    137505      4   0.00%   0.01%   0.01%    -               sensor    0.00%
+ 5935       175130   1206421      0   0.00%   0.00%   0.00%    -           f32fwd_usd    0.00%
+ 5936      6741950  11177121      0   0.09%   0.13%   0.13%    -               f32mac    0.00%
+ 5937        52620    322402      0   0.00%   0.00%   0.00%    -           f32que_usd    0.00%
+ 5938       267450    761226      0   0.00%   0.00%   0.00%    -          f32xbar_usd    0.00%
+ 5941          780     15334      0   0.00%   0.00%   0.00%    -              acltcam    0.00%
+ 5942          260      1502      0   0.00%   0.00%   0.00%    -                  fib    0.00%
+ 5943           40        20      2   0.00%   0.00%   0.00%    -              lc-span    0.00%
+ 5944         1080     58977      0   0.00%   0.00%   0.00%    -          lc_isl_diag    0.00%
+ 5945       606440   4700204      0   0.00%   0.00%   0.00%    -          lc_port_mgr    0.00%
+ 5946     29686700   3410452      8   0.00%   0.59%   0.62%    -          statsclient    0.00%
+ 5947          930     49160      0   0.00%   0.00%   0.00%    -          xbar_client    0.00%
+ 5948       134830   1232864      0   0.00%   0.00%   0.00%    -                 PMon    0.00%
+ 5950         1680     74139      0   0.00%   0.00%   0.00%    -              led_mgr    0.00%
+ 5986         1220        42     29   0.00%   0.00%   0.00%    -              nxos_dc    0.00%
+ 6292            0        15      0   0.00%   0.00%   0.00%   S0                getty    0.00%
+
+################################################################################
+CMD: show system resources
+RC: 0  DURATION_MS: 1102
+--------------------------------------------------------------------------------
+STDOUT:
+Load average:   1 minute: 0.02   5 minutes: 0.05   15 minutes: 0.03
+Processes   :   328 total, 1 running
+CPU states  :   0.50% user,   0.00% kernel,   99.50% idle
+	CPU0 states  :   0.00% user,   0.00% kernel,   100.00% idle
+	CPU1 states  :   0.00% user,   0.00% kernel,   100.00% idle
+	CPU2 states  :   0.00% user,   0.00% kernel,   100.00% idle
+	CPU3 states  :   0.00% user,   0.00% kernel,   100.00% idle
+	CPU4 states  :   4.00% user,   0.00% kernel,   96.00% idle
+	CPU5 states  :   0.00% user,   0.00% kernel,   100.00% idle
+	CPU6 states  :   0.00% user,   0.00% kernel,   100.00% idle
+	CPU7 states  :   0.00% user,   0.00% kernel,   100.00% idle
+Memory usage:   5986724K total,   2056904K used,   3929820K free
+Current memory status: OK
+
+################################################################################
+CMD: show module
+RC: 0  DURATION_MS: 201
+--------------------------------------------------------------------------------
+STDOUT:
+Mod  Ports  Module-Type                           Model            Status
+---  -----  ------------------------------------- ---------------- ----------
+1    16     4/8/16/32 Gbps FC/Sup-4               DS-C9132T-K9-SUP active *
+
+Mod  Sw               Hw      World-Wide-Name(s) (WWN)
+---  ---------------  ------  --------------------------------------------------
+1    9.4(5.1)         1.0     20:01:00:3a:9c:db:12:b0 to 20:10:00:3a:9c:db:12:b0
+
+
+Mod  MAC-Address(es)                         Serial-Num
+---  --------------------------------------  ----------
+1   dc-77-4c-b6-b0-a0 to dc-77-4c-b6-b0-bf   JAE244314GG
+
+* this terminal session 
+
+################################################################################
+CMD: show interface brief
+RC: 0  DURATION_MS: 201
+--------------------------------------------------------------------------------
+STDOUT:
+
+-----------------------------------------------------------------------------------------
+Interface  Vsan   Admin  Admin   Status       SFP    Oper  Oper   Port     Logical
+                  Mode   Trunk                       Mode  Speed  Channel   Type
+                         Mode                              (Gbps)
+-----------------------------------------------------------------------------------------
+fc1/1       1      F      on      up           swl   F      16     --       edge     
+fc1/2       1      F      on      up           swl   F      16     --       edge     
+fc1/3       1      auto   on      licenseNotAv swl   --     --     --       --       
+fc1/4       1      auto   on      down         swl   --     --     --       --       
+fc1/5       1      auto   on      trunking     swl   TE     8      --       core     
+fc1/6       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/7       1      F      on      up           swl   F      8      --       edge     
+fc1/8       1      F      on      up           swl   F      8      --       edge     
+fc1/9       1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/10      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/11      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/12      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/13      1      auto   on      trunking     swl   TE     8      --       core     
+fc1/14      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/15      1      auto   on      sfpAbsent    --    --     --     --       --       
+fc1/16      1      auto   on      sfpAbsent    --    --     --     --       --       
+
+-------------------------------------------------------------------------------
+Interface                Status                            Speed
+                                                           (Gbps)
+-------------------------------------------------------------------------------
+sup-fc0                  up                                1
+
+-------------------------------------------------------------------------------
+Interface              Status         IP Address        Speed     MTU
+-------------------------------------------------------------------------------
+mgmt0                  up             10.197.155.114/24  1 Gbps    1500
+
+################################################################################
+CMD: show port-channel summary
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+--------------------------------------------------------------------------------
+Interface                 Total Ports        Oper Ports        First Oper Port
+--------------------------------------------------------------------------------
+
+################################################################################
+CMD: show vsan
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+vsan 1 information
+	 name:VSAN0001  state:active 
+	 interoperability mode:default 
+	 loadbalancing:src-id/dst-id/oxid 
+	 operational state:up 
+
+vsan 4079:evfp_isolated_vsan
+
+vsan 4094:isolated_vsan
+
+
+################################################################################
+CMD: show vsan membership
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+vsan 1 interfaces:
+    fc1/1             fc1/2             fc1/3             fc1/4             
+    fc1/5             fc1/6             fc1/7             fc1/8             
+    fc1/9             fc1/10            fc1/11            fc1/12            
+    fc1/13            fc1/14            fc1/15            fc1/16            
+
+vsan 4079(evfp_isolated_vsan) interfaces:
+
+
+vsan 4094(isolated_vsan) interfaces:
+
+
+
+################################################################################
+CMD: show fcdomain
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+
+VSAN 1
+The local switch is the Principal Switch.
+
+Local switch run time information:
+        State: Stable
+        Local switch WWN:    20:01:00:3a:9c:db:12:b1
+        Running fabric name: 20:01:00:3a:9c:db:12:b1
+        Running priority: 2
+        Current domain ID: 0x1a(26) 
+
+Local switch configuration information:
+        State: Enabled
+        FCID persistence: Enabled
+        Auto-reconfiguration: Disabled
+        Contiguous-allocation: Disabled
+        Configured fabric name: 20:01:00:05:30:00:28:df
+        Optimize Mode: Enabled (Scale Restart)
+        Configured priority: 128
+        Configured domain ID: 0x00(0) (preferred) 
+
+Principal switch run time information:
+        Running priority: 2
+
+Interface               Role          RCF-reject
+----------------    -------------    ------------
+fc1/5               Downstream       Disabled
+fc1/13              Non-principal    Disabled
+----------------    -------------    ------------
+
+################################################################################
+CMD: show flogi database
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+--------------------------------------------------------------------------------
+INTERFACE        VSAN    FCID           PORT NAME               NODE NAME       
+--------------------------------------------------------------------------------
+fc1/1            1     0x1a0060  20:01:00:de:fb:b1:86:a0 20:01:00:de:fb:b1:86:a1 
+fc1/1            1     0x1a0065  10:00:00:22:00:0d:11:65 10:00:00:00:00:00:0d:01 
+fc1/2            1     0x1a0040  20:0b:00:de:fb:b1:86:a0 20:01:00:de:fb:b1:86:a1 
+fc1/7            1     0x1a0000  20:10:00:00:00:00:ff:27 20:10:00:00:00:00:ff:00 
+fc1/8            1     0x1a0020  20:10:00:00:00:00:ff:28 20:10:00:00:00:00:ff:00 
+
+Total number of flogi = 5.
+
+
+################################################################################
+CMD: show fcns database
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+
+VSAN 1:
+--------------------------------------------------------------------------
+FCID        TYPE  PWWN                    (VENDOR)        FC4-TYPE:FEATURE
+--------------------------------------------------------------------------
+0x1a0000    N     20:10:00:00:00:00:ff:27                 scsi-fcp:init 227 
+0x1a0020    N     20:10:00:00:00:00:ff:28                 scsi-fcp:init 227 
+0x1a0040    N     20:0b:00:de:fb:b1:86:a0 (Cisco)         npv 
+0x1a0060    N     20:01:00:de:fb:b1:86:a0 (Cisco)         npv 
+0x1a0065    N     10:00:00:22:00:0d:11:65                 scsi-fcp:init 227 
+0xef0920    N     20:10:00:00:00:00:ff:02                 scsi-fcp:init 227 
+0xef0941    N     20:10:00:00:00:00:ff:31                 scsi-fcp:init 227 
+0xef0980    N     24:30:00:de:fb:b1:86:a0 (Cisco)         npv 
+                  [MDS_15-10-9132T-1]
+0xef0981    N     20:10:00:00:00:00:ff:35                 scsi-fcp:init 227 
+0xef0982    N     20:10:00:00:00:00:ff:36                 scsi-fcp:init 227 
+0xef0983    N     20:10:00:00:00:00:ff:37                 scsi-fcp:init 227 
+0xef09a0    N     20:10:00:00:00:00:ff:03                 scsi-fcp:init 227 
+
+Total number of entries = 12
+
+################################################################################
+CMD: show rscn statistics
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+
+Statistics for VSAN: 1
+-------------------------
+
+Number of SCR received         = 65
+Number of SCR ACC sent         = 65
+Number of SCR RJT sent         = 0
+Number of RSCN received        = 0
+Number of RSCN sent            = 0
+Number of RSCN ACC received    = 0
+Number of RSCN ACC sent        = 0
+Number of RSCN RJT received    = 0
+Number of RSCN RJT sent        = 0
+Number of SW-RSCN received     = 128
+Number of SW-RSCN sent         = 302
+Number of SW-RSCN ACC received = 302
+Number of SW-RSCN ACC sent     = 128
+Number of SW-RSCN RJT received = 0
+Number of SW-RSCN RJT sent     = 0
+Number of CSWR received        = 0
+Number of CSWR sent            = 0
+Number of CSWR ACC received    = 0
+Number of CSWR ACC sent        = 0
+Number of CSWR RJT received    = 0
+Number of CSWR RJT sent        = 0
+Number of CSWR RJT not sent    = 0
+
+
+################################################################################
+CMD: show rscn scr-list
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show rscn scr-list'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show cfs status
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Distribution : Enabled
+Distribution over IP : Enabled - mode IPv4
+IPv4 multicast address : 239.255.70.83
+IPv6 multicast address : ff15::efff:4653
+Distribution over Ethernet : Disabled
+
+################################################################################
+CMD: show cfs peers
+RC: 0  DURATION_MS: 201
+--------------------------------------------------------------------------------
+STDOUT:
+
+Physical Fabric
+-------------------------------------------------------------------------
+ Switch WWN              IP Address             
+-------------------------------------------------------------------------
+ 20:00:00:3a:9c:db:12:b0 10.197.155.114                          [Local]
+                         [10]
+ 20:00:8c:60:4f:53:bb:80 10.197.155.240                         
+                         [APEX-CORE]
+ 20:00:00:08:31:21:35:b0 10.197.155.64                          
+ 20:00:00:08:31:21:36:80 10.197.155.63                          
+ 20:00:00:3a:9c:da:03:20 10.197.155.243                         
+ 20:00:00:3a:9c:58:b0:00 10.197.155.141                         
+ 20:00:00:3a:9c:d9:e1:90 10.197.155.239                         
+ 20:00:00:de:fb:fd:d4:70 10.197.155.70                          
+ 20:00:8c:60:4f:04:39:80 10.197.155.80                          
+
+Total number of entries = 9
+
+
+################################################################################
+CMD: show zoneset active
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Zoneset not present
+
+################################################################################
+CMD: show fspf neighbors vsan 1
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf neighbors vsan 1'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf interface vsan 1
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf interface vsan 1'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf database vsan 1
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+
+FSPF Link State Database for VSAN 1 Domain 0x1a(26)
+LSR Type                = 1
+Advertising domain ID   = 0x1a(26)
+LSR Age                 = 1115
+LSR Incarnation number  = 0x8000014a
+LSR Checksum            = 0x2372
+Number of links         = 2
+    NbrDomainId           IfIndex(Interface Name)  NbrIfIndex  Link Type   Cost
+    ---------------------------------------------------------------------------
+      0xef(239)  0x00010004(               fc1/5)  0x00010512        P2P    125
+      0xef(239)  0x0001000c(              fc1/13)  0x0001051e        P2P    125
+
+FSPF Link State Database for VSAN 1 Domain 0xef(239)
+LSR Type                = 1
+Advertising domain ID   = 0xef(239)
+LSR Age                 = 206
+LSR Incarnation number  = 0x80000153
+LSR Checksum            = 0x711b
+Number of links         = 2
+    NbrDomainId           IfIndex(Interface Name)  NbrIfIndex  Link Type   Cost
+    ---------------------------------------------------------------------------
+       0x1a(26)  0x00010512(              fc6/19)  0x00010004        P2P    125
+       0x1a(26)  0x0001051e(              fc6/31)  0x0001000c        P2P    125
+
+################################################################################
+CMD: show fspf database detail vsan 1
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf database detail vsan 1'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf route vsan 1
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf route vsan 1'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fcdomain domain-list vsan 1
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+
+Number of domains: 2
+Domain ID              WWN
+---------    -----------------------
+0x1a(26)    20:01:00:3a:9c:db:12:b1 [Local] [Principal]
+0xef(239)    20:01:8c:60:4f:53:bb:81
+
+################################################################################
+CMD: show zoneset active vsan 1
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Zoneset not present
+
+################################################################################
+CMD: show fspf neighbors vsan 4079
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf neighbors vsan 4079'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf interface vsan 4079
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf interface vsan 4079'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf database vsan 4079
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+VSAN 4079 is not configured 
+
+################################################################################
+CMD: show fspf database detail vsan 4079
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf database detail vsan 4079'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf route vsan 4079
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf route vsan 4079'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fcdomain domain-list vsan 4079
+RC: 0  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Error: VSAN 4079 not active or WWN not available.
+
+################################################################################
+CMD: show zoneset active vsan 4079
+RC: 1  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+VSAN 4079 is not configured
+
+################################################################################
+CMD: show fspf neighbors vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf neighbors vsan 4094'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf interface vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf interface vsan 4094'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf database vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf database vsan 4094'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf database detail vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf database detail vsan 4094'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fspf route vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fspf route vsan 4094'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show fcdomain domain-list vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show fcdomain domain-list vsan 4094'
+
+
+Cmd exec error.
+
+################################################################################
+CMD: show zoneset active vsan 4094
+RC: 16  DURATION_MS: 101
+--------------------------------------------------------------------------------
+STDOUT:
+Syntax error while parsing 'show zoneset active vsan 4094'
+
+
+Cmd exec error.
+

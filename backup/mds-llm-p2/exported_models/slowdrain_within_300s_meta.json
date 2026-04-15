@@ -1,0 +1,194 @@
+{
+  "label": "label_slowdrain_within_300s",
+  "horizon_sec": 300,
+  "features": [
+    "txwait_pct_1s",
+    "txwait_pct_1s_slope_2m",
+    "txwait_std_2m",
+    "slowport_oper_delay_ms",
+    "slowport_count_delta_2m",
+    "credit_not_avail_delta_2m",
+    "tx_b2b_zero_delta_2m",
+    "timeout_discards_delta_2m",
+    "link_util_mean_2m",
+    "link_util_spikiness_2m",
+    "obfl_txwait_delta_ms_2m",
+    "obfl_event_count_2m"
+  ],
+  "model": "RandomForestClassifier",
+  "model_params": {
+    "n_estimators": 80,
+    "max_depth": 8,
+    "min_samples_leaf": 8,
+    "random_state": 42,
+    "n_jobs": -1,
+    "class_weight": "balanced_subsample"
+  },
+  "calibration": {
+    "method": "piecewise_linear_monotonic",
+    "bins": 24,
+    "x": [
+      0.0,
+      0.25337415977908573,
+      0.29284335937715994,
+      0.3159201232909378,
+      0.33524591088731714,
+      0.3525475503526692,
+      0.3701358619317324,
+      0.38958395933437845,
+      0.4053147116145991,
+      0.4213604781979362,
+      0.4383302543166442,
+      0.4539809769281082,
+      0.4689498457151238,
+      0.4845891607826186,
+      0.5014438231024875,
+      0.5179351553712813,
+      0.534115508077542,
+      0.5533730427225293,
+      0.5734912994195888,
+      0.5969185127848282,
+      0.625934936033358,
+      0.6644012576023823,
+      0.7146820719066823,
+      0.7796703616320375,
+      0.8578574114220263,
+      1.0
+    ],
+    "y": [
+      0.004694835680751174,
+      0.004694835680751174,
+      0.018691588785046728,
+      0.09345794392523364,
+      0.19626168224299065,
+      0.19626168224299065,
+      0.21962616822429906,
+      0.2616822429906542,
+      0.3364485981308411,
+      0.3364485981308411,
+      0.3644859813084112,
+      0.3644859813084112,
+      0.42990654205607476,
+      0.4788732394366197,
+      0.5467289719626168,
+      0.6074766355140186,
+      0.6074766355140186,
+      0.7417840375586855,
+      0.7417840375586855,
+      0.7663551401869159,
+      0.7757009345794392,
+      0.7887323943661971,
+      0.8878504672897196,
+      0.9205607476635514,
+      0.9813084112149533,
+      0.9813084112149533
+    ]
+  },
+  "model_diagnostics": {
+    "top_feature_importances": [
+      {
+        "feature": "txwait_pct_1s_slope_2m",
+        "importance": 0.19494306199241443
+      },
+      {
+        "feature": "link_util_mean_2m",
+        "importance": 0.1096460125865678
+      },
+      {
+        "feature": "txwait_pct_1s",
+        "importance": 0.10115645483063898
+      },
+      {
+        "feature": "slowport_oper_delay_ms",
+        "importance": 0.09502241340477385
+      },
+      {
+        "feature": "txwait_std_2m",
+        "importance": 0.09347063514412535
+      },
+      {
+        "feature": "link_util_spikiness_2m",
+        "importance": 0.08190716191956385
+      },
+      {
+        "feature": "obfl_txwait_delta_ms_2m",
+        "importance": 0.07512515770998088
+      },
+      {
+        "feature": "tx_b2b_zero_delta_2m",
+        "importance": 0.07342669201642858
+      }
+    ]
+  },
+  "split_strategy": "group_port(seed=42)",
+  "default_threshold": 0.6472214564188923,
+  "operating_target": {
+    "beta": 2.0,
+    "min_recall": 0.4
+  },
+  "metrics": {
+    "auc": 0.6128547972587093,
+    "avg_precision": 0.568460957142533,
+    "precision": 0.5539714867617108,
+    "recall": 0.4,
+    "fbeta": 0.42354406726876365,
+    "beta_target": 2.0
+  },
+  "alert_evaluator": {
+    "signal_type": "slowdrain",
+    "horizon_sec": 300,
+    "threshold": 0.6472214564188923,
+    "event_total": 33,
+    "event_caught": 30,
+    "event_missed": 3,
+    "event_recall": 0.9090909090909091,
+    "lead_time_sec": {
+      "p50": 300.0,
+      "p90": 300.0,
+      "mean": 220.0
+    },
+    "alerts": {
+      "enter_total": 51,
+      "per_port_hour": 5.368421052631579,
+      "per_switch_hour": 32.21052631578947,
+      "false_enter_total": 16,
+      "late_enter_total": 17,
+      "true_ahead_enter_total": 18,
+      "false_enter_ratio": 0.3137254901960784
+    },
+    "episodes": {
+      "count": 51,
+      "avg_duration_sec": 307.05882352941177,
+      "p50_duration_sec": 280.0,
+      "p90_duration_sec": 460.0,
+      "flap_count": 31
+    },
+    "top_talker_ports": [
+      {
+        "port": "fc1/1",
+        "alert_enters": 11,
+        "alerts_per_port_hour": 6.947368421052632
+      },
+      {
+        "port": "fc1/17",
+        "alert_enters": 9,
+        "alerts_per_port_hour": 5.684210526315789
+      },
+      {
+        "port": "fc1/24",
+        "alert_enters": 9,
+        "alerts_per_port_hour": 5.684210526315789
+      },
+      {
+        "port": "fc1/4",
+        "alert_enters": 9,
+        "alerts_per_port_hour": 5.684210526315789
+      },
+      {
+        "port": "fc1/2",
+        "alert_enters": 8,
+        "alerts_per_port_hour": 5.052631578947369
+      }
+    ]
+  }
+}

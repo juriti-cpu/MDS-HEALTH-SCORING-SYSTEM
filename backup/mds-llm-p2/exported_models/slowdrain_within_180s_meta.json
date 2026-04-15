@@ -1,0 +1,194 @@
+{
+  "label": "label_slowdrain_within_180s",
+  "horizon_sec": 180,
+  "features": [
+    "txwait_pct_1s",
+    "txwait_pct_1s_slope_2m",
+    "txwait_std_2m",
+    "slowport_oper_delay_ms",
+    "slowport_count_delta_2m",
+    "credit_not_avail_delta_2m",
+    "tx_b2b_zero_delta_2m",
+    "timeout_discards_delta_2m",
+    "link_util_mean_2m",
+    "link_util_spikiness_2m",
+    "obfl_txwait_delta_ms_2m",
+    "obfl_event_count_2m"
+  ],
+  "model": "RandomForestClassifier",
+  "model_params": {
+    "n_estimators": 80,
+    "max_depth": 8,
+    "min_samples_leaf": 8,
+    "random_state": 42,
+    "n_jobs": -1,
+    "class_weight": "balanced_subsample"
+  },
+  "calibration": {
+    "method": "piecewise_linear_monotonic",
+    "bins": 24,
+    "x": [
+      0.0,
+      0.1433559814610907,
+      0.20308869471558172,
+      0.2322787759288007,
+      0.2530682987760487,
+      0.27069113606286643,
+      0.28815969209737935,
+      0.3068888049304648,
+      0.32300805180440056,
+      0.34143401976659976,
+      0.3610834251438629,
+      0.37956834582504057,
+      0.4002903369193601,
+      0.42178273848902453,
+      0.44357652220907395,
+      0.46856293147130806,
+      0.49455503551827845,
+      0.5257417117841524,
+      0.5625033337014733,
+      0.6073809936508989,
+      0.6558595386327575,
+      0.7066841035393018,
+      0.7648642797357218,
+      0.8251848370733005,
+      0.8850946140227954,
+      1.0
+    ],
+    "y": [
+      0.0,
+      0.0,
+      0.004672897196261682,
+      0.014018691588785047,
+      0.02336448598130841,
+      0.056338028169014086,
+      0.08411214953271028,
+      0.14953271028037382,
+      0.14953271028037382,
+      0.22535211267605634,
+      0.2383177570093458,
+      0.2803738317757009,
+      0.2803738317757009,
+      0.2803738317757009,
+      0.2803738317757009,
+      0.3317757009345794,
+      0.3878504672897196,
+      0.4507042253521127,
+      0.5467289719626168,
+      0.6542056074766355,
+      0.6635514018691588,
+      0.7746478873239436,
+      0.7990654205607477,
+      0.883177570093458,
+      0.9579439252336449,
+      0.9579439252336449
+    ]
+  },
+  "model_diagnostics": {
+    "top_feature_importances": [
+      {
+        "feature": "txwait_pct_1s_slope_2m",
+        "importance": 0.2523831636836204
+      },
+      {
+        "feature": "txwait_pct_1s",
+        "importance": 0.13051015729006762
+      },
+      {
+        "feature": "slowport_oper_delay_ms",
+        "importance": 0.10467478825954192
+      },
+      {
+        "feature": "txwait_std_2m",
+        "importance": 0.08399382917905343
+      },
+      {
+        "feature": "link_util_mean_2m",
+        "importance": 0.08266261225099153
+      },
+      {
+        "feature": "obfl_txwait_delta_ms_2m",
+        "importance": 0.06890206701484662
+      },
+      {
+        "feature": "link_util_spikiness_2m",
+        "importance": 0.06659564593832339
+      },
+      {
+        "feature": "tx_b2b_zero_delta_2m",
+        "importance": 0.06001980253956517
+      }
+    ]
+  },
+  "split_strategy": "group_port(seed=42)",
+  "default_threshold": 0.41258508219830475,
+  "operating_target": {
+    "beta": 2.0,
+    "min_recall": 0.5
+  },
+  "metrics": {
+    "auc": 0.6914189982658091,
+    "avg_precision": 0.5278075944893105,
+    "precision": 0.4768611670020121,
+    "recall": 0.5,
+    "fbeta": 0.49519431675720854,
+    "beta_target": 2.0
+  },
+  "alert_evaluator": {
+    "signal_type": "slowdrain",
+    "horizon_sec": 180,
+    "threshold": 0.41258508219830475,
+    "event_total": 33,
+    "event_caught": 25,
+    "event_missed": 8,
+    "event_recall": 0.7575757575757576,
+    "lead_time_sec": {
+      "p50": 180.0,
+      "p90": 180.0,
+      "mean": 124.0
+    },
+    "alerts": {
+      "enter_total": 46,
+      "per_port_hour": 4.842105263157895,
+      "per_switch_hour": 29.05263157894737,
+      "false_enter_total": 17,
+      "late_enter_total": 21,
+      "true_ahead_enter_total": 8,
+      "false_enter_ratio": 0.3695652173913043
+    },
+    "episodes": {
+      "count": 46,
+      "avg_duration_sec": 336.5217391304348,
+      "p50_duration_sec": 290.0,
+      "p90_duration_sec": 540.0,
+      "flap_count": 18
+    },
+    "top_talker_ports": [
+      {
+        "port": "fc1/2",
+        "alert_enters": 10,
+        "alerts_per_port_hour": 6.315789473684211
+      },
+      {
+        "port": "fc1/1",
+        "alert_enters": 9,
+        "alerts_per_port_hour": 5.684210526315789
+      },
+      {
+        "port": "fc1/4",
+        "alert_enters": 8,
+        "alerts_per_port_hour": 5.052631578947369
+      },
+      {
+        "port": "fc1/17",
+        "alert_enters": 7,
+        "alerts_per_port_hour": 4.421052631578948
+      },
+      {
+        "port": "fc1/18",
+        "alert_enters": 6,
+        "alerts_per_port_hour": 3.7894736842105265
+      }
+    ]
+  }
+}
